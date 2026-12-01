@@ -10,3 +10,5 @@ Thumbs.db
 coverage/
 # saída temporária das capturas antes de otimizar
 .capturas-brutas/
+# palco dos sites estáticos publicados pelo hub (npm run publicar-projeto)
+.publicacoes/

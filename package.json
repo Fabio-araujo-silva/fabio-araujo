@@ -18,7 +18,8 @@
     "subdominio": "node scripts/subdominio.ts",
     "saude": "node scripts/saude.ts",
     "capturas": "node scripts/capturas.ts",
-    "publicar": "node scripts/publicar.ts"
+    "publicar": "node scripts/publicar.ts",
+    "publicar-projeto": "node scripts/publicar-projeto.ts"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^5.3.0",
