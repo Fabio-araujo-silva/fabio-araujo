@@ -30,7 +30,7 @@
 - **Recorte pro navegador (`scripts/lib/vitrine.ts`).** O que é operação
   (pasta local, comandos, banco, envs) nunca vai pro bundle — tem teste.
 - **Sem proxy.** O subdomínio aponta direto pro projeto na Vercel. Proxy por
-  caminho (`/saideira/...`) quebraria apps que usam caminhos absolutos, service
+  caminho (`/danfe/...`) quebraria apps que usam caminhos absolutos, service
   worker e cookies; e cada projeto continua publicável sozinho.
 - **Sem framework na vitrine.** Render em template string (`src/render.ts`),
   as mesmas funções no Node (pré-render) e no navegador (troca de língua).

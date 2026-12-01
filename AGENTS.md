@@ -23,7 +23,7 @@ projetos/<slug>/projeto.json   ← A ÚNICA FONTE DE VERDADE de cada projeto
         └── npm run publicar         publica a VITRINE em fabio-araujo.vercel.app
 ```
 
-- **Cada projeto continua no repositório dele** (saideira, ninguem-sabe…). Aqui
+- **Cada projeto continua no repositório dele** (DANFE no repo `saideira`, amigo secreto 2 no `ninguem-sabe`…). Aqui
   só fica o manifesto: como se chama, onde está, como publica, que banco usa.
 - **Cada projeto é um projeto separado na Vercel** (time `fabio-410b`). O
   "subdomínio" é só mais um domínio `*.vercel.app` apontado pra ele. Nada de
@@ -31,13 +31,13 @@ projetos/<slug>/projeto.json   ← A ÚNICA FONTE DE VERDADE de cada projeto
 - **A vitrine** é Vite + TypeScript sem framework, pré-renderizada, com uma
   função só (`/api/status`).
 
-### Por que `saideira-fabio-araujo.vercel.app` e não `saideira.fabio-araujo.vercel.app`?
+### Por que `danfe-fabio-araujo.vercel.app` e não `danfe.fabio-araujo.vercel.app`?
 
 A Vercel só dá UM nível de nome em `vercel.app`: `a.b.vercel.app` não existe.
-O mais perto disso sem pagar domínio é `saideira-fabio-araujo.vercel.app`. Com
+O mais perto disso sem pagar domínio é `danfe-fabio-araujo.vercel.app`. Com
 domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.:
 `"fabioaraujo.dev"`) e rode `npm run subdominio`: todo mundo vira
-`saideira.fabioaraujo.dev`. Detalhes em [docs/dominios.md](docs/dominios.md).
+`danfe.fabioaraujo.dev`. Detalhes em [docs/dominios.md](docs/dominios.md).
 
 ---
 
@@ -87,8 +87,8 @@ no projeto dele, e a conexão chega por variável de ambiente (nunca no código)
 
 | Projeto | Banco | Onde | Variável |
 | --- | --- | --- | --- |
-| saideira | Postgres | Neon `saideira-db` (integração Vercel) | `DATABASE_URL` |
-| ninguem-sabe | Postgres | Neon `ninguem-sabe-db` (integração Vercel) | `DATABASE_URL` |
+| DANFE (repo `saideira`) | Postgres | Neon `saideira-db` (integração Vercel) | `DATABASE_URL` |
+| amigo secreto 2 (repo `ninguem-sabe`) | Postgres | Neon `ninguem-sabe-db` (integração Vercel) | `DATABASE_URL` |
 | hsk-simulados | Supabase | projeto `hsk-simulados` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` |
 | mybandecopal | Redis | Upstash (integração Vercel) | `KV_REST_API_URL` + `KV_REST_API_TOKEN` |
 | passinho | — | IndexedDB no navegador | — |
@@ -112,6 +112,11 @@ ao Fabio antes.**
   painel de admin, nem refs internas.
 - Na tela da vitrine, **não usar as palavras "portfólio" nem "deploy"**.
 - Projetos em outros repositórios: mexer só se o Fabio pedir naquele repo.
+- **Nomes:** o que se lê (telas, docs, vitrine) usa o nome atual — DANFE, amigo
+  secreto 2. Identificadores antigos ficam: repo/pasta `saideira` e
+  `ninguem-sabe`, pacotes `@saideira/*`, variáveis `SAIDEIRA_*`, bancos
+  `saideira-db`/`ninguem-sabe-db`, projetos da Vercel `saideira`/`ninguem-sabe`.
+  Trocar esses quebra produção e links; não troque sem o Fabio pedir.
 - Nada de recurso pago/novo na nuvem (banco, GPU, domínio) sem ele autorizar.
 - Responder o Fabio sempre em **português do Brasil**.
 

@@ -14,7 +14,7 @@
 
 | Precisa de… | Use | Por quê |
 | --- | --- | --- |
-| dados relacionais, transações, várias funções escrevendo ao mesmo tempo | **Postgres no Neon** | padrão da casa (saideira, ninguem-sabe); grátis, acorda sozinho, driver `pg` comum |
+| dados relacionais, transações, várias funções escrevendo ao mesmo tempo | **Postgres no Neon** | padrão da casa (DANFE, amigo secreto 2); grátis, acorda sozinho, driver `pg` comum |
 | login com Google pronto + banco + storage | Supabase | já usado no hsk-simulados |
 | contador, cache, ranking, chave-valor simples | Redis no Upstash | já usado no mybandecopal; REST, sem conexão aberta |
 | dado só da pessoa, sem servidor | IndexedDB/localStorage | passinho: nada sai do aparelho |
@@ -34,21 +34,21 @@ No código:
   conexões por função: cada função da Vercel tem o próprio pool);
 - migrações rodando na primeira requisição, com `pg_advisory_lock` pra duas
   funções não migrarem juntas (ver `packages/api/src/armazem-postgres.ts` do
-  ninguem-sabe);
+  repo `ninguem-sabe`);
 - toda leitura-e-depois-escrita dentro de transação com `SELECT … FOR UPDATE`
   na linha "dona" (ex.: o grupo);
 - nada de estado em memória entre requisições (cada função é um processo).
 
 Pra testar sem a nuvem: PGlite (Postgres em WebAssembly) servido por socket com
 `@electric-sql/pglite-socket`, e o driver `pg` de verdade apontando pra ele
-(ver `test/postgres.test.ts` do ninguem-sabe).
+(ver `test/postgres.test.ts` do repo `ninguem-sabe`).
 
 ## Onde está cada um hoje
 
 | Projeto | Banco | Recurso | Variável |
 | --- | --- | --- | --- |
-| saideira | Postgres | Neon `saideira-db` | `DATABASE_URL` |
-| ninguem-sabe | Postgres | Neon `ninguem-sabe-db` | `DATABASE_URL` |
+| DANFE (repo `saideira`) | Postgres | Neon `saideira-db` | `DATABASE_URL` |
+| amigo secreto 2 (repo `ninguem-sabe`) | Postgres | Neon `ninguem-sabe-db` | `DATABASE_URL` |
 | hsk-simulados | Supabase | projeto `hsk-simulados` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 | mybandecopal | Redis | Upstash (integração) | `KV_REST_API_URL`, `KV_REST_API_TOKEN` |
 | passinho | navegador | IndexedDB | — |

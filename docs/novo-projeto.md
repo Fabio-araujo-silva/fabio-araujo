@@ -11,12 +11,12 @@ A vitrine não hospeda nada: cada projeto é um projeto da Vercel no time
 | Formato | Exemplo | Como publica |
 | --- | --- | --- |
 | Site estático (HTML/JS, sem servidor) | passinho | `deploy.pastaEstatica` — o hub copia e publica |
-| App com API própria (Hono, Express…) | saideira, ninguem-sabe | Build Output API: um script `build:vercel` monta `.vercel/output` (estático + API numa função) |
+| App com API própria (Hono, Express…) | DANFE, amigo secreto 2 | Build Output API: um script `build:vercel` monta `.vercel/output` (estático + API numa função) |
 | Framework que a Vercel já entende (Vite/Next + `api/`) | mybandecopal | `npx vercel --prod` dentro da pasta |
 
 Servidor Node com estado em memória (WebSocket, SQLite em arquivo, relógio
 de fundo) **não roda como está** em função da Vercel: precisa de banco de
-verdade e de trocar espera em memória por consulta ao banco. O ninguem-sabe é
+verdade e de trocar espera em memória por consulta ao banco. O amigo secreto 2 (repo `ninguem-sabe`) é
 o exemplo de como adaptar (`docs/vercel.md` no repo dele).
 
 ## 1. Criar o manifesto

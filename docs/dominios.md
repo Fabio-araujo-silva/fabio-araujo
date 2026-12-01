@@ -11,7 +11,7 @@
 
 `fabioaraujo.vercel.app` (sem hífen) já era de outra pessoa; por isso o hífen.
 
-### Por que não `saideira.fabio-araujo.vercel.app`
+### Por que não `danfe.fabio-araujo.vercel.app`
 
 `vercel.app` é um domínio da Vercel em que cada nome é solto: dá pra ter
 `qualquer-coisa.vercel.app`, mas não `a.b.vercel.app`. Subdomínio de verdade
@@ -27,7 +27,7 @@ npx vercel domains add <sub>-fabio-araujo.vercel.app <projeto-vercel> --scope fa
 ```
 
 O domínio fica no projeto e segue sozinho cada publicação de produção. Os
-endereços antigos (`saideira-chi.vercel.app`, `mybandecopal.vercel.app`)
+endereços antigos (`saideira-chi.vercel.app`, `saideira-fabio-araujo.vercel.app`, `amgsecreto-fabio-araujo.vercel.app`, `mybandecopal.vercel.app`)
 continuam funcionando; estão em `outrasUrls` e o `npm run saude` confere.
 
 ## Com domínio próprio (quando comprar)

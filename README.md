@@ -13,8 +13,8 @@
 
 | Projeto | Endereço | O que faz |
 | --- | --- | --- |
-| **Saideira** | [saideira-fabio-araujo.vercel.app](https://saideira-fabio-araujo.vercel.app) | Racha a conta do boteco: foto da comanda, cada um no que consumiu, Pix no zap |
-| **Ninguém Sabe** | [amgsecreto-fabio-araujo.vercel.app](https://amgsecreto-fabio-araujo.vercel.app) | Amigo secreto em que ninguém, nem o servidor, descobre quem tirou quem |
+| **DANFE** | [danfe-fabio-araujo.vercel.app](https://danfe-fabio-araujo.vercel.app) | Racha a conta do boteco: foto da comanda, cada um no que consumiu, Pix no zap |
+| **amigo secreto 2** | [amigo-secreto-2-fabio-araujo.vercel.app](https://amigo-secreto-2-fabio-araujo.vercel.app) | Amigo secreto em que ninguém, nem o servidor, descobre quem tirou quem |
 | **HSK Simulados** | [hsk-simulados.vercel.app](https://hsk-simulados.vercel.app) | Simulados do HSK 1–3 e HSKK só com provas oficiais e áudio original |
 | **mybandecopal** | [bandejao-fabio-araujo.vercel.app](https://bandejao-fabio-araujo.vercel.app) | Cardápio do bandejão da USP com calorias e macros |
 | **passinho.** | [passinho-fabio-araujo.vercel.app](https://passinho-fabio-araujo.vercel.app) | Jogo de dança que aprende a coreografia de qualquer vídeo e dá nota pela webcam |
