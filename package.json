@@ -1,0 +1,32 @@
+{
+  "name": "fabio-araujo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vitrine dos projetos do Fabio Araujo que estão no ar, cada um no seu subdomínio.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/gerar.ts && vite",
+    "build": "node scripts/gerar.ts && vite build && node scripts/prerender.ts",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validar": "node scripts/validar.ts",
+    "novo": "node scripts/novo.ts",
+    "subdominio": "node scripts/subdominio.ts",
+    "saude": "node scripts/saude.ts",
+    "capturas": "node scripts/capturas.ts",
+    "publicar": "node scripts/publicar.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
