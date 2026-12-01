@@ -1,0 +1,75 @@
+/*
+ * O fundo: quatro luzes suaves que derivam devagar atrás de tudo.
+ * Cada luz é uma camada própria movida só por transform (compositor), e o
+ * gradiente já nasce desfocado — nada de filter: blur(), que repinta.
+ */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgb(120 130 255 / 0.1), transparent 60%),
+    linear-gradient(180deg, var(--noite-2), var(--noite) 60%);
+}
+
+.luz {
+  position: absolute;
+  width: 78vmax;
+  height: 78vmax;
+  border-radius: 50%;
+  opacity: 0.55;
+  will-change: transform;
+  animation: derivar 48s var(--suave) infinite alternate;
+}
+
+.luz--1 {
+  left: -28vmax;
+  top: -30vmax;
+  background: radial-gradient(closest-side, rgb(92 84 255 / 0.55), rgb(92 84 255 / 0.12) 55%, transparent);
+}
+
+.luz--2 {
+  right: -32vmax;
+  top: -12vmax;
+  background: radial-gradient(closest-side, rgb(0 196 180 / 0.38), rgb(0 196 180 / 0.08) 55%, transparent);
+  animation-duration: 62s;
+  animation-delay: -18s;
+}
+
+.luz--3 {
+  left: 12vmax;
+  bottom: -48vmax;
+  background: radial-gradient(closest-side, rgb(255 79 216 / 0.3), rgb(255 79 216 / 0.06) 55%, transparent);
+  animation-duration: 74s;
+  animation-delay: -30s;
+}
+
+.luz--4 {
+  right: -20vmax;
+  bottom: -40vmax;
+  background: radial-gradient(closest-side, rgb(242 177 52 / 0.26), rgb(242 177 52 / 0.05) 55%, transparent);
+  animation-duration: 56s;
+  animation-delay: -8s;
+}
+
+@keyframes derivar {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.08);
+  }
+}
+
+/* grão de filme bem leve: tira o aspecto "digital demais" dos gradientes */
+.grao {
+  position: absolute;
+  inset: 0;
+  background-image: url('/grao.png');
+  background-size: 160px 160px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
