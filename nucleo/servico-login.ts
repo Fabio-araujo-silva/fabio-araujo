@@ -1,0 +1,187 @@
+/**
+ * O serviço de login da vitrine: as quatro rotas, como funções puras que
+ * recebem um pedido simples e devolvem uma resposta simples. As funções da
+ * Vercel (api/entrar*.ts, api/sair.ts, api/jwks.ts) só adaptam req/res.
+ *
+ *   GET /api/entrar?volta=<url>     → já entrou na vitrine? volta na hora com o token.
+ *                                     Senão, vai pro Google (PKCE + estado num cookie selado).
+ *   GET /api/entrar/google?code&state → troca o código, cria a sessão da vitrine
+ *                                     (cookie de 30 dias) e volta com o token.
+ *   GET /api/sair?volta=<url>       → apaga a sessão da vitrine e volta.
+ *   GET /.well-known/jwks.json      → a chave pública, pros apps conferirem o token.
+ */
+import {
+  abrirSelo,
+  aleatorio,
+  assinarToken,
+  cookie,
+  desafioPkce,
+  jwks,
+  lerCookies,
+  lerIdTokenGoogle,
+  segredoDosSelos,
+  selar,
+  verificarToken,
+  voltaPermitida,
+  type DadosDoToken,
+  type ParDeChaves,
+  type Usuario,
+} from './login.ts'
+
+export const DIAS_DE_SESSAO = 30
+const SEG_DIA = 86_400
+const COOKIE_SESSAO = 'fa_sessao'
+const COOKIE_OAUTH = 'fa_oauth'
+
+export interface ConfigLogin {
+  /** endereço da vitrine, sem barra no fim (emissor dos tokens) */
+  hub: string
+  clientId: string
+  clientSecret: string
+  chave: ParDeChaves
+  /** origens que podem receber token (projetos com "login": true) */
+  origens: ReadonlySet<string>
+}
+
+export interface Pedido {
+  url: string
+  cookie?: string
+}
+
+export interface Resposta {
+  status: number
+  headers: Record<string, string | string[]>
+  corpo?: string
+}
+
+export interface Deps {
+  fetch?: typeof fetch
+  agora?: () => number
+}
+
+const seg = (d: Deps) => Math.floor((d.agora?.() ?? Date.now()) / 1000)
+
+function redirecionar(para: string, cookies: string[] = []): Resposta {
+  return { status: 302, headers: { location: para, 'cache-control': 'no-store', ...(cookies.length ? { 'set-cookie': cookies } : {}) } }
+}
+
+function pagina(status: number, titulo: string, texto: string): Resposta {
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+  return {
+    status,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    corpo: `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)}</title><body style="font:16px system-ui;background:#09090b;color:#f5f5f7;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center"><div><h1 style="font-size:22px">${esc(titulo)}</h1><p style="color:#a1a1aa;max-width:46ch">${esc(texto)}</p></div>`,
+  }
+}
+
+function tokenPara(u: Usuario, aud: string, amr: DadosDoToken['amr'], c: ConfigLogin, agora: number): string {
+  return assinarToken({ ...u, iss: c.hub, aud, iat: agora, exp: agora + DIAS_DE_SESSAO * SEG_DIA, amr }, c.chave)
+}
+
+/** O token vai no fragmento: não aparece em log de servidor nem no Referer. */
+function voltarCom(url: string, token: string, cookies: string[] = []): Resposta {
+  return redirecionar(`${url}#fa_login=${token}`, cookies)
+}
+
+interface EstadoOAuth {
+  nonce: string
+  verificador: string
+  volta: string
+  origem: string
+  exp: number
+}
+
+export function entrar(p: Pedido, c: ConfigLogin, d: Deps = {}): Resposta {
+  const u = new URL(p.url)
+  const volta = voltaPermitida(u.searchParams.get('volta'), c.origens)
+  if (!volta) return pagina(400, 'Endereço de volta não permitido', 'Esse app não está liberado pra usar o login da vitrine.')
+  const agora = seg(d)
+
+  // já entrou na vitrine (outro app, outro dia): volta na hora, sem passar pelo Google
+  const sessao = lerCookies(p.cookie)[COOKIE_SESSAO]
+  if (sessao && u.searchParams.get('trocar') !== '1') {
+    try {
+      const s = verificarToken(sessao, c.chave.publica, { iss: c.hub, aud: c.hub, agora })
+      const { sub, email, nome, foto } = s
+      return voltarCom(volta.url, tokenPara({ sub, email, nome, foto }, volta.origem, 'sessao', c, agora))
+    } catch {
+      // sessão velha ou de outra chave: segue pro Google
+    }
+  }
+
+  const estado: EstadoOAuth = { nonce: aleatorio(16), verificador: aleatorio(32), volta: volta.url, origem: volta.origem, exp: agora + 600 }
+  const google = new URL('https://accounts.google.com/o/oauth2/v2/auth')
+  google.search = new URLSearchParams({
+    client_id: c.clientId,
+    redirect_uri: `${c.hub}/api/entrar/google`,
+    response_type: 'code',
+    scope: 'openid email profile',
+    state: estado.nonce,
+    code_challenge: desafioPkce(estado.verificador),
+    code_challenge_method: 'S256',
+    prompt: 'select_account',
+  }).toString()
+  return redirecionar(google.href, [cookie(COOKIE_OAUTH, selar(estado, segredoDosSelos(c.chave)), 600, '/api/entrar')])
+}
+
+export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Promise<Resposta> {
+  const u = new URL(p.url)
+  const agora = seg(d)
+  const apagarEstado = cookie(COOKIE_OAUTH, '', 0, '/api/entrar')
+  const estado = abrirSelo<EstadoOAuth>(lerCookies(p.cookie)[COOKIE_OAUTH], segredoDosSelos(c.chave))
+  if (u.searchParams.get('error')) {
+    const volta = estado && voltaPermitida(estado.volta, c.origens)
+    return volta ? redirecionar(`${volta.url}#fa_login_erro=cancelado`, [apagarEstado]) : pagina(400, 'Login cancelado', 'Você pode fechar esta aba.')
+  }
+  if (!estado || estado.exp < agora || estado.nonce !== u.searchParams.get('state')) {
+    return pagina(400, 'Login expirado', 'Esse pedido de login venceu ou não veio daqui. Volte pro app e tente de novo.')
+  }
+  const volta = voltaPermitida(estado.volta, c.origens)
+  const codigo = u.searchParams.get('code')
+  if (!volta || !codigo) return pagina(400, 'Login inválido', 'Faltou informação no retorno do Google.')
+
+  const f = d.fetch ?? fetch
+  let usuario: Usuario
+  try {
+    const r = await f('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code: codigo,
+        client_id: c.clientId,
+        client_secret: c.clientSecret,
+        redirect_uri: `${c.hub}/api/entrar/google`,
+        grant_type: 'authorization_code',
+        code_verifier: estado.verificador,
+      }),
+    })
+    const j = (await r.json()) as { id_token?: string }
+    if (!r.ok || !j.id_token) throw new Error(`google ${r.status}`)
+    usuario = lerIdTokenGoogle(j.id_token, c.clientId, agora)
+  } catch {
+    return pagina(502, 'O Google não confirmou o login', 'Tente de novo em instantes.')
+  }
+
+  const sessao = tokenPara(usuario, c.hub, 'google', c, agora)
+  return voltarCom(volta.url, tokenPara(usuario, volta.origem, 'google', c, agora), [
+    apagarEstado,
+    cookie(COOKIE_SESSAO, sessao, DIAS_DE_SESSAO * SEG_DIA),
+  ])
+}
+
+export function sair(p: Pedido, c: ConfigLogin): Resposta {
+  const volta = voltaPermitida(new URL(p.url).searchParams.get('volta'), c.origens)
+  return redirecionar(volta?.url ?? c.hub, [cookie(COOKIE_SESSAO, '', 0)])
+}
+
+export function chavePublica(c: Pick<ConfigLogin, 'chave'>): Resposta {
+  return {
+    status: 200,
+    headers: {
+      'content-type': 'application/json',
+      'cache-control': 'public, max-age=300, s-maxage=3600',
+      'access-control-allow-origin': '*',
+    },
+    corpo: JSON.stringify(jwks(c.chave)),
+  }
+}
