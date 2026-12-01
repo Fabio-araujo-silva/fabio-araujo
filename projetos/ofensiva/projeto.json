@@ -1,0 +1,48 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "ofensiva",
+  "nome": "ofensiva",
+  "frase": {
+    "pt": "Rastreador de hábitos com ofensiva estilo Duolingo e o ano inteiro num mapa de calor.",
+    "en": "Habit tracker with Duolingo-style streaks and the whole year in a heatmap."
+  },
+  "descricao": {
+    "pt": "Cada pessoa monta os próprios hábitos (número com meta, checklist, sim ou não, níveis), e cada dia acende a chama se você fez o suficiente. Tem mapa de calor por hábito, voltar no tempo pra registrar o dia que esqueceu, tarefas do dia e da semana, pomodoro com matérias e estéticas próprias, provérbio e horóscopo chinês do dia e o Claudinho, um mini Claude que te incentiva. Online, você entra com a conta Google e a sua ofensiva fica salva na nuvem.",
+    "en": "Everyone sets up their own habits (numeric goals, checklists, yes/no, levels), and each day lights the flame if you did enough. Per-habit heatmaps, going back in time to log a day you forgot, daily and weekly tasks, a pomodoro with subjects and themes, a daily Chinese proverb and horoscope, and Claudinho, a tiny Claude that cheers you on. Online, you sign in with Google and your streak is saved in the cloud."
+  },
+  "destaques": [
+    { "pt": "Entra com Google (o login da vitrine) e cada conta tem a própria ofensiva", "en": "Google sign-in (the showcase's login) and every account has its own streak" },
+    { "pt": "Nunca troca dados por um estado vazio, com histórico de proteção por conta", "en": "Never overwrites data with an empty state, with per-account protection history" },
+    { "pt": "Painel de admin com quem entra, quando, como e de onde", "en": "Admin panel with who signs in, when, how and from where" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "ofensiva",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["JavaScript", "Node", "Postgres", "Google login", "Claude API"],
+  "cor": "#ff9a3c",
+  "capa": "capa.webp",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/ofensiva", "publico": true },
+  "saude": { "url": "https://ofensiva-fabio-araujo.vercel.app/api/saude" },
+  "vercel": { "projeto": "ofensiva" },
+  "pastaLocal": "../ofensiva",
+  "deploy": {
+    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
+    "automatico": false,
+    "notas": "No PC continua o modo local (npm start, porta 4848, dados/estado.json). Online: public/ marcado como nuvem + login.js da vitrine e a API em nuvem/ (Postgres). O painel do admin fica em /admin (OFENSIVA_ADMINS, padrão araujo.fabio@usp.br). Levar um estado do PC pra uma conta: node --env-file=.env.local scripts/importar-nuvem.mjs <email>."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "ofensiva-db",
+    "env": "DATABASE_URL",
+    "notas": "Tabelas criadas sozinhas (nuvem/banco.js): usuarios, estados, estados_historico (proteção, 120 por conta) e acessos."
+  },
+  "envs": [
+    { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon), posto pela integração." },
+    { "nome": "OFENSIVA_ADMINS", "segredo": false, "obrigatoria": false, "descricao": "E-mails que veem o /admin, separados por vírgula (padrão araujo.fabio@usp.br)." }
+  ],
+  "login": true,
+  "ordem": 3,
+  "destaque": false
+}
