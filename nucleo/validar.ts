@@ -27,6 +27,7 @@ const CAMPOS_CONHECIDOS = new Set([
   'subdominio',
   'url',
   'outrasUrls',
+  'apelidos',
   'status',
   'ano',
   'stack',
@@ -102,6 +103,14 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
     else o.outrasUrls.forEach((u, i) => ehUrlHttps(u) || erro(`outrasUrls[${i}]`, 'precisa ser https'))
   }
 
+  if (o.apelidos !== undefined) {
+    if (!Array.isArray(o.apelidos)) erro('apelidos', 'lista de slugs antigos')
+    else
+      o.apelidos.forEach((a, i) => {
+        if (typeof a !== 'string' || !SLUG.test(a) || SLUGS_RESERVADOS.has(a)) erro(`apelidos[${i}]`, 'slug antigo inválido')
+      })
+  }
+
   // vitrine
   if (!STATUS.includes(o.status as never)) erro('status', `use ${STATUS.map((s) => `"${s}"`).join(', ')}`)
   if (typeof o.ano !== 'number' || !Number.isInteger(o.ano) || o.ano < 2000 || o.ano > 2100) erro('ano', 'ano com 4 dígitos')
@@ -167,10 +176,13 @@ export function validarConjunto(projetos: Projeto[]): Problema[] {
   const p: Problema[] = []
   const vistos = new Map<string, string>()
   for (const pr of projetos) {
-    for (const [chave, valor] of [
+    const usos: Array<[string, string | undefined]> = [
       ['slug', pr.slug],
       ['subdominio', pr.subdominio],
-    ] as const) {
+      // apelido disputa espaço com slug: os dois viram /<nome> na vitrine
+      ...(pr.apelidos ?? []).map((a): [string, string] => ['slug', a]),
+    ]
+    for (const [chave, valor] of usos) {
       if (!valor) continue
       const id = `${chave}:${valor}`
       const dono = vistos.get(id)

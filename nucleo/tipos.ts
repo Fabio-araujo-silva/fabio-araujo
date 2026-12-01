@@ -74,6 +74,8 @@ export interface Projeto {
   url?: string
   /** outros endereços que também servem o mesmo projeto */
   outrasUrls?: string[]
+  /** slugs antigos: /<apelido> e /ir/<apelido> na vitrine redirecionam pro slug atual */
+  apelidos?: string[]
   status: Status
   /** ano em que o projeto nasceu */
   ano: number

@@ -20,6 +20,8 @@ export interface ProjetoNaVitrine {
   /** só quando o repositório é público */
   repo: string | null
   destaque: boolean
+  /** slugs antigos que redirecionam pra este */
+  apelidos: string[]
 }
 
 export interface DadosDaVitrine {

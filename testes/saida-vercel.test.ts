@@ -49,3 +49,20 @@ describe('CSP', () => {
     expect(CSP).toContain("frame-ancestors 'none'")
   })
 })
+
+describe('apelidos (nomes antigos)', () => {
+  const { routes } = configDaSaida([{ slug: 'danfe', url: 'https://danfe-fabio-araujo.vercel.app', apelidos: ['saideira'] }])
+
+  it('/saideira vai pra /danfe e /ir/saideira vai pro endereço novo', () => {
+    expect(routes.find((r) => r.src === '^/saideira/?$')).toMatchObject({ status: 308, headers: { location: '/danfe' } })
+    expect(routes.find((r) => r.src === '^/ir/saideira/?$')).toMatchObject({
+      status: 307,
+      headers: { location: 'https://danfe-fabio-araujo.vercel.app' },
+    })
+  })
+
+  it('o redirecionamento vem antes do filesystem', () => {
+    const fs = routes.findIndex((r) => r.handle === 'filesystem')
+    expect(routes.findIndex((r) => r.src === '^/saideira/?$')).toBeLessThan(fs)
+  })
+})

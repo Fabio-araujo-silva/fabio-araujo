@@ -33,7 +33,9 @@ export const CABECALHOS = {
 
 type Rota = Record<string, unknown>
 
-export function rotas(projetos: Pick<ProjetoNaVitrine, 'slug' | 'url'>[]): Rota[] {
+type ProjetoDaRota = Pick<ProjetoNaVitrine, 'slug' | 'url'> & { apelidos?: string[] }
+
+export function rotas(projetos: ProjetoDaRota[]): Rota[] {
   const slugs = projetos.map((p) => p.slug)
   return [
     // segurança em tudo
@@ -52,6 +54,13 @@ export function rotas(projetos: Pick<ProjetoNaVitrine, 'slug' | 'url'>[]): Rota[
       status: 307,
       headers: { location: p.url, 'cache-control': 'public, max-age=300' },
     })),
+    // nomes antigos: /saideira → /danfe, /ir/saideira → endereço do projeto
+    ...projetos.flatMap((p) =>
+      (p.apelidos ?? []).flatMap((a) => [
+        { src: `^/${a}/?$`, status: 308, headers: { location: `/${p.slug}` } },
+        { src: `^/ir/${a}/?$`, status: 307, headers: { location: p.url, 'cache-control': 'public, max-age=300' } },
+      ]),
+    ),
     // função do status
     { src: '^/api/status/?$', dest: '/api/status' },
     // barra no fim → sem barra
@@ -64,7 +73,7 @@ export function rotas(projetos: Pick<ProjetoNaVitrine, 'slug' | 'url'>[]): Rota[
   ]
 }
 
-export function configDaSaida(projetos: Pick<ProjetoNaVitrine, 'slug' | 'url'>[]) {
+export function configDaSaida(projetos: ProjetoDaRota[]) {
   return { version: 3, routes: rotas(projetos) }
 }
 

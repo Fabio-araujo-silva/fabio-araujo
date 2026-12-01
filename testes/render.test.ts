@@ -18,6 +18,7 @@ const projeto = (slug: string, extra: Partial<ProjetoNaVitrine> = {}): ProjetoNa
   capa: `/capas/${slug}.webp`,
   repo: null,
   destaque: false,
+  apelidos: [],
   ...extra,
 })
 

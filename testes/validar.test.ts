@@ -141,3 +141,16 @@ describe('validarHub', () => {
     expect(r.map((p) => p.campo)).toEqual(expect.arrayContaining(['url', 'subdominios.modelo', 'subdominios.dominioProprio']))
   })
 })
+
+describe('apelidos', () => {
+  it('aceita slugs antigos e recusa inválidos ou reservados', () => {
+    expect(campos({ ...bom(), apelidos: ['nome-antigo'] })).toEqual([])
+    expect(campos({ ...bom(), apelidos: ['Nome Antigo', 'api'] })).toEqual(expect.arrayContaining(['apelidos[0]', 'apelidos[1]']))
+  })
+
+  it('apelido não pode bater com o slug de outro projeto', () => {
+    const a = { ...bom(), slug: 'danfe', subdominio: 'danfe', apelidos: ['saideira'] } as unknown as Projeto
+    const b = { ...bom(), slug: 'saideira', subdominio: 'outro' } as unknown as Projeto
+    expect(validarConjunto([a, b]).length).toBe(1)
+  })
+})

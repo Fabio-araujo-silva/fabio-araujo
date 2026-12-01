@@ -27,6 +27,7 @@ export function montarVitrine(hub: HubConfig, projetos: ProjetoResolvido[]): Dad
         capa: p.capa ? `/capas/${p.slug}${extname(p.capa)}` : null,
         repo: p.repo?.publico ? p.repo.url : null,
         destaque: p.destaque ?? false,
+        apelidos: p.apelidos ?? [],
       }),
     ),
   }
