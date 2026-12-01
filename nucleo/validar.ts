@@ -41,6 +41,7 @@ const CAMPOS_CONHECIDOS = new Set([
   'banco',
   'envs',
   'ordem',
+  'login',
   'destaque',
 ])
 
@@ -123,6 +124,7 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
   }
   if (typeof o.ordem !== 'number' || !Number.isFinite(o.ordem)) erro('ordem', 'número (menor aparece primeiro)')
   if (o.destaque !== undefined && typeof o.destaque !== 'boolean') erro('destaque', 'true ou false')
+  if (o.login !== undefined && typeof o.login !== 'boolean') erro('login', 'true ou false')
 
   // código e operação
   if (o.repo !== undefined) {

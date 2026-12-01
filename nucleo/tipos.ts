@@ -106,6 +106,8 @@ export interface Projeto {
   deploy?: Deploy
   banco?: Banco
   envs?: VariavelDeAmbiente[]
+  /** usa o login com Google da vitrine (libera os endereços dele pra receber token) */
+  login?: boolean
   /** ordem na vitrine (menor primeiro) */
   ordem: number
   /** cartão grande na grade */

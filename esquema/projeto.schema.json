@@ -118,6 +118,7 @@
         }
       }
     },
+    "login": { "type": "boolean", "description": "Usa o login com Google da vitrine (docs/login.md): os endereços dele podem receber token." },
     "ordem": { "type": "number" },
     "destaque": { "type": "boolean" }
   }
