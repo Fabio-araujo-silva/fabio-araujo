@@ -11,24 +11,48 @@
     "en": "Import any video (TikTok, Reels, a dance class), the pose model reads the dancer frame by frame, then you dance in front of the camera for a score, combos and stars. It compares the direction of 9 body segments, so height and distance to the camera don't matter, and it has 0.5x speed, a ghost of your skeleton and a loop drill on the part you missed most. Everything runs in the browser: the video and the camera never leave your computer."
   },
   "destaques": [
-    { "pt": "MediaPipe em WebAssembly: 33 pontos do corpo a 15 quadros por segundo", "en": "MediaPipe in WebAssembly: 33 body landmarks at 15 fps" },
-    { "pt": "Espelho pelo lado da tela, não pelo rótulo esquerdo/direito", "en": "Mirroring by screen side, not by left/right labels" },
-    { "pt": "Zero servidor: coreografias e recordes no IndexedDB", "en": "No server: choreographies and high scores live in IndexedDB" }
+    {
+      "pt": "MediaPipe em WebAssembly: 33 pontos do corpo a 15 quadros por segundo",
+      "en": "MediaPipe in WebAssembly: 33 body landmarks at 15 fps"
+    },
+    {
+      "pt": "Espelho pelo lado da tela, não pelo rótulo esquerdo/direito",
+      "en": "Mirroring by screen side, not by left/right labels"
+    },
+    {
+      "pt": "Zero servidor: coreografias e recordes no IndexedDB",
+      "en": "No server: choreographies and high scores live in IndexedDB"
+    }
   ],
   "tipo": "subdominio",
   "subdominio": "passinho",
   "status": "no-ar",
   "ano": 2026,
-  "stack": ["JavaScript", "MediaPipe", "WebAssembly", "IndexedDB"],
+  "stack": [
+    "JavaScript",
+    "MediaPipe",
+    "WebAssembly",
+    "IndexedDB"
+  ],
   "cor": "#ff4fd8",
-  "repo": { "url": "https://github.com/Fabio-araujo-silva/kinect-2-dance", "publico": true },
-  "saude": { "url": "https://passinho-fabio-araujo.vercel.app" },
-  "vercel": { "projeto": "kinect-2-dance" },
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/kinect-2-dance",
+    "publico": true
+  },
+  "saude": {
+    "url": "https://passinho-fabio-araujo.vercel.app"
+  },
+  "vercel": {
+    "projeto": "kinect-2-dance"
+  },
   "pastaLocal": "../kinect-2-dance",
   "deploy": {
-    "comandos": ["npx vercel deploy --prod --yes"],
+    "pastaEstatica": "web",
+    "ignorar": [
+      "teste"
+    ],
     "automatico": false,
-    "notas": "Site estático: o vercel.json do repo serve a pasta web/ como está. Webcam exige https (a Vercel já dá)."
+    "notas": "Publicado pelo hub (npm run publicar-projeto passinho): a pasta web/ é copiada pra .publicacoes/passinho com um vercel.json de site estático, sem mexer no repo kinect-2-dance. Webcam exige https (a Vercel já dá)."
   },
   "banco": {
     "tipo": "navegador",
