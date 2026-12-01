@@ -42,7 +42,7 @@ export function cartao(p: ProjetoNaVitrine, idioma: Idioma, i: number): Html {
       <div class="cartao__topo">${selo(p, idioma)}<span class="cartao__ano">${p.ano}</span></div>
       <h3 class="cartao__nome">${p.nome}</h3>
       <p class="cartao__frase">${texto(p.frase, idioma)}</p>
-      <span class="endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span></span>
+      <span class="endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span><span class="endereco__estado" data-aviso="${p.slug}"></span></span>
     </div>
     ${capa(p, idioma, 'cartao__capa')}
   </article>`

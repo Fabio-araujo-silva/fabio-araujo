@@ -51,6 +51,12 @@ export function pintarStatus(raiz: ParentNode, idioma: Idioma, resposta: Respost
     el.setAttribute('aria-label', t.estado[estado])
     el.title = t.estado[estado] + (s?.ms !== undefined ? ` · ${s.ms} ms` : '')
   })
+  // em texto também, não só na cor: "lento" e "fora do ar" aparecem ao lado do endereço
+  raiz.querySelectorAll<HTMLElement>('[data-aviso]').forEach((el) => {
+    const s = porSlug.get(el.dataset.aviso!)
+    el.textContent = s && (s.estado === 'lento' || s.estado === 'fora') ? t.estado[s.estado] : ''
+    el.dataset.estado = s?.estado ?? ''
+  })
   raiz.querySelectorAll<HTMLElement>('[data-ms]').forEach((el) => {
     const s = porSlug.get(el.dataset.ms!)
     el.textContent = s?.ms !== undefined && s.estado !== 'fora' ? `${t.estado[s.estado]} · ${s.ms} ms` : s ? t.estado[s.estado] : ''

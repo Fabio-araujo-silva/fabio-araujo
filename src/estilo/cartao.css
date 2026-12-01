@@ -218,6 +218,24 @@
   text-overflow: ellipsis;
 }
 
+.endereco__estado {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.endereco__estado:empty {
+  display: none;
+}
+
+.endereco__estado[data-estado='fora'] {
+  color: var(--fora);
+}
+
+.endereco__estado[data-estado='lento'] {
+  color: var(--lento);
+}
+
 .cartao__seta {
   position: absolute;
   top: 22px;
