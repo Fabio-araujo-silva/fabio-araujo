@@ -6,25 +6,25 @@
   color-scheme: dark;
 
   /* fundo e tinta */
-  --noite: #06070a;
-  --noite-2: #0b0d13;
-  --tinta: #f4f6fb;
-  --tinta-2: rgb(232 237 250 / 0.66);
-  --tinta-3: rgb(232 237 250 / 0.42);
+  --noite: #09090b;
+  --noite-2: #0e0e10;
+  --tinta: #f5f5f7;
+  --tinta-2: rgb(236 236 240 / 0.66);
+  --tinta-3: rgb(236 236 240 / 0.42);
 
   /* vidro */
   --vidro: rgb(255 255 255 / 0.055);
   --vidro-forte: rgb(255 255 255 / 0.09);
   --vidro-borda: rgb(255 255 255 / 0.12);
-  --vidro-brilho: rgb(255 255 255 / 0.32);
-  --vidro-solido: rgb(16 18 26 / 0.88);
+  --vidro-brilho: rgb(255 255 255 / 0.2);
+  --vidro-solido: rgb(18 18 20 / 0.92);
   --sombra-funda: 0 40px 80px -40px rgb(0 0 0 / 0.75), 0 12px 24px -12px rgb(0 0 0 / 0.45);
 
   /* estados */
   --ok: #3ddc97;
   --lento: #f5c451;
   --fora: #ff5c6c;
-  --cinza: rgb(232 237 250 / 0.35);
+  --cinza: rgb(236 236 240 / 0.35);
 
   /* forma */
   --raio-g: 32px;
@@ -44,6 +44,6 @@
   --fonte: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fonte-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  /* cor de destaque padrão (cada projeto troca pela dele em cores.css) */
-  --cor: #8b9dff;
+  /* destaque neutro: a vitrine não usa cor; quem tem cor são as telas dos apps */
+  --cor: #f5f5f7;
 }

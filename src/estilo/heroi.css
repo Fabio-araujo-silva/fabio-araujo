@@ -30,10 +30,6 @@
   letter-spacing: -0.06em;
   padding-bottom: 0.08em;
   color: var(--tinta);
-  background: linear-gradient(180deg, #ffffff 30%, rgb(196 204 238 / 0.75));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .heroi__frase {

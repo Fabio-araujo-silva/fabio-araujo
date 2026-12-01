@@ -37,7 +37,7 @@
 }
 
 .folha::backdrop {
-  background: rgb(4 5 8 / 0);
+  background: rgb(5 5 6 / 0);
   transition:
     background-color var(--medio) var(--suave),
     overlay var(--medio) allow-discrete,
@@ -45,12 +45,12 @@
 }
 
 .folha[open]::backdrop {
-  background: rgb(4 5 8 / 0.72);
+  background: rgb(5 5 6 / 0.72);
 }
 
 @starting-style {
   .folha[open]::backdrop {
-    background: rgb(4 5 8 / 0);
+    background: rgb(5 5 6 / 0);
   }
 }
 
@@ -63,7 +63,7 @@
   border-radius: var(--raio-g);
   border: 1px solid transparent;
   background:
-    linear-gradient(180deg, rgb(30 33 46 / 0.82), rgb(14 16 24 / 0.86)) padding-box,
+    linear-gradient(180deg, rgb(30 30 33 / 0.85), rgb(15 15 17 / 0.9)) padding-box,
     linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
@@ -103,7 +103,6 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--cor) 38%, transparent), transparent),
     rgb(255 255 255 / 0.02);
   border-right: 1px solid rgb(255 255 255 / 0.08);
 }
@@ -114,7 +113,7 @@
   border-radius: 24px 24px 0 0;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-bottom: 0;
-  box-shadow: 0 -20px 60px -26px var(--cor);
+  box-shadow: 0 -20px 50px -26px rgb(0 0 0 / 0.8);
 }
 
 .folha__capa--vazia {
@@ -122,7 +121,7 @@
   place-items: center;
   font-size: 120px;
   font-weight: 700;
-  color: color-mix(in srgb, var(--cor) 60%, white);
+  color: var(--tinta-2);
 }
 
 /*
@@ -200,8 +199,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cor);
-  box-shadow: 0 0 12px var(--cor);
+  background: var(--tinta-3);
 }
 
 .folha__acoes {

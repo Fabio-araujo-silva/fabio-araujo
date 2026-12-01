@@ -31,7 +31,7 @@
 
 .vidro-real {
   background:
-    linear-gradient(180deg, rgb(28 31 42 / 0.55), rgb(16 18 26 / 0.45)) padding-box,
+    linear-gradient(180deg, rgb(30 30 33 / 0.6), rgb(18 18 20 / 0.5)) padding-box,
     linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
@@ -41,7 +41,7 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vidro-real {
     background:
-      linear-gradient(180deg, rgb(26 29 40 / 0.94), rgb(16 18 26 / 0.94)) padding-box,
+      linear-gradient(180deg, rgb(28 28 31 / 0.95), rgb(17 17 19 / 0.95)) padding-box,
       linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
   }
 }
@@ -70,7 +70,6 @@
 .botao--claro {
   background: var(--tinta);
   color: var(--noite);
-  box-shadow: 0 10px 30px -12px rgb(255 255 255 / 0.45);
 }
 
 .botao--claro:hover {
@@ -87,16 +86,14 @@
   background: var(--vidro-forte);
 }
 
+/* o botão principal (Abrir): branco, sem cor de projeto */
 .botao--cor {
-  background: color-mix(in srgb, var(--cor) 88%, white);
-  color: #0b0b10;
-  box-shadow:
-    0 14px 34px -14px var(--cor),
-    inset 0 1px 0 rgb(255 255 255 / 0.45);
+  background: var(--tinta);
+  color: var(--noite);
 }
 
 .botao--cor:hover {
-  background: color-mix(in srgb, var(--cor) 70%, white);
+  background: white;
 }
 
 .botao--mudo {
@@ -175,9 +172,9 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--cor) 55%, white);
-  background: color-mix(in srgb, var(--cor) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cor) 32%, transparent);
+  color: var(--tinta-2);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
 }
 
 .chips {

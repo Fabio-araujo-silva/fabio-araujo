@@ -60,13 +60,13 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--cor) 70%, white);
+  outline: 2px solid var(--tinta);
   outline-offset: 3px;
   border-radius: 12px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--cor) 45%, transparent);
+  background: rgb(255 255 255 / 0.25);
   color: white;
 }
 

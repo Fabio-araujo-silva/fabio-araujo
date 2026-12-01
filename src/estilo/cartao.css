@@ -67,18 +67,6 @@
   --altura-capa: 380px;
 }
 
-/* brilho da cor do projeto, vindo de baixo (estático) */
-.cartao::before {
-  content: '';
-  position: absolute;
-  inset: auto -20% -38% -20%;
-  height: 80%;
-  z-index: -1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--cor) 42%, transparent), transparent);
-  opacity: 0.75;
-  transition: opacity var(--medio) var(--suave);
-}
-
 /* reflexo que segue o ponteiro (--mx/--my vêm do brilho.ts) */
 .cartao::after {
   content: '';
@@ -89,7 +77,7 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, -20%),
-    rgb(255 255 255 / 0.11),
+    rgb(255 255 255 / 0.06),
     transparent 60%
   );
   opacity: 0;
@@ -98,10 +86,6 @@
 
 .cartao:hover {
   transform: translate3d(0, -6px, 0);
-}
-
-.cartao:hover::before {
-  opacity: 1;
 }
 
 .cartao:hover::after {
@@ -170,9 +154,9 @@
   border-radius: 26px 26px 0 0;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-bottom: 0;
-  background: #0d0f15;
+  background: #0e0e10;
   box-shadow:
-    0 -18px 50px -24px color-mix(in srgb, var(--cor) 70%, transparent),
+    0 -18px 40px -24px rgb(0 0 0 / 0.7),
     inset 0 1px 0 rgb(255 255 255 / 0.12);
   transition: transform var(--medio) var(--mola);
 }
@@ -197,8 +181,8 @@
   place-items: center;
   font-size: 96px;
   font-weight: 700;
-  color: color-mix(in srgb, var(--cor) 60%, white);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--cor) 22%, #0d0f15), #0d0f15);
+  color: var(--tinta-2);
+  background: linear-gradient(180deg, #17171a, #0d0d0f);
 }
 
 .endereco {
