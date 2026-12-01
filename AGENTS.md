@@ -120,7 +120,7 @@ ao Fabio antes.**
 ## 6. Verificar antes de dizer que terminou
 
 ```bash
-npm run validar && npm run typecheck && npm test && npm run build
+npm run verificar      # validar + typecheck + testes + build, de uma vez
 npm run saude          # todos os endereços de pé?
 ```
 

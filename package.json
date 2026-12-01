@@ -15,6 +15,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "validar": "node scripts/validar.ts",
+    "verificar": "npm run validar && npm run typecheck && npm test && npm run build",
     "novo": "node scripts/novo.ts",
     "subdominio": "node scripts/subdominio.ts",
     "saude": "node scripts/saude.ts",
