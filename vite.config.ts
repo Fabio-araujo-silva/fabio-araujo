@@ -20,8 +20,31 @@ function statusNoDev(): Plugin {
   }
 }
 
+/**
+ * Pré-carrega a Geist (latin) no <head>: o nome grande aparece já na letra
+ * certa, sem trocar de fonte no meio (o arquivo tem hash, então o nome só se
+ * sabe depois do build).
+ */
+function preloadDaFonte(): Plugin {
+  return {
+    name: 'preload-da-fonte',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const fontes = Object.keys(ctx.bundle ?? {}).filter((f) => /geist-latin-wght-normal-[\w-]+\.woff2$/.test(f))
+        return fontes.map((f) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' },
+          injectTo: 'head' as const,
+        }))
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [statusNoDev()],
+  plugins: [statusNoDev(), preloadDaFonte()],
   server: { port: 5230, strictPort: true },
   preview: { port: 5231, strictPort: true },
   build: {
