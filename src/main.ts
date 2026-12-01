@@ -22,7 +22,6 @@ import './estilo/leve.css'
 import type { Idioma } from '../nucleo/tipos.ts'
 import type { DadosDaVitrine } from '../nucleo/vitrine.ts'
 import dados from './gerado/vitrine.json'
-import { ligarBrilho } from './brilho.ts'
 import { aplicarModo, modoInicial, vigiarQuadros } from './desempenho.ts'
 import { abrirFolha, fecharSemHistorico, folhaAberta, iniciarFolha, redesenharFolha } from './folha.ts'
 import { idiomaInicial, salvarIdioma, TEXTOS } from './i18n.ts'
@@ -54,8 +53,7 @@ document.documentElement.lang = TEXTOS[idioma].lang
 
 iniciarFolha({ projetos, idioma: () => idioma, tituloBase: vitrine.hub.nome })
 
-// 3. a entrada é toda em CSS (movimento.css); aqui só o reflexo que segue o mouse
-ligarBrilho(app)
+// 3. a entrada é toda em CSS (movimento.css)
 
 // 4. cliques: cartão abre a folha; troca de língua sem recarregar
 app.addEventListener('click', (e) => {
