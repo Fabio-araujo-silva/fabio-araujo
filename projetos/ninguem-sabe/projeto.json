@@ -1,0 +1,46 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "ninguem-sabe",
+  "nome": "Ninguém Sabe",
+  "frase": {
+    "pt": "Amigo secreto em que ninguém, nem o servidor, consegue descobrir quem tirou quem.",
+    "en": "Secret Santa where nobody, not even the server, can find out who drew whom."
+  },
+  "descricao": {
+    "pt": "Num amigo secreto comum, alguém faz o sorteio e por isso sabe o resultado. Aqui esse alguém não existe: os próprios celulares sorteiam, cada um com uma parte, numa corrente de misturas em cebola com compromisso-revelação e envelopes que não revelam o destino. O servidor só guarda caixas cifradas do mesmo tamanho, todo participante audita a rodada inteira e qualquer trapaça é pega antes de algum nome sair.",
+    "en": "In a regular Secret Santa someone runs the draw, so someone knows the result. Here that someone doesn't exist: the phones draw it themselves, each holding a piece, through a chain of onion mixes with commit-reveal randomness and envelopes that hide their recipient. The server only stores same-size encrypted boxes, every participant audits the whole round and any cheating is caught before a single name comes out."
+  },
+  "destaques": [
+    { "pt": "X25519, XChaCha20-Poly1305 e Ed25519 rodando no aparelho de cada um", "en": "X25519, XChaCha20-Poly1305 and Ed25519 running on each person's device" },
+    { "pt": "Todo ciclo tem a mesma chance (testado com qui-quadrado), sem par fechado A↔B", "en": "Every cycle is equally likely (chi-squared tested), no closed A↔B pairs" },
+    { "pt": "Sem cadastro, sem cookie, sem analytics, sem script de terceiros", "en": "No sign-up, no cookies, no analytics, no third-party scripts" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "amgsecreto",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["TypeScript", "React", "Hono", "Postgres", "Criptografia"],
+  "cor": "#c8423f",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/ninguem-sabe", "publico": false },
+  "saude": { "url": "https://amgsecreto-fabio-araujo.vercel.app/api/saude" },
+  "vercel": { "projeto": "ninguem-sabe" },
+  "pastaLocal": "../ninguem-sabe",
+  "deploy": {
+    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
+    "automatico": false,
+    "notas": "Build Output API (scripts/build-vercel.mjs): app estático com a CSP fechada nos cabeçalhos + API numa função Node. Na Vercel a espera longa consulta o banco (não há memória compartilhada entre funções). Docs: docs/vercel.md do repo."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "ninguem-sabe-db",
+    "env": "DATABASE_URL",
+    "notas": "Neon pela integração da Vercel. Sem DATABASE_URL o servidor usa SQLite (node:sqlite) em dados/ninguem-sabe.db. As tabelas são criadas sozinhas na primeira requisição (migrações em packages/api/src/banco*.ts)."
+  },
+  "envs": [
+    { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon). Posta pela integração." },
+    { "nome": "NS_DIAS_ATE_APAGAR", "segredo": false, "obrigatoria": false, "descricao": "Dias sem atividade até o grupo sumir (padrão 90)." }
+  ],
+  "ordem": 2,
+  "destaque": true
+}
