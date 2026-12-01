@@ -21,6 +21,7 @@
     "saude": "node scripts/saude.ts",
     "capturas": "node scripts/capturas.ts",
     "og": "node scripts/og.ts",
+    "login:chave": "node scripts/login-chave.ts",
     "publicar": "node scripts/publicar.ts",
     "publicar-projeto": "node scripts/publicar-projeto.ts"
   },
