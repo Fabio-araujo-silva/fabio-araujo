@@ -14,7 +14,7 @@ import { build } from 'esbuild'
 import type { DadosDaVitrine } from '../nucleo/vitrine.ts'
 import { cinza, lerArgs, negrito, rodar, verde, vermelho } from './lib/cli.ts'
 import { lerHub, RAIZ } from './lib/registro.ts'
-import { configDaSaida, VC_CONFIG_STATUS } from './lib/saida-vercel.ts'
+import { configDaSaida, FUNCOES, VC_CONFIG_FUNCAO } from './lib/saida-vercel.ts'
 
 const { opcoes } = lerArgs()
 const simulado = opcoes.has('dry')
@@ -41,18 +41,20 @@ passo('2. .vercel/output')
 const saida = join(RAIZ, '.vercel', 'output')
 rmSync(saida, { recursive: true, force: true })
 cpSync(join(RAIZ, 'dist'), join(saida, 'static'), { recursive: true })
-const funcao = join(saida, 'functions', 'api', 'status.func')
-mkdirSync(funcao, { recursive: true })
-await build({
-  entryPoints: [join(RAIZ, 'api', 'status.ts')],
-  outfile: join(funcao, 'index.mjs'),
-  bundle: true,
-  platform: 'node',
-  format: 'esm',
-  target: 'node22',
-  logLevel: 'warning',
-})
-writeFileSync(join(funcao, '.vc-config.json'), JSON.stringify(VC_CONFIG_STATUS, null, 2))
+for (const f of FUNCOES) {
+  const funcao = join(saida, 'functions', `${f.rota}.func`)
+  mkdirSync(funcao, { recursive: true })
+  await build({
+    entryPoints: [join(RAIZ, f.arquivo)],
+    outfile: join(funcao, 'index.mjs'),
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    target: 'node22',
+    logLevel: 'warning',
+  })
+  writeFileSync(join(funcao, '.vc-config.json'), JSON.stringify(VC_CONFIG_FUNCAO, null, 2))
+}
 const dados = JSON.parse(readFileSync(join(RAIZ, 'src', 'gerado', 'vitrine.json'), 'utf8')) as DadosDaVitrine
 writeFileSync(join(saida, 'config.json'), JSON.stringify(configDaSaida(dados.projetos), null, 2))
 console.log(verde(`  ✓ ${saida}`))

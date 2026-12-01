@@ -61,8 +61,22 @@ export function rotas(projetos: ProjetoDaRota[]): Rota[] {
         { src: `^/ir/${a}/?$`, status: 307, headers: { location: p.url, 'cache-control': 'public, max-age=300' } },
       ]),
     ),
-    // função do status
+    // funções: status e o login com Google (docs/login.md)
     { src: '^/api/status/?$', dest: '/api/status' },
+    { src: '^/api/entrar/google/?$', dest: '/api/entrar/google' },
+    { src: '^/api/entrar/?$', dest: '/api/entrar' },
+    { src: '^/api/sair/?$', dest: '/api/sair' },
+    { src: '^/\.well-known/jwks\.json$', dest: '/api/jwks' },
+    // a biblioteca do login é carregada pelos apps (outros domínios)
+    {
+      src: '^/login\.js$',
+      headers: {
+        'access-control-allow-origin': '*',
+        'cross-origin-resource-policy': 'cross-origin',
+        'cache-control': 'public, max-age=300, stale-while-revalidate=86400',
+      },
+      continue: true,
+    },
     // barra no fim → sem barra
     { src: `^/(${slugs.join('|')})/$`, status: 308, headers: { location: '/$1' } },
     { handle: 'filesystem' },
@@ -77,7 +91,16 @@ export function configDaSaida(projetos: ProjetoDaRota[]) {
   return { version: 3, routes: rotas(projetos) }
 }
 
-export const VC_CONFIG_STATUS = {
+/** As funções da vitrine: arquivo em api/ → caminho da função na saída. */
+export const FUNCOES = [
+  { arquivo: 'api/status.ts', rota: 'api/status' },
+  { arquivo: 'api/entrar.ts', rota: 'api/entrar' },
+  { arquivo: 'api/entrar-google.ts', rota: 'api/entrar/google' },
+  { arquivo: 'api/sair.ts', rota: 'api/sair' },
+  { arquivo: 'api/jwks.ts', rota: 'api/jwks' },
+] as const
+
+export const VC_CONFIG_FUNCAO = {
   runtime: 'nodejs22.x',
   handler: 'index.mjs',
   launcherType: 'Nodejs',
