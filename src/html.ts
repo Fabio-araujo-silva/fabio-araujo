@@ -11,7 +11,10 @@ export function esc(v: unknown): string {
  * `Html` (vindo de outro html`` ou de `cru()`). Listas são juntadas.
  */
 export class Html {
-  constructor(readonly valor: string) {}
+  readonly valor: string
+  constructor(valor: string) {
+    this.valor = valor
+  }
   toString() {
     return this.valor
   }
