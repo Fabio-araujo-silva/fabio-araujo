@@ -1,0 +1,37 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "SLUG",
+  "nome": "NOME",
+  "frase": {
+    "pt": "Uma linha que diz o que o projeto faz (até ~90 caracteres).",
+    "en": "One line that says what the project does (up to ~90 characters)."
+  },
+  "descricao": {
+    "pt": "Um parágrafo: o problema, como o projeto resolve e o que tem de diferente.",
+    "en": "One paragraph: the problem, how the project solves it and what makes it different."
+  },
+  "destaques": [
+    { "pt": "Algo concreto e verificável", "en": "Something concrete and verifiable" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "SUBDOMINIO",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["TypeScript"],
+  "cor": "#8b9dff",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/REPO", "publico": true },
+  "vercel": { "projeto": "PROJETO_VERCEL" },
+  "pastaLocal": "PASTA",
+  "deploy": {
+    "comandos": ["npx vercel deploy --prod --yes"],
+    "automatico": false,
+    "notas": "Como publicar e o que cuidar. Site só estático? Troque comandos por \"pastaEstatica\": \"<pasta>\"."
+  },
+  "banco": {
+    "tipo": "nenhum",
+    "notas": "Se precisar: Postgres no Neon pela integração da Vercel (docs/bancos.md)."
+  },
+  "envs": [],
+  "ordem": 99,
+  "destaque": false
+}
