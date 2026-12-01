@@ -1,0 +1,95 @@
+/* Barra do topo: uma pílula de vidro que flutua sobre a página. */
+.topo {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(calc(100% - 2 * var(--margem)), 760px);
+  height: 58px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--raio-p);
+  transform: translateX(-50%);
+}
+
+.topo__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  border-radius: var(--raio-p);
+}
+
+.monograma {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--noite);
+  background:
+    radial-gradient(120% 120% at 30% 20%, white, rgb(214 222 255) 55%, rgb(160 172 255));
+  box-shadow:
+    inset 0 -2px 4px rgb(0 0 30 / 0.25),
+    0 6px 16px -6px rgb(140 150 255 / 0.7);
+}
+
+.topo__nome {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topo__acoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topo__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--tinta-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.topo__lingua,
+.topo__icone {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--raio-p);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--tinta-2);
+  transition:
+    background-color var(--rapido) var(--suave),
+    color var(--rapido) var(--suave);
+}
+
+.topo__lingua:hover,
+.topo__icone:hover {
+  color: var(--tinta);
+  background: var(--vidro-forte);
+}
+
+@media (max-width: 520px) {
+  .topo__nome {
+    display: none;
+  }
+}
