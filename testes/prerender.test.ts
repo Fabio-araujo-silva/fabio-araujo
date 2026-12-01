@@ -50,3 +50,19 @@ describe('sitemap', () => {
     expect(s).toContain('<loc>https://h/b</loc>')
   })
 })
+
+describe('llmsTxt', () => {
+  it('lista cada projeto com link e o contato', async () => {
+    const { llmsTxt } = await import('../scripts/prerender.ts')
+    const d = {
+      hub: { nome: 'Fabio Araujo', url: 'https://h', github: 'https://g', linkedin: 'https://l', email: 'e@x' },
+      projetos: [
+        { slug: 'a', nome: 'A', url: 'https://a.app', frase: { pt: 'Faz A.', en: 'Does A.' }, stack: ['TS'], repo: null },
+      ],
+    } as unknown as DadosDaVitrine
+    const t = llmsTxt(d)
+    expect(t.startsWith('# Fabio Araujo')).toBe(true)
+    expect(t).toContain('- [A](https://a.app): Faz A. Feito com TS.')
+    expect(t).toContain('GitHub: https://g')
+  })
+})

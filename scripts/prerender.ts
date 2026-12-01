@@ -5,7 +5,7 @@
  *   dist/index.html            → a vitrine
  *   dist/<slug>/index.html     → a vitrine com a folha daquele projeto (o JS abre)
  *   dist/404.html              → a vitrine, pra endereço que não existe
- *   dist/sitemap.xml, robots.txt
+ *   dist/sitemap.xml, robots.txt, llms.txt (resumo pra LLMs)
  *
  * Usa as MESMAS funções de render do navegador (src/render.ts).
  */
@@ -95,6 +95,32 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}
 `
 }
 
+/** /llms.txt: o site resumido em Markdown pra LLMs (convenção llmstxt.org). */
+export function llmsTxt(d: DadosDaVitrine): string {
+  const linhas = [
+    `# ${d.hub.nome}`,
+    '',
+    `> ${TEXTOS.pt.descricaoPagina(d.projetos.map((p) => p.nome).join(', '))}`,
+    '',
+    'Cada projeto abaixo está no ar no próprio endereço.',
+    '',
+    '## Projetos',
+    '',
+    ...d.projetos.map(
+      (p) =>
+        `- [${p.nome}](${p.url}): ${texto(p.frase, 'pt')} Feito com ${p.stack.join(', ')}.${p.repo ? ` Código: ${p.repo}` : ''}`,
+    ),
+    '',
+    '## Contato',
+    '',
+    `- GitHub: ${d.hub.github}`,
+    `- LinkedIn: ${d.hub.linkedin}`,
+    `- E-mail: ${d.hub.email}`,
+    '',
+  ]
+  return linhas.join('\n')
+}
+
 function principal() {
   const dados = JSON.parse(readFileSync(join(RAIZ, 'src', 'gerado', 'vitrine.json'), 'utf8')) as DadosDaVitrine
   const modelo = readFileSync(join(DIST, 'index.html'), 'utf8')
@@ -137,6 +163,7 @@ function principal() {
   }
 
   writeFileSync(join(DIST, 'sitemap.xml'), sitemap(dados))
+  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(dados))
   writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${dados.hub.url}/sitemap.xml\n`)
   console.log(`✓ pré-render: / + ${dados.projetos.length} projeto(s) + 404 + sitemap`)
 }
