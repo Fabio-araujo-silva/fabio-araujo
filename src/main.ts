@@ -46,6 +46,9 @@ if (modo === 'pleno') vigiarQuadros(() => aplicarModo('leve'))
 function desenhar() {
   app.innerHTML = pagina(vitrine, idioma).valor
   app.dataset.idioma = idioma
+  // o "pular" mora fora do #app (index.html): acompanha a língua aqui
+  const pular = document.querySelector<HTMLAnchorElement>('.pular')
+  if (pular) pular.textContent = TEXTOS[idioma].pular
 }
 if (app.dataset.idioma !== idioma || !app.firstElementChild) desenhar()
 document.documentElement.lang = TEXTOS[idioma].lang

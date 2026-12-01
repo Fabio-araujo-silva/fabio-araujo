@@ -10,6 +10,7 @@ import type { Estado } from '../nucleo/saude.ts'
 
 export interface Textos {
   lang: string
+  pular: string
   rotulo: string
   frase: string
   subfrase: string
@@ -39,6 +40,7 @@ export interface Textos {
 
 const pt: Textos = {
   lang: 'pt-BR',
+  pular: 'Pular pros projetos',
   rotulo: 'Ciência de Dados · USP São Carlos',
   frase: 'Construo coisas que as pessoas usam e deixo no ar.',
   subfrase: 'Cada projeto tem o próprio endereço e está funcionando agora. Clica, abre e usa.',
@@ -68,6 +70,7 @@ const pt: Textos = {
 
 const en: Textos = {
   lang: 'en',
+  pular: 'Skip to projects',
   rotulo: 'Data Science · University of São Paulo',
   frase: 'I build things people use and keep them live.',
   subfrase: 'Every project has its own address and is running right now. Click, open, use.',
