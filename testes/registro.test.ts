@@ -8,7 +8,15 @@ function montar(projetos: Record<string, unknown>, extras: Record<string, string
   const raiz = mkdtempSync(join(tmpdir(), 'hub-'))
   writeFileSync(
     join(raiz, 'hub.config.json'),
-    JSON.stringify({ subdominios: { modelo: '{slug}-fabio-araujo.vercel.app', dominioProprio: null } }),
+    JSON.stringify({
+      nome: 'Fabio Araujo',
+      url: 'https://fabio-araujo.vercel.app',
+      vercel: { time: 'fabio-410b', projeto: 'fabio-araujo' },
+      subdominios: { modelo: '{slug}-fabio-araujo.vercel.app', dominioProprio: null },
+      github: 'https://github.com/x',
+      linkedin: 'https://linkedin.com/in/x',
+      email: 'a@b.c',
+    }),
   )
   for (const [pasta, conteudo] of Object.entries(projetos)) {
     mkdirSync(join(raiz, 'projetos', pasta), { recursive: true })
@@ -64,5 +72,16 @@ describe('lerRegistro', () => {
   it('aponta subdomínio repetido entre projetos', () => {
     const raiz = montar({ a: projeto('a', 1, { subdominio: 'x' }), b: projeto('b', 2, { subdominio: 'x' }) })
     expect(lerRegistro(raiz).problemas.get('*')).toHaveLength(1)
+  })
+})
+
+describe('hub.config.json', () => {
+  it('problema no hub aparece junto com os dos projetos', () => {
+    const raiz = montar({ a: projeto('a', 1) })
+    writeFileSync(
+      join(raiz, 'hub.config.json'),
+      JSON.stringify({ subdominios: { modelo: 'sem-slug.vercel.app', dominioProprio: null } }),
+    )
+    expect(lerRegistro(raiz).problemas.has('../hub.config.json')).toBe(true)
   })
 })

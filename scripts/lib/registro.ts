@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { resolverProjetos } from '../../nucleo/resolver.ts'
 import type { HubConfig, Projeto, ProjetoResolvido } from '../../nucleo/tipos.ts'
-import { validarConjunto, validarProjeto, type Problema } from '../../nucleo/validar.ts'
+import { validarConjunto, validarHub, validarProjeto, type Problema } from '../../nucleo/validar.ts'
 
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const PASTA_PROJETOS = join(RAIZ, 'projetos')
@@ -35,6 +35,8 @@ export function lerRegistro(raiz = RAIZ): Leitura {
   const hub = lerHub(raiz)
   const pastaProjetos = join(raiz, 'projetos')
   const problemas = new Map<string, Problema[]>()
+  const doHub = validarHub(hub)
+  if (doHub.length) problemas.set('../hub.config.json', doHub)
   const validos: Projeto[] = []
 
   for (const nome of pastasDeProjeto(pastaProjetos)) {
@@ -62,7 +64,8 @@ export function lerRegistro(raiz = RAIZ): Leitura {
   const doConjunto = validarConjunto(validos)
   if (doConjunto.length) problemas.set('*', doConjunto)
 
-  return { hub, projetos: resolverProjetos(validos, hub), problemas }
+  // hub quebrado: não dá pra calcular endereço nenhum; os problemas dizem o porquê
+  return { hub, projetos: doHub.length ? [] : resolverProjetos(validos, hub), problemas }
 }
 
 /** Imprime os problemas e diz se tem algum. */

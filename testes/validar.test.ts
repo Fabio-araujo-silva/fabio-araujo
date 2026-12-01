@@ -117,3 +117,27 @@ describe('deploy estático', () => {
     expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: 'web', ignorar: 'teste' } })).toContain('deploy.ignorar')
   })
 })
+
+describe('validarHub', () => {
+  const hubBom = () => ({
+    nome: 'Fabio Araujo',
+    url: 'https://fabio-araujo.vercel.app',
+    vercel: { time: 'fabio-410b', projeto: 'fabio-araujo' },
+    subdominios: { modelo: '{slug}-fabio-araujo.vercel.app', dominioProprio: null },
+    github: 'https://github.com/x',
+    linkedin: 'https://linkedin.com/in/x',
+    email: 'a@b.c',
+  })
+
+  it('aceita o hub certo, com ou sem domínio próprio', async () => {
+    const { validarHub } = await import('../nucleo/validar.ts')
+    expect(validarHub(hubBom())).toEqual([])
+    expect(validarHub({ ...hubBom(), subdominios: { modelo: '{slug}-x.vercel.app', dominioProprio: 'fabioaraujo.dev' } })).toEqual([])
+  })
+
+  it('aponta modelo sem {slug}, domínio torto e url sem https', async () => {
+    const { validarHub } = await import('../nucleo/validar.ts')
+    const r = validarHub({ ...hubBom(), url: 'http://x', subdominios: { modelo: 'fixo.vercel.app', dominioProprio: 'Não é domínio' } })
+    expect(r.map((p) => p.campo)).toEqual(expect.arrayContaining(['url', 'subdominios.modelo', 'subdominios.dominioProprio']))
+  })
+})

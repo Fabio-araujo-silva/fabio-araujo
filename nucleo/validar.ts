@@ -180,3 +180,27 @@ export function validarConjunto(projetos: Projeto[]): Problema[] {
   }
   return p
 }
+
+/** Confere o hub.config.json (o mesmo formato de esquema/hub.schema.json). */
+export function validarHub(bruto: unknown): Problema[] {
+  const p: Problema[] = []
+  const erro = (campo: string, mensagem: string) => p.push({ campo, mensagem })
+  if (!ehObjeto(bruto)) return [{ campo: '(raiz)', mensagem: 'o hub.config.json precisa ser um objeto' }]
+  const o = bruto
+  if (typeof o.nome !== 'string' || !o.nome.trim()) erro('nome', 'obrigatório')
+  if (!ehUrlHttps(o.url)) erro('url', 'endereço da vitrine, com https')
+  if (!ehObjeto(o.vercel) || typeof o.vercel.time !== 'string' || typeof o.vercel.projeto !== 'string') {
+    erro('vercel', '{ "time": "<scope>", "projeto": "<projeto da vitrine>" }')
+  }
+  if (!ehObjeto(o.subdominios)) erro('subdominios', '{ "modelo": "{slug}-…vercel.app", "dominioProprio": null }')
+  else {
+    const { modelo, dominioProprio } = o.subdominios
+    if (typeof modelo !== 'string' || !modelo.includes('{slug}')) erro('subdominios.modelo', 'precisa ter {slug}')
+    if (dominioProprio !== null && (typeof dominioProprio !== 'string' || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(dominioProprio))) {
+      erro('subdominios.dominioProprio', 'null ou um domínio como "fabioaraujo.dev"')
+    }
+  }
+  for (const k of ['github', 'linkedin'] as const) if (!ehUrlHttps(o[k])) erro(k, 'link com https')
+  if (typeof o.email !== 'string' || !o.email.includes('@')) erro('email', 'e-mail de contato')
+  return p
+}
