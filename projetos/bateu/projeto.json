@@ -1,0 +1,58 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "bateu",
+  "nome": "Bateu!",
+  "frase": {
+    "pt": "Placar de buraco com barras gigantes e bonequinhos 3D que comemoram cada ponto.",
+    "en": "A Buraco card game scoreboard with giant progress bars and 3D characters cheering every point."
+  },
+  "descricao": {
+    "pt": "Nasceu do placar de terminal que a gente usava nas noites de buraco. Você cadastra a turma (cada um com o seu boneco), escolhe 2 jogadores ou duplas e a meta, e só lança os pontos: a barra sobe com mola, o time pula, a torcida comemora e, quando alguém chega na meta, aparece o BATEU! com chuva de confete. Dá pra tirar ponto, desfazer, sair no meio e continuar depois, e ver todos os jogos passados com gráfico da partida.",
+    "en": "It grew out of the terminal scoreboard we used on Buraco nights. Register your group (each person gets their own character), pick 2 players or teams and the target, and just enter the points: the bar springs up, the team jumps, the crowd cheers and, when someone hits the target, BATEU! shows up with a confetti shower. You can subtract points, undo, leave mid-game and resume later, and browse every past game with a chart of how it went."
+  },
+  "destaques": [
+    {
+      "pt": "60 fps até sem placa de vídeo: cenário em CSS, canvas 3D transparente e recortado",
+      "en": "60 fps even without a GPU: CSS scenery, a transparent and cropped 3D canvas"
+    },
+    {
+      "pt": "Bonecos instanciados por tipo de peça: ~17 chamadas de desenho pra cena inteira",
+      "en": "Characters instanced by body part: ~17 draw calls for the whole scene"
+    },
+    {
+      "pt": "Importa o histórico do placar antigo de terminal; tudo fica no aparelho",
+      "en": "Imports the history from the old terminal scoreboard; everything stays on the device"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "bateu",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": [
+    "JavaScript",
+    "Three.js",
+    "WebGL",
+    "localStorage"
+  ],
+  "cor": "#2f8cff",
+  "capa": "capa.webp",
+  "saude": {
+    "url": "https://bateu-fabio-araujo.vercel.app"
+  },
+  "vercel": {
+    "projeto": "bateu"
+  },
+  "pastaLocal": "../bateu",
+  "deploy": {
+    "pastaEstatica": "web",
+    "automatico": false,
+    "notas": "Publicado pelo hub (npm run publicar-projeto bateu): a pasta web/ é copiada pra .publicacoes/bateu com um vercel.json de site estático. O código fica em claudinho/bateu (sem repositório próprio ainda)."
+  },
+  "banco": {
+    "tipo": "navegador",
+    "notas": "localStorage do aparelho (jogadores, jogos em andamento e passados). Backup/restauração por arquivo .json no próprio app."
+  },
+  "envs": [],
+  "ordem": 8,
+  "destaque": false
+}
