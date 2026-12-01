@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fabio-araujo.vercel.app/esquema/hub.schema.json",
+  "title": "Configuração do hub",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nome", "url", "vercel", "subdominios", "github", "linkedin", "email"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "nome": { "type": "string" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "vercel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "projeto"],
+      "properties": {
+        "time": { "type": "string", "description": "scope da Vercel (vercel teams ls)" },
+        "projeto": { "type": "string", "description": "projeto da Vercel que serve a vitrine" }
+      }
+    },
+    "subdominios": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelo", "dominioProprio"],
+      "properties": {
+        "modelo": { "type": "string", "pattern": "\\{slug\\}", "description": "ex.: {slug}-fabio-araujo.vercel.app" },
+        "dominioProprio": {
+          "type": ["string", "null"],
+          "description": "Com domínio próprio (ex.: fabioaraujo.dev) os projetos viram {slug}.<dominio>."
+        }
+      }
+    },
+    "github": { "type": "string" },
+    "linkedin": { "type": "string" },
+    "email": { "type": "string" }
+  }
+}
