@@ -1,0 +1,74 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "quadros",
+  "nome": "Simulador da parede",
+  "frase": {
+    "pt": "Os 12 quadros na foto da parede em tamanho real: ajusta, arrasta e vê quanto vai custar.",
+    "en": "The 12 posters on a photo of the wall at real size: resize, drag and see what it will cost."
+  },
+  "descricao": {
+    "pt": "Antes de mandar imprimir, dá pra ver os quadros na parede de verdade, em centímetros. A foto foi calibrada (0,3525 cm por pixel) e limpa com IA; cada quadro pode ser redimensionado sozinho ou todos juntos, arrastado com o mouse ou com as setas, e o simulador mostra a área total, a altura em relação ao chão, a resolução de cada imagem no tamanho escolhido e o custo pelo preço do m² da gráfica. No PC, o mesmo simulador gera os arquivos pra gráfica em TIFF CMYK 300 dpi, com e sem sangria.",
+    "en": "Before printing, see the posters on the real wall, in centimeters. The photo was calibrated (0.3525 cm per pixel) and cleaned up with AI; each poster can be resized alone or all together, dragged with the mouse or arrow keys, and the simulator shows total area, height from the floor, each image's resolution at the chosen size and the cost at the print shop's price per m². On the PC, the same simulator exports print-ready CMYK 300 dpi TIFFs, with and without bleed."
+  },
+  "destaques": [
+    {
+      "pt": "Escala da foto calibrada em cm, com a linha do chão medida",
+      "en": "Photo scale calibrated in cm, with the floor line measured"
+    },
+    {
+      "pt": "Alerta de resolução: mostra o dpi de cada quadro no tamanho escolhido",
+      "en": "Resolution check: shows each poster's dpi at the chosen size"
+    },
+    {
+      "pt": "Exportação pra gráfica em CMYK (SWOP) com marcas de corte, no PC",
+      "en": "Print export in CMYK (SWOP) with crop marks, on the PC"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "quadros",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": [
+    "JavaScript",
+    "Python",
+    "Pillow",
+    "Real-ESRGAN"
+  ],
+  "cor": "#c9a46b",
+  "capa": "capa.webp",
+  "vercel": {
+    "projeto": "simulador-parede"
+  },
+  "pastaLocal": "../albuns/simulador",
+  "deploy": {
+    "pastaEstatica": ".",
+    "ignorar": [
+      "exports",
+      "__pycache__",
+      "server.py",
+      "posters.py",
+      "preparar.py",
+      "abrir simulador.bat",
+      "README.md",
+      ".gitignore"
+    ],
+    "extras": "extras",
+    "preparar": [
+      "python -c \"import sys, os, json; sys.path.insert(0, os.environ['ORIGEM']); import server; os.makedirs('dados', exist_ok=True); open('dados/config.json', 'w', encoding='utf-8').write(json.dumps(server.config(), ensure_ascii=False))\""
+    ],
+    "automatico": false,
+    "notas": "Publicado pelo hub sem mexer na pasta do simulador: copia index.html + static/, gera dados/config.json a partir do server.py (o mesmo JSON que ele responde em /api/config no PC; a reescrita leva /api/config pra lá) e põe a função api/exportar.js (extras/), que avisa que a exportação TIFF roda só no PC.",
+    "reescritas": [
+      {
+        "de": "/api/config",
+        "para": "/dados/config.json"
+      }
+    ]
+  },
+  "banco": {
+    "tipo": "navegador",
+    "notas": "O layout fica no localStorage de quem usa."
+  },
+  "ordem": 7,
+  "destaque": false
+}
