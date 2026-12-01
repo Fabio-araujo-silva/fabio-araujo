@@ -21,6 +21,7 @@
   "ano": 2026,
   "stack": ["TypeScript", "React", "Supabase", "Python", "ElevenLabs"],
   "cor": "#e5484d",
+  "capa": "capa.webp",
   "repo": { "url": "https://github.com/Fabio-araujo-silva/hsk-simulados", "publico": true },
   "saude": { "url": "https://hsk-simulados.vercel.app" },
   "vercel": { "projeto": "hsk-simulados" },
