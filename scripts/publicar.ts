@@ -1,0 +1,69 @@
+/**
+ * npm run publicar [--dry]
+ *
+ * Publica a VITRINE (este repositório) em fabio-araujo.vercel.app:
+ *   1. npm run build (gerar + vite + pré-render);
+ *   2. monta .vercel/output: dist/ como estático + api/status.ts como função
+ *      (esbuild) + config.json com cabeçalhos, rotas e redirecionamentos;
+ *   3. npx vercel deploy --prebuilt --prod no projeto do hub.config.json.
+ * Pra publicar um PROJETO (saideira, passinho…), é npm run publicar-projeto <slug>.
+ */
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { build } from 'esbuild'
+import type { DadosDaVitrine } from '../nucleo/vitrine.ts'
+import { cinza, lerArgs, negrito, rodar, verde, vermelho } from './lib/cli.ts'
+import { lerHub, RAIZ } from './lib/registro.ts'
+import { configDaSaida, VC_CONFIG_STATUS } from './lib/saida-vercel.ts'
+
+const { opcoes } = lerArgs()
+const simulado = opcoes.has('dry')
+const hub = lerHub()
+const escopo = `--scope ${hub.vercel.time}`
+
+function passo(titulo: string) {
+  console.log(`\n${negrito(titulo)}`)
+}
+
+function rodarOuSair(comando: string) {
+  console.log(cinza(`  $ ${comando}`))
+  const r = rodar(comando, { cwd: RAIZ, stdio: 'inherit' })
+  if (!r.ok) {
+    console.error(vermelho(`✗ falhou (código ${r.codigo})`))
+    process.exit(1)
+  }
+}
+
+passo('1. build')
+rodarOuSair('npm run build')
+
+passo('2. .vercel/output')
+const saida = join(RAIZ, '.vercel', 'output')
+rmSync(saida, { recursive: true, force: true })
+cpSync(join(RAIZ, 'dist'), join(saida, 'static'), { recursive: true })
+const funcao = join(saida, 'functions', 'api', 'status.func')
+mkdirSync(funcao, { recursive: true })
+await build({
+  entryPoints: [join(RAIZ, 'api', 'status.ts')],
+  outfile: join(funcao, 'index.mjs'),
+  bundle: true,
+  platform: 'node',
+  format: 'esm',
+  target: 'node22',
+  logLevel: 'warning',
+})
+writeFileSync(join(funcao, '.vc-config.json'), JSON.stringify(VC_CONFIG_STATUS, null, 2))
+const dados = JSON.parse(readFileSync(join(RAIZ, 'src', 'gerado', 'vitrine.json'), 'utf8')) as DadosDaVitrine
+writeFileSync(join(saida, 'config.json'), JSON.stringify(configDaSaida(dados.projetos), null, 2))
+console.log(verde(`  ✓ ${saida}`))
+
+passo('3. publicar')
+if (simulado) {
+  console.log(cinza(`  [dry] npx vercel deploy --prebuilt --prod --yes ${escopo}`))
+  process.exit(0)
+}
+if (!existsSync(join(RAIZ, '.vercel', 'project.json'))) {
+  rodarOuSair(`npx vercel link --yes --project ${hub.vercel.projeto} ${escopo}`)
+}
+rodarOuSair(`npx vercel deploy --prebuilt --prod --yes ${escopo}`)
+console.log(verde(`\n✓ no ar: ${hub.url}`))
