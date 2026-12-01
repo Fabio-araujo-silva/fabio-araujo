@@ -1,0 +1,50 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "hsk-simulados",
+  "nome": "HSK Simulados",
+  "frase": {
+    "pt": "Simulados do HSK 1–3 e HSKK feitos só com provas oficiais, áudio original sincronizado.",
+    "en": "HSK 1–3 and HSKK mock exams built only from real past papers, with the original audio synced."
+  },
+  "descricao": {
+    "pt": "54 provas oficiais já aplicadas, com caderno, gabarito e áudio originais. Modo prova cronometrado igual ao exame, modo estudo com o áudio sincronizado palavra por palavra, tradução ao passar o mouse, correção item a item, revisão espaçada (FSRS), Quick Listen pra treinar ouvido digitando e a prova oral (HSKK): você fala, o app grava, transcreve e compara com o original.",
+    "en": "54 real past papers with the original booklet, answer key and audio. Timed exam mode just like the real test, study mode with audio synced word by word, hover translation, item-by-item review, spaced repetition (FSRS), a Quick Listen drill where you type what you hear, and the oral exam (HSKK): you speak, it records, transcribes and compares with the original."
+  },
+  "destaques": [
+    { "pt": "2.900+ questões, ~22 h de áudio original", "en": "2,900+ questions, ~22 h of original audio" },
+    { "pt": "Texto do áudio alinhado a 98,7–100% dos caracteres", "en": "Audio transcript aligned to 98.7–100% of characters" },
+    { "pt": "Login com Google e progresso na nuvem (Supabase)", "en": "Google sign-in and cloud progress (Supabase)" }
+  ],
+  "tipo": "link",
+  "url": "https://hsk-simulados.vercel.app",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": ["TypeScript", "React", "Supabase", "Python", "ElevenLabs"],
+  "cor": "#e5484d",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/hsk-simulados", "publico": true },
+  "saude": { "url": "https://hsk-simulados.vercel.app" },
+  "vercel": { "projeto": "hsk-simulados" },
+  "pastaLocal": "../hsk3-simulados",
+  "deploy": {
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "NÃO trocar o endereço nem criar subdomínio: o site tem usuários e login Google amarrado a hsk-simulados.vercel.app. A vitrine só aponta pra ele. A pasta progresso/ e a porta 5180 são do dono (estudo real): nunca usar em teste."
+  },
+  "banco": {
+    "tipo": "supabase",
+    "provedor": "supabase",
+    "recurso": "hsk-simulados",
+    "env": "VITE_SUPABASE_URL",
+    "notas": "Login com Google; tabela admins; migrações em supabase/. A chave anon vai no front (VITE_SUPABASE_ANON_KEY)."
+  },
+  "envs": [
+    { "nome": "VITE_SUPABASE_URL", "segredo": false, "obrigatoria": true, "descricao": "URL do projeto Supabase." },
+    { "nome": "VITE_SUPABASE_ANON_KEY", "segredo": false, "obrigatoria": true, "descricao": "Chave pública (anon) do Supabase." },
+    { "nome": "VITE_MIDIA_URL", "segredo": false, "obrigatoria": false, "descricao": "Onde ficam os áudios das provas." },
+    { "nome": "VITE_TURNSTILE_SITEKEY", "segredo": false, "obrigatoria": false, "descricao": "Captcha do Cloudflare Turnstile." },
+    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Análise da resposta oral do HSKK (api/hskk/analisa.ts)." },
+    { "nome": "ELEVENLABS_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Transcrição (Scribe) e voz sintética." }
+  ],
+  "ordem": 3,
+  "destaque": false
+}
