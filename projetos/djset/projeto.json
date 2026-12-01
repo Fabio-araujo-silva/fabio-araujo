@@ -1,0 +1,63 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "djset",
+  "nome": "djset",
+  "frase": {
+    "pt": "Separa qualquer música em voz, bateria, baixo e o resto, direto no navegador, pra DJ.",
+    "en": "Splits any song into vocals, drums, bass and the rest, right in the browser, for DJs."
+  },
+  "descricao": {
+    "pt": "Você abre uma música e a IA (Demucs v4, da Meta) separa os stems no seu próprio computador: o arquivo nunca sai do navegador e depois da primeira visita funciona offline. Daí é mixar numa mesa com fader, mute, solo e VU por stem, tirar a acapella ou o instrumental num toque, fazer loop de 4 tempos encaixado no BPM e gravar em WAV de até 32 bits. Mostra o BPM com centésimos e o tom na roda Camelot, e tem um modo rápido por algoritmos clássicos que separa em segundos. Tudo com cara de equipamento de DJ de 1998.",
+    "en": "Open a song and the AI (Meta's Demucs v4) splits the stems on your own computer: the file never leaves the browser, and after the first visit it works offline. Then mix on a desk with a fader, mute, solo and meter per stem, pull the acapella or the instrumental in one tap, loop 4 beats locked to the BPM and record WAV up to 32-bit float. It shows the BPM to the hundredth and the key on the Camelot wheel, and has a fast mode with classic DSP that splits in seconds. All of it styled like 1998 DJ gear."
+  },
+  "destaques": [
+    {
+      "pt": "Demucs v4 em ONNX no navegador, com a STFT reescrita em TypeScript: bate com o PyTorch a 57–61 dB de SDR",
+      "en": "Demucs v4 as ONNX in the browser, with the STFT rewritten in TypeScript: matches PyTorch at 57–61 dB SDR"
+    },
+    {
+      "pt": "Pesos em float16 (84 MB em vez de 167) com sha256 e cache offline",
+      "en": "Float16 weights (84 MB instead of 167) with sha256 checks and an offline cache"
+    },
+    {
+      "pt": "BPM com centésimos e tom na roda Camelot, sem servidor",
+      "en": "BPM to the hundredth and key on the Camelot wheel, no server"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "djset",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": [
+    "TypeScript",
+    "ONNX Runtime Web",
+    "WebAssembly",
+    "Web Audio"
+  ],
+  "cor": "#ffa733",
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/djset",
+    "publico": true
+  },
+  "saude": {
+    "url": "https://djset-fabio-araujo.vercel.app/models/htdemucs/manifesto.json"
+  },
+  "vercel": {
+    "projeto": "djset"
+  },
+  "pastaLocal": "../djset",
+  "deploy": {
+    "comandos": [
+      "npx vercel deploy --prod --yes"
+    ],
+    "automatico": false,
+    "notas": "A Vercel builda (npm run build) a partir do vercel.json do repo, que manda os cabeçalhos COOP/COEP: sem eles a IA roda numa thread só. O .vercelignore deixa de fora o tools/.venv (python, mais de 1 GB). Os pesos do modelo (84 MB) vão junto, em public/models."
+  },
+  "banco": {
+    "tipo": "navegador",
+    "notas": "Nada vai pra servidor: o modelo fica no Cache Storage e as últimas 4 separações no IndexedDB do aparelho."
+  },
+  "envs": [],
+  "ordem": 6,
+  "destaque": false
+}
