@@ -9,24 +9,16 @@
  *   app rodando local antes de publicar) — só com UM slug.
  * Chrome: usa a variável CHROME ou o caminho padrão do Windows/macOS/Linux.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import puppeteer from 'puppeteer-core'
+import { acharChrome } from './lib/chrome.ts'
 import { cinza, lerArgs, negrito, verde, vermelho } from './lib/cli.ts'
 import { lerRegistro, RAIZ, relatarProblemas } from './lib/registro.ts'
 
 export const LARGURA = 390
 export const ALTURA = 700
 export const ESCALA = 2
-
-const CANDIDATOS = [
-  process.env.CHROME,
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-].filter(Boolean) as string[]
 
 /** Põe "capa": "capa.webp" logo depois de "cor" sem reformatar o resto do JSON. */
 export function comCapa(json: string, arquivo = 'capa.webp'): string {
@@ -48,9 +40,11 @@ async function principal() {
   }
   const esperar = Number(opcoes.get('esperar') ?? 1500)
   const alvos = projetos.filter((p) => soltos.length === 0 || soltos.includes(p.slug))
-  const chrome = CANDIDATOS.find((c) => existsSync(c))
-  if (!chrome) {
-    console.error(vermelho('Não achei o Chrome. Diga onde ele está com a variável CHROME.'))
+  let chrome: string
+  try {
+    chrome = acharChrome()
+  } catch (e) {
+    console.error(vermelho((e as Error).message))
     process.exit(1)
   }
 
