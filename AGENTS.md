@@ -54,7 +54,7 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
 | `src/` | a vitrine (render em texto, estilos, governador de desempenho) |
 | `api/status.ts` | função `/api/status` (checa os endereços, cache de 60 s na CDN) |
 | `testes/` | Vitest; `npm test` |
-| `docs/` | arquitetura, novo projeto, bancos, domínios, design |
+| `docs/` | arquitetura, novo projeto, bancos, domínios, design, operação (algo caiu?) |
 
 ---
 

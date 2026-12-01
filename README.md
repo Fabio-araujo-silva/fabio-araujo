@@ -53,6 +53,7 @@ modo leve sozinho em computador sem placa de vídeo.
 - [docs/dominios.md](docs/dominios.md): endereços e domínio próprio
 - [docs/arquitetura.md](docs/arquitetura.md): como as peças se encaixam e por quê
 - [docs/design.md](docs/design.md): vidro líquido a 60 fps
+- [docs/operacao.md](docs/operacao.md): quando algum projeto sai do ar
 
 ## Licença
 
