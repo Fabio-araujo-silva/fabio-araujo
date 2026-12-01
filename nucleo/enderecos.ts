@@ -1,12 +1,12 @@
 /**
  * Endereços dos projetos.
  *
- * Por que não `saideira.fabio-araujo.vercel.app`? Porque a Vercel só entrega
+ * Por que não `danfe.fabio-araujo.vercel.app`? Porque a Vercel só entrega
  * UM nível de subdomínio em `vercel.app` (cada `*.vercel.app` é um nome
  * solto, sem hierarquia). O mais perto disso sem domínio próprio é
- * `saideira-fabio-araujo.vercel.app`. Quando houver domínio próprio, basta
+ * `danfe-fabio-araujo.vercel.app`. Quando houver domínio próprio, basta
  * preencher `subdominios.dominioProprio` no hub.config.json e todos viram
- * `saideira.<dominio>` sem mexer em mais nada (ver docs/dominios.md).
+ * `danfe.<dominio>` sem mexer em mais nada (ver docs/dominios.md).
  */
 import type { HubConfig, Projeto } from './tipos.ts'
 

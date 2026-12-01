@@ -17,15 +17,15 @@ describe('preencher', () => {
 
 describe('montarCabeca', () => {
   const c = montarCabeca({
-    titulo: 'Saideira · "Fabio"',
+    titulo: 'DANFE · "Fabio"',
     descricao: 'a < b',
-    url: 'https://x/saideira',
-    imagem: 'https://x/capas/saideira.webp',
+    url: 'https://x/danfe',
+    imagem: 'https://x/capas/danfe.webp',
     jsonLd: { name: '</script><script>alert(1)</script>' },
   })
 
   it('escapa título e descrição', () => {
-    expect(c).toContain('<title>Saideira · &quot;Fabio&quot;</title>')
+    expect(c).toContain('<title>DANFE · &quot;Fabio&quot;</title>')
     expect(c).toContain('content="a &lt; b"')
   })
 

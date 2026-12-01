@@ -86,7 +86,7 @@ addEventListener('popstate', () => {
   else if (folhaAberta()) fecharSemHistorico()
 })
 
-// 6. link direto pra um projeto (/saideira): abre a folha na hora
+// 6. link direto pra um projeto (/danfe): abre a folha na hora
 const inicial = slugDoCaminho(location.pathname, slugs)
 if (inicial) abrirFolha(inicial, { empilhar: false })
 

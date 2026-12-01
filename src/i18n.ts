@@ -38,7 +38,7 @@ export interface Textos {
   descricaoPagina: (nomes: string) => string
 }
 
-/** "Saideira, passinho." → "Saideira, passinho" (a frase põe o ponto dela). */
+/** "DANFE, passinho." → "DANFE, passinho" (a frase põe o ponto dela). */
 const semPontoFinal = (s: string) => s.replace(/\.+$/, '')
 
 const pt: Textos = {

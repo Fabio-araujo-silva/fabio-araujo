@@ -3,13 +3,13 @@ import type { Projeto } from '../nucleo/tipos.ts'
 import { validarConjunto, validarProjeto } from '../nucleo/validar.ts'
 
 const bom = (): Record<string, unknown> => ({
-  slug: 'saideira',
-  nome: 'Saideira',
+  slug: 'danfe',
+  nome: 'DANFE',
   frase: { pt: 'Racha a conta', en: 'Splits the tab' },
   descricao: 'Um parágrafo.',
   tipo: 'subdominio',
-  subdominio: 'saideira',
-  vercel: { projeto: 'saideira' },
+  subdominio: 'danfe',
+  vercel: { projeto: 'danfe' },
   status: 'beta',
   ano: 2026,
   stack: ['TypeScript'],
@@ -21,7 +21,7 @@ const campos = (o: unknown, pasta?: string) => validarProjeto(o, pasta).map((p) 
 
 describe('validarProjeto', () => {
   it('aceita um projeto completo', () => {
-    expect(validarProjeto(bom(), 'saideira')).toEqual([])
+    expect(validarProjeto(bom(), 'danfe')).toEqual([])
   })
 
   it('aceita link sem vercel', () => {

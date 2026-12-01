@@ -14,20 +14,20 @@ const hub = {
 
 const p = (extra: Partial<ProjetoResolvido> = {}) =>
   ({
-    slug: 'saideira',
-    nome: 'Saideira',
+    slug: 'danfe',
+    nome: 'DANFE',
     frase: 'f',
     descricao: 'd',
     tipo: 'subdominio',
-    subdominio: 'saideira',
+    subdominio: 'danfe',
     status: 'beta',
     ano: 2026,
     stack: ['TS'],
     cor: '#000000',
     ordem: 1,
-    urlFinal: 'https://saideira-x.vercel.app',
-    host: 'saideira-x.vercel.app',
-    pastaLocal: '../saideira',
+    urlFinal: 'https://danfe-x.vercel.app',
+    host: 'danfe-x.vercel.app',
+    pastaLocal: '../danfe',
     deploy: { comandos: ['segredo'] },
     banco: { tipo: 'postgres', env: 'DATABASE_URL' },
     envs: [{ nome: 'ANTHROPIC_API_KEY', segredo: true, obrigatoria: true, descricao: 'x' }],
@@ -44,7 +44,7 @@ describe('montarVitrine', () => {
 
   it('capa vira caminho público estável e repo privado some', () => {
     const v = montarVitrine(hub, [p({ capa: 'capa.webp', repo: { url: 'https://github.com/x/y', publico: false } })])
-    expect(v.projetos[0]!.capa).toBe('/capas/saideira.webp')
+    expect(v.projetos[0]!.capa).toBe('/capas/danfe.webp')
     expect(v.projetos[0]!.repo).toBeNull()
   })
 
@@ -52,6 +52,6 @@ describe('montarVitrine', () => {
     const v = montarVitrine(hub, [p({ repo: { url: 'https://github.com/x/y', publico: true } })])
     expect(v.projetos[0]!.repo).toBe('https://github.com/x/y')
     expect(v.projetos[0]!.capa).toBeNull()
-    expect(v.projetos[0]!.url).toBe('https://saideira-x.vercel.app')
+    expect(v.projetos[0]!.url).toBe('https://danfe-x.vercel.app')
   })
 })

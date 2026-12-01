@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { caminhoDo, comBusca, slugDoCaminho } from '../src/rotas.ts'
 
-const slugs = new Set(['saideira', 'ninguem-sabe'])
+const slugs = new Set(['danfe', 'ninguem-sabe'])
 
 describe('slugDoCaminho', () => {
   it('acha projeto conhecido, com ou sem barra', () => {
-    expect(slugDoCaminho('/saideira', slugs)).toBe('saideira')
-    expect(slugDoCaminho('/saideira/', slugs)).toBe('saideira')
+    expect(slugDoCaminho('/danfe', slugs)).toBe('danfe')
+    expect(slugDoCaminho('/danfe/', slugs)).toBe('danfe')
     expect(slugDoCaminho('ninguem-sabe', slugs)).toBe('ninguem-sabe')
   })
 
@@ -19,12 +19,12 @@ describe('slugDoCaminho', () => {
 
 describe('caminhoDo / comBusca', () => {
   it('monta o caminho', () => {
-    expect(caminhoDo('saideira')).toBe('/saideira')
+    expect(caminhoDo('danfe')).toBe('/danfe')
     expect(caminhoDo(null)).toBe('/')
   })
 
   it('leva só lang e modo junto', () => {
-    expect(comBusca('/saideira', '?lang=en&utm=x&modo=leve')).toBe('/saideira?lang=en&modo=leve')
+    expect(comBusca('/danfe', '?lang=en&utm=x&modo=leve')).toBe('/danfe?lang=en&modo=leve')
     expect(comBusca('/', '?utm=x')).toBe('/')
   })
 })
@@ -32,6 +32,6 @@ describe('caminhoDo / comBusca', () => {
 describe('atalho', () => {
   it('monta o link curto /ir/<slug>', async () => {
     const { atalho } = await import('../src/folha.ts')
-    expect(atalho('https://fabio-araujo.vercel.app', 'saideira')).toBe('https://fabio-araujo.vercel.app/ir/saideira')
+    expect(atalho('https://fabio-araujo.vercel.app', 'danfe')).toBe('https://fabio-araujo.vercel.app/ir/danfe')
   })
 })

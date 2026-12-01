@@ -92,7 +92,7 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
   if (!TIPOS.includes(o.tipo as never)) erro('tipo', `use ${TIPOS.map((t) => `"${t}"`).join(' ou ')}`)
   if (o.tipo === 'subdominio') {
     if (typeof o.subdominio !== 'string' || !ROTULO_DNS.test(o.subdominio)) {
-      erro('subdominio', 'obrigatório no tipo subdominio: minúsculas, números e hífen (ex.: "amgsecreto")')
+      erro('subdominio', 'obrigatório no tipo subdominio: minúsculas, números e hífen (ex.: "amigo-secreto-2")')
     }
     if (!ehObjeto(o.vercel)) erro('vercel', 'obrigatório no tipo subdominio: { "projeto": "<nome do projeto na Vercel>" }')
   }

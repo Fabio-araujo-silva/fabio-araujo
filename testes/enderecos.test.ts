@@ -6,15 +6,15 @@ const comDominio = { subdominios: { modelo: '{slug}-fabio-araujo.vercel.app', do
 
 describe('hostDoSubdominio', () => {
   it('usa o modelo do hub', () => {
-    expect(hostDoSubdominio('saideira', hub)).toBe('saideira-fabio-araujo.vercel.app')
+    expect(hostDoSubdominio('danfe', hub)).toBe('danfe-fabio-araujo.vercel.app')
   })
 
   it('vira subdomínio de verdade quando há domínio próprio', () => {
-    expect(hostDoSubdominio('saideira', comDominio)).toBe('saideira.fabioaraujo.dev')
+    expect(hostDoSubdominio('danfe', comDominio)).toBe('danfe.fabioaraujo.dev')
   })
 
   it('recusa rótulos que não são DNS válido', () => {
-    for (const ruim of ['Saideira', 'sai deira', '-saideira', 'saideira-', 'sai_deira', '', 'ç']) {
+    for (const ruim of ['DANFE', 'sai deira', '-danfe', 'danfe-', 'sai_deira', '', 'ç']) {
       expect(() => hostDoSubdominio(ruim, hub)).toThrow()
     }
   })
@@ -36,8 +36,8 @@ describe('urlDoProjeto', () => {
   })
 
   it('subdomínio sai do modelo', () => {
-    expect(urlDoProjeto({ tipo: 'subdominio', subdominio: 'amgsecreto' }, hub)).toBe(
-      'https://amgsecreto-fabio-araujo.vercel.app',
+    expect(urlDoProjeto({ tipo: 'subdominio', subdominio: 'amigo-secreto-2' }, hub)).toBe(
+      'https://amigo-secreto-2-fabio-araujo.vercel.app',
     )
   })
 
@@ -50,6 +50,6 @@ describe('urlDoProjeto', () => {
   })
 
   it('hostDe tira o protocolo', () => {
-    expect(hostDe('https://saideira-fabio-araujo.vercel.app')).toBe('saideira-fabio-araujo.vercel.app')
+    expect(hostDe('https://danfe-fabio-araujo.vercel.app')).toBe('danfe-fabio-araujo.vercel.app')
   })
 })

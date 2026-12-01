@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { CABECALHOS, configDaSaida, CSP } from '../scripts/lib/saida-vercel.ts'
 
 const projetos = [
-  { slug: 'saideira', url: 'https://saideira-fabio-araujo.vercel.app' },
+  { slug: 'danfe', url: 'https://danfe-fabio-araujo.vercel.app' },
   { slug: 'passinho', url: 'https://passinho-fabio-araujo.vercel.app' },
 ]
 
@@ -19,7 +19,7 @@ describe('configDaSaida', () => {
   })
 
   it('/ir/<slug> redireciona pro endereço do projeto', () => {
-    expect(achar('^/ir/saideira/?$')).toMatchObject({ status: 307, headers: { location: projetos[0]!.url } })
+    expect(achar('^/ir/danfe/?$')).toMatchObject({ status: 307, headers: { location: projetos[0]!.url } })
   })
 
   it('/<slug> serve o HTML pré-renderizado, depois do filesystem', () => {

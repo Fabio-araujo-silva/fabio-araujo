@@ -24,7 +24,7 @@ const projeto = (slug: string, extra: Partial<ProjetoNaVitrine> = {}): ProjetoNa
 
 const dados: DadosDaVitrine = {
   hub: { nome: 'Fabio Araujo', url: 'https://h', github: 'https://g', linkedin: 'https://l', email: 'e@x' },
-  projetos: [projeto('saideira', { destaque: true, repo: 'https://github.com/x/saideira' }), projeto('passinho')],
+  projetos: [projeto('danfe', { destaque: true, repo: 'https://github.com/x/danfe' }), projeto('passinho')],
 }
 
 describe('pagina', () => {
@@ -33,7 +33,7 @@ describe('pagina', () => {
 
   it('um cartão por projeto, com link pra /<slug>', () => {
     expect(pt.match(/<article class="cartao/g)).toHaveLength(2)
-    expect(pt).toContain('href="/saideira"')
+    expect(pt).toContain('href="/danfe"')
     expect(pt).toContain('href="/passinho"')
     expect(pt).toContain('cartao--grande')
   })
@@ -44,8 +44,8 @@ describe('pagina', () => {
   })
 
   it('troca de língua troca os textos', () => {
-    expect(pt).toContain('frase saideira')
-    expect(en).toContain('phrase saideira')
+    expect(pt).toContain('frase danfe')
+    expect(en).toContain('phrase danfe')
     expect(en).toContain('Live')
   })
 
@@ -62,7 +62,7 @@ describe('pagina', () => {
 
 describe('folha', () => {
   it('repo público vira botão de código; fechado vira aviso', () => {
-    expect(folha(dados.projetos[0]!, 'pt').valor).toContain('href="https://github.com/x/saideira"')
+    expect(folha(dados.projetos[0]!, 'pt').valor).toContain('href="https://github.com/x/danfe"')
     expect(folha(dados.projetos[1]!, 'pt').valor).toContain('Código fechado')
   })
 
@@ -80,9 +80,9 @@ describe('folha', () => {
 describe('descricaoPagina', () => {
   it('nome que termina em ponto (passinho.) não vira ponto dobrado', async () => {
     const { TEXTOS } = await import('../src/i18n.ts')
-    expect(TEXTOS.pt.descricaoPagina('Saideira, passinho.')).toMatch(/passinho\.$/)
-    expect(TEXTOS.en.descricaoPagina('Saideira, passinho.')).not.toContain('..')
+    expect(TEXTOS.pt.descricaoPagina('DANFE, passinho.')).toMatch(/passinho\.$/)
+    expect(TEXTOS.en.descricaoPagina('DANFE, passinho.')).not.toContain('..')
     // e não come letra de nome que não termina em ponto
-    expect(TEXTOS.pt.descricaoPagina('Saideira, HSK')).toMatch(/HSK\.$/)
+    expect(TEXTOS.pt.descricaoPagina('DANFE, HSK')).toMatch(/HSK\.$/)
   })
 })
