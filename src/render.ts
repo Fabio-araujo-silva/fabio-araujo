@@ -34,8 +34,7 @@ function capa(p: ProjetoNaVitrine, idioma: Idioma, classe: string, carregar: 'la
 
 export function cartao(p: ProjetoNaVitrine, idioma: Idioma, i: number): Html {
   const t = TEXTOS[idioma]
-  // a cor vem de src/gerado/cores.css ([data-cor="slug"]): a CSP não deixa style="" inline
-  return html`<article class="cartao${p.destaque ? ' cartao--grande' : ''}" data-slug="${p.slug}" data-cor="${p.slug}" data-i="${i}">
+  return html`<article class="cartao${p.destaque ? ' cartao--grande' : ''}" data-slug="${p.slug}" data-i="${i}">
     <a class="cartao__link" href="/${p.slug}" aria-label="${t.detalhesDe(p.nome)}"></a>
     <span class="cartao__seta" aria-hidden="true">${icone.saida(16)}</span>
     <div class="cartao__texto">
@@ -107,7 +106,7 @@ export function rodape(d: DadosDaVitrine, idioma: Idioma): Html {
 /** O miolo da folha de detalhes de um projeto. */
 export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
   const t = TEXTOS[idioma]
-  return html`<div class="folha__vidro" data-cor="${p.slug}">
+  return html`<div class="folha__vidro">
     <button class="folha__fechar" type="button" data-fechar aria-label="${t.fechar}">${icone.fechar(18)}</button>
     ${capa(p, idioma, 'folha__capa', 'eager')}
     <div class="folha__conteudo">

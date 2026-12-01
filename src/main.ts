@@ -18,7 +18,6 @@ import './estilo/folha.css'
 import './estilo/rodape.css'
 import './estilo/movimento.css'
 import './estilo/leve.css'
-import './gerado/cores.css'
 
 import type { Idioma } from '../nucleo/tipos.ts'
 import type { DadosDaVitrine } from '../nucleo/vitrine.ts'
