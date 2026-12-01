@@ -19,7 +19,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   color: var(--tinta);
-  background: var(--noite);
+  /* sem fundo aqui: o do body pintaria POR CIMA do .fundo (z-index -1) */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'ss01', 'cv11';
