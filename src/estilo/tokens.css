@@ -1,0 +1,49 @@
+/*
+ * Tokens da vitrine. Uma regra pra tudo que anima: só transform e opacity
+ * (o compositor resolve sem repintar), o que segura 60 fps até em placa fraca.
+ */
+:root {
+  color-scheme: dark;
+
+  /* fundo e tinta */
+  --noite: #06070a;
+  --noite-2: #0b0d13;
+  --tinta: #f4f6fb;
+  --tinta-2: rgb(232 237 250 / 0.66);
+  --tinta-3: rgb(232 237 250 / 0.42);
+
+  /* vidro */
+  --vidro: rgb(255 255 255 / 0.055);
+  --vidro-forte: rgb(255 255 255 / 0.09);
+  --vidro-borda: rgb(255 255 255 / 0.12);
+  --vidro-brilho: rgb(255 255 255 / 0.32);
+  --vidro-solido: rgb(16 18 26 / 0.88);
+  --sombra-funda: 0 40px 80px -40px rgb(0 0 0 / 0.75), 0 12px 24px -12px rgb(0 0 0 / 0.45);
+
+  /* estados */
+  --ok: #3ddc97;
+  --lento: #f5c451;
+  --fora: #ff5c6c;
+  --cinza: rgb(232 237 250 / 0.35);
+
+  /* forma */
+  --raio-g: 32px;
+  --raio-m: 22px;
+  --raio-p: 999px;
+  --largura: 1180px;
+  --margem: clamp(16px, 4vw, 40px);
+
+  /* movimento */
+  --mola: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --suave: cubic-bezier(0.4, 0, 0.2, 1);
+  --rapido: 180ms;
+  --medio: 420ms;
+  --lento-t: 700ms;
+
+  /* letra */
+  --fonte: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* cor de destaque padrão (cada projeto troca pela dele em cores.css) */
+  --cor: #8b9dff;
+}
