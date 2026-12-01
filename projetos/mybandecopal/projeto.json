@@ -1,0 +1,51 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "mybandecopal",
+  "nome": "mybandecopal",
+  "frase": {
+    "pt": "O cardápio do bandejão da USP já com calorias e macros da bandeja.",
+    "en": "The USP cafeteria menu with the calories and macros of your tray already worked out."
+  },
+  "descricao": {
+    "pt": "Abre direto na refeição do momento e mostra calorias, proteína, carboidrato e gordura de uma bandeja média. Cada prato vira uma receita aproximada com alimentos da tabela TACO, as porções são as medidas do bandejão (conchas, colheres, hambúrgueres) e as kcal do cartaz da cozinha entram quando alguém registra. Cobre todos os restaurantes da USP, com avaliação dos pratos sem login.",
+    "en": "Opens straight on the current meal and shows calories, protein, carbs and fat for an average tray. Each dish becomes an approximate recipe built from the Brazilian TACO food table, portions use the cafeteria's own measures (ladles, spoons, patties) and the kitchen poster's calories are used once someone logs them. Covers every USP restaurant, with dish ratings and no sign-up."
+  },
+  "destaques": [
+    { "pt": "591 alimentos da TACO pra trocar qualquer item", "en": "591 TACO foods to swap any item" },
+    { "pt": "Cache do cardápio no Redis pra poupar a API da USP", "en": "Menu cached in Redis to spare USP's API" },
+    { "pt": "Painel /admin com visitantes, notas e pratos que o parser não reconheceu", "en": "/admin panel with visitors, ratings and dishes the parser missed" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "bandejao",
+  "outrasUrls": ["https://mybandecopal.vercel.app"],
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": ["JavaScript", "Vercel Functions", "Redis"],
+  "cor": "#3fb27f",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/mybandecopal", "publico": true },
+  "saude": { "url": "https://bandejao-fabio-araujo.vercel.app" },
+  "vercel": { "projeto": "mybandecopal" },
+  "pastaLocal": "../../cardapio-usp/web",
+  "deploy": {
+    "comandos": ["npx vercel --prod"],
+    "automatico": false,
+    "notas": "O projeto da Vercel não está ligado ao git: push não publica. Receitas do cartaz entram pela skill cardapio-receitas (public/receitas.json)."
+  },
+  "banco": {
+    "tipo": "redis",
+    "provedor": "upstash",
+    "env": "KV_REST_API_URL",
+    "notas": "Upstash pela integração do Marketplace da Vercel (KV_REST_API_URL/KV_REST_API_TOKEN). Sem elas, lib/store.js emula em memória e grava em .data/store.json no uso local."
+  },
+  "envs": [
+    { "nome": "KV_REST_API_URL", "segredo": false, "obrigatoria": true, "descricao": "Endereço REST do Redis (Upstash)." },
+    { "nome": "KV_REST_API_TOKEN", "segredo": true, "obrigatoria": true, "descricao": "Token do Redis (Upstash)." },
+    { "nome": "ADMIN_PASSWORD", "segredo": true, "obrigatoria": true, "descricao": "Senha do /admin." },
+    { "nome": "ADMIN_SESSION_SECRET", "segredo": true, "obrigatoria": true, "descricao": "Assina a sessão do /admin." },
+    { "nome": "CRON_SECRET", "segredo": true, "obrigatoria": true, "descricao": "Protege o cron diário /api/archive." },
+    { "nome": "USP_DEV_KEY", "segredo": true, "obrigatoria": false, "descricao": "Chave da API de cardápios da USP." },
+    { "nome": "USP_MENU_HASH", "segredo": true, "obrigatoria": false, "descricao": "Hash da API de cardápios da USP." }
+  ],
+  "ordem": 4,
+  "destaque": false
+}
