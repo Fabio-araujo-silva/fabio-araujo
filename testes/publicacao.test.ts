@@ -89,7 +89,7 @@ describe('site estático com extras e preparar', () => {
     const preparar = plano[2] as Extract<(typeof plano)[number], { tipo: 'rodar' }>
     expect(preparar.comando).toBe('python gerar.py')
     expect(preparar.pasta.replaceAll('\\', '/')).toMatch(/\.publicacoes\/x$/)
-    expect(preparar.env?.ORIGEM.replaceAll('\\', '/')).toMatch(/\/x$/)
+    expect(preparar.env?.ORIGEM?.replaceAll('\\', '/')).toMatch(/\/x$/)
   })
 
   it('por cima não apaga o que já estava no palco', () => {
