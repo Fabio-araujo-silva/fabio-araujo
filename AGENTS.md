@@ -101,6 +101,14 @@ ao Fabio antes.**
 
 ---
 
+## 4b. Login com Google
+
+Todo projeto pode ter "entrar com Google" sem configurar nada no Google: a
+vitrine é o provedor. No manifesto `"login": true`; no navegador
+`<script src="https://fabio-araujo.vercel.app/login.js">` e `FaLogin.entrar()`;
+no servidor, copie `kit/verificar-login.mjs` e use `usuarioDoPedido()`. O
+identificador da pessoa é o `sub`. Tudo em [docs/login.md](docs/login.md).
+
 ## 5. Regras (do dono, não negociáveis)
 
 - **Commits só em nome do Fabio.** Nunca `Co-Authored-By`, "Generated with",

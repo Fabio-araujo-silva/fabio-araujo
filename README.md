@@ -50,6 +50,7 @@ modo leve sozinho em computador sem placa de vídeo.
 - [AGENTS.md](AGENTS.md): o guia pra quem (ou qual LLM) chegar no repositório
 - [docs/novo-projeto.md](docs/novo-projeto.md): pôr um projeto novo no ar, do zero
 - [docs/bancos.md](docs/bancos.md): qual banco usar e como conectar
+- [docs/login.md](docs/login.md): login com Google em qualquer projeto, pela vitrine
 - [docs/dominios.md](docs/dominios.md): endereços e domínio próprio
 - [docs/arquitetura.md](docs/arquitetura.md): como as peças se encaixam e por quê
 - [docs/design.md](docs/design.md): vidro líquido a 60 fps
