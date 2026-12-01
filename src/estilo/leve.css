@@ -12,21 +12,29 @@
   -webkit-backdrop-filter: none;
 }
 
-.leve .vidro-real {
-  background:
-    linear-gradient(180deg, rgb(28 28 31 / 0.96), rgb(17 17 19 / 0.96)) padding-box,
-    linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
-}
-
+.leve .vidro-real,
 .leve .folha__vidro {
-  background:
-    linear-gradient(180deg, rgb(29 29 32), rgb(16 16 18)) padding-box,
-    linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
+  background: var(--vidro-solido);
 }
 
 .leve .ponto[data-estado='no-ar']::after {
   animation: none;
   opacity: 0;
+}
+
+/* mais contraste pedido pelo sistema: vidro vira sólido e as bordas engrossam */
+@media (prefers-contrast: more) {
+  .vidro-real,
+  .folha__vidro {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--vidro-solido);
+    border-color: rgb(255 255 255 / 0.4);
+  }
+
+  .cartao {
+    border-color: rgb(255 255 255 / 0.3);
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
