@@ -38,6 +38,9 @@ export interface Textos {
   descricaoPagina: (nomes: string) => string
 }
 
+/** "Saideira, passinho." → "Saideira, passinho" (a frase põe o ponto dela). */
+const semPontoFinal = (s: string) => s.replace(/\.+$/, '')
+
 const pt: Textos = {
   lang: 'pt-BR',
   pular: 'Pular pros projetos',
@@ -65,7 +68,7 @@ const pt: Textos = {
   trocarLingua: 'Read in English',
   rodape: 'São Carlos, SP',
   feitoAssim: 'Esta página sai de um arquivo por projeto. Sem framework, 60 fps.',
-  descricaoPagina: (nomes) => `Fabio Araujo, Ciência de Dados na USP. Projetos no ar: ${nomes}.`,
+  descricaoPagina: (nomes) => `Fabio Araujo, Ciência de Dados na USP. Projetos no ar: ${semPontoFinal(nomes)}.`,
 }
 
 const en: Textos = {
@@ -95,7 +98,7 @@ const en: Textos = {
   trocarLingua: 'Ler em português',
   rodape: 'São Carlos, Brazil',
   feitoAssim: 'This page is generated from one file per project. No framework, 60 fps.',
-  descricaoPagina: (nomes) => `Fabio Araujo, Data Science at USP. Live projects: ${nomes}.`,
+  descricaoPagina: (nomes) => `Fabio Araujo, Data Science at USP. Live projects: ${semPontoFinal(nomes)}.`,
 }
 
 export const TEXTOS: Record<Idioma, Textos> = { pt, en }

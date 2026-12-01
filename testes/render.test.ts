@@ -75,3 +75,13 @@ describe('folha', () => {
     expect(folha(projeto('zeta', { capa: null }), 'pt').valor).toContain('folha__capa--vazia')
   })
 })
+
+describe('descricaoPagina', () => {
+  it('nome que termina em ponto (passinho.) não vira ponto dobrado', async () => {
+    const { TEXTOS } = await import('../src/i18n.ts')
+    expect(TEXTOS.pt.descricaoPagina('Saideira, passinho.')).toMatch(/passinho\.$/)
+    expect(TEXTOS.en.descricaoPagina('Saideira, passinho.')).not.toContain('..')
+    // e não come letra de nome que não termina em ponto
+    expect(TEXTOS.pt.descricaoPagina('Saideira, HSK')).toMatch(/HSK\.$/)
+  })
+})
