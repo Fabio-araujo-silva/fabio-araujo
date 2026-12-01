@@ -103,3 +103,13 @@ describe('site estático com extras e preparar', () => {
     expect(existsSync(join(raiz, 'palco', 'api', 'f.js'))).toBe(true)
   })
 })
+
+describe('reescritas', () => {
+  it('a raiz sempre vai pro index.html e as do manifesto entram depois', () => {
+    const j = JSON.parse(vercelJsonEstatico([{ de: '/api/config', para: '/dados/config.json' }]))
+    expect(j.rewrites).toEqual([
+      { source: '/', destination: '/index.html' },
+      { source: '/api/config', destination: '/dados/config.json' },
+    ])
+  })
+})

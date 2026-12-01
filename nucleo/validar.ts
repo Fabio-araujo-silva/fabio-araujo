@@ -149,7 +149,15 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
       if (d.extras !== undefined && (typeof d.extras !== 'string' || !/^[\w.-]+$/.test(d.extras))) {
         erro('deploy.extras', 'nome de uma pasta dentro de projetos/<slug>/')
       }
-      if ((d.preparar !== undefined || d.extras !== undefined) && !estatico) {
+      if (d.reescritas !== undefined) {
+        const ok =
+          Array.isArray(d.reescritas) &&
+          d.reescritas.every(
+            (r) => ehObjeto(r) && typeof r.de === 'string' && r.de.startsWith('/') && typeof r.para === 'string' && r.para.startsWith('/'),
+          )
+        if (!ok) erro('deploy.reescritas', 'lista de { "de": "/caminho", "para": "/arquivo" }')
+      }
+      if ((d.preparar !== undefined || d.extras !== undefined || d.reescritas !== undefined) && !estatico) {
         erro('deploy', 'preparar e extras só valem com pastaEstatica')
       }
       if (estatico && o.pastaLocal === undefined) erro('pastaLocal', 'obrigatória com deploy.pastaEstatica')

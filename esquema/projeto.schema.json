@@ -79,6 +79,15 @@
         "ignorar": { "type": "array", "items": { "type": "string" }, "description": "Nomes que não vão na cópia do site estático." },
         "extras": { "type": "string", "description": "Pasta em projetos/<slug>/ copiada por cima do palco (ex.: uma função api/ que só existe no ar)." },
         "preparar": { "type": "array", "items": { "type": "string" }, "description": "Comandos rodados no palco antes de publicar, com ORIGEM = pasta do projeto." },
+        "reescritas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["de", "para"],
+            "properties": { "de": { "type": "string" }, "para": { "type": "string" } }
+          },
+          "description": "Reescritas do site estático (ex.: /api/config → /dados/config.json)."
+        },
         "automatico": { "type": "boolean" },
         "notas": { "type": "string" }
       }

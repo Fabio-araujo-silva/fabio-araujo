@@ -64,6 +64,8 @@ export interface Deploy {
    * de um servidor local).
    */
   preparar?: string[]
+  /** reescritas do site estático (ex.: /api/config → /dados/config.json) */
+  reescritas?: Array<{ de: string; para: string }>
   /** `true` se um push no GitHub já publica sozinho (integração Git da Vercel) */
   automatico?: boolean
   notas?: string

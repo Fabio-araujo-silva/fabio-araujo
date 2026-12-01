@@ -20,9 +20,11 @@ export const SEMPRE_FORA = ['.git', '.vercel', 'node_modules', '.env', '.DS_Stor
  * resto com cache curto (os arquivos não têm hash no nome, então "immutable"
  * prenderia versão velha no navegador de quem já abriu).
  */
-export function vercelJsonEstatico(): string {
+export function vercelJsonEstatico(reescritas: Array<{ de: string; para: string }> = []): string {
   return `${JSON.stringify(
     {
+      // com uma função em api/, a Vercel deixa de servir a raiz sozinha: "/" aponta pro index.html
+      rewrites: [{ source: '/', destination: '/index.html' }, ...reescritas.map((r) => ({ source: r.de, destination: r.para }))],
       $schema: 'https://openapi.vercel.sh/vercel.json',
       framework: null,
       buildCommand: '',
@@ -73,7 +75,7 @@ export function planoDePublicacao(p: Projeto, hub: HubConfig, raizDoHub: string)
         ? [{ tipo: 'copiar' as const, de: join(raizDoHub, 'projetos', p.slug, p.deploy.extras), para: palco, ignorar: [], porCima: true }]
         : []),
       ...(p.deploy.preparar ?? []).map((comando) => ({ tipo: 'rodar' as const, comando, pasta: palco, env: { ORIGEM: pasta } })),
-      { tipo: 'escrever', arquivo: join(palco, 'vercel.json'), conteudo: vercelJsonEstatico() },
+      { tipo: 'escrever', arquivo: join(palco, 'vercel.json'), conteudo: vercelJsonEstatico(p.deploy.reescritas) },
       { tipo: 'rodar', comando: `npx vercel link --yes --project ${p.vercel.projeto} ${escopo}`, pasta: palco },
       { tipo: 'rodar', comando: `npx vercel deploy --prod --yes ${escopo}`, pasta: palco },
     )
