@@ -133,8 +133,11 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
   </div>`
 }
 
-/** Tudo que vai dentro de #app. */
+/**
+ * Tudo que vai dentro de #app. A folha (<dialog data-folha>) fica FORA do
+ * #app, no index.html: trocar de língua redesenha o #app sem derrubar a
+ * folha aberta.
+ */
 export function pagina(d: DadosDaVitrine, idioma: Idioma): Html {
-  return html`${topo(d, idioma)}<main id="conteudo">${heroi(d, idioma)}${grade(d, idioma)}</main>${rodape(d, idioma)}
-    <dialog class="folha" aria-labelledby="folha-nome" data-folha></dialog>`
+  return html`${topo(d, idioma)}<main id="conteudo">${heroi(d, idioma)}${grade(d, idioma)}</main>${rodape(d, idioma)}`
 }
