@@ -1,50 +1,40 @@
 /*
  * Entrada da página: cada coisa sobe e aparece, em cascata. Só opacity e
- * transform, e só uma vez. A classe .entrou (posta pelo main.ts depois do
- * primeiro quadro) liga as animações; sem JS, tudo já aparece parado.
+ * transform/translate, e nada depende de JavaScript: o HTML pré-renderizado
+ * já anima na primeira pintura, sem piscar.
  */
-.entrou .heroi > * {
+.heroi > * {
   animation: subir var(--lento-t) var(--mola) both;
 }
 
-.entrou .heroi > :nth-child(2) {
+.heroi > :nth-child(2) {
   animation-delay: 60ms;
 }
-.entrou .heroi > :nth-child(3) {
+.heroi > :nth-child(3) {
   animation-delay: 120ms;
 }
-.entrou .heroi > :nth-child(4) {
+.heroi > :nth-child(4) {
   animation-delay: 180ms;
 }
-.entrou .heroi > :nth-child(5) {
+.heroi > :nth-child(5) {
   animation-delay: 240ms;
 }
 
-.entrou .topo {
+.topo {
   animation: descer var(--lento-t) var(--mola) both;
 }
 
-/* cartões: aparecem quando chegam na tela (revelar.ts põe .visivel) */
-.entrou .cartao {
-  opacity: 0;
-  translate: 0 36px;
-  transition:
-    opacity var(--lento-t) var(--suave),
-    translate var(--lento-t) var(--mola),
-    transform var(--medio) var(--mola);
-}
-
-.entrou .cartao.visivel {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.entrou .cartao.visivel:nth-child(3n + 2) {
-  transition-delay: 70ms, 70ms, 0ms;
-}
-
-.entrou .cartao.visivel:nth-child(3n + 3) {
-  transition-delay: 140ms, 140ms, 0ms;
+/*
+ * Cartões: aparecem conforme a rolagem traz cada um pra tela. Animação
+ * guiada pela rolagem (o compositor faz tudo, zero JS). Navegador sem
+ * suporte: os cartões já estão lá, parados.
+ */
+@supports (animation-timeline: view()) {
+  .cartao {
+    animation: surgir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
 }
 
 @keyframes subir {
@@ -64,6 +54,14 @@
   }
 }
 
+@keyframes surgir {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.97;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -76,6 +74,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     transition-delay: 0ms !important;
+  }
+
+  .cartao {
+    animation: none !important;
   }
 
   .luz {
