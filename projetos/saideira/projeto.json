@@ -1,0 +1,53 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "saideira",
+  "nome": "Saideira",
+  "frase": {
+    "pt": "Racha a conta do boteco: foto da comanda, cada um no que consumiu, Pix no zap.",
+    "en": "Splits the bar tab: snap the bill, tap who had what, Pix charges over WhatsApp."
+  },
+  "descricao": {
+    "pt": "Você tira foto da comanda, o Claude lê item por item e você toca em quem consumiu o quê (ou fala no microfone: \"a pizza foi minha e da Ana\"). A Saideira fecha a conta com serviço só de quem paga, acumula o que cada um deve entre os rolês e manda a cobrança Pix no privado do WhatsApp de cada um. Tem até o pedido da mesa: lê o cardápio, passa o celular de mão em mão e sai o papel pro garçom.",
+    "en": "Snap the bill, Claude reads it line by line, and you tap who had what (or just say \"the pizza was mine and Ana's\"). Saideira closes the tab with the service fee only on whoever pays it, keeps a running balance across nights out and sends each person a Pix charge in a private WhatsApp message. It even takes the table's order: reads the menu, the phone goes around the table and out comes a slip for the waiter."
+  },
+  "destaques": [
+    { "pt": "Claude lê a comanda (térmica, manuscrita ou extrato) ao vivo, linha por linha", "en": "Claude reads the bill (thermal, handwritten or statement) live, line by line" },
+    { "pt": "Divisão por voz com as etapas aparecendo na tela", "en": "Voice splitting with every step shown on screen" },
+    { "pt": "Saldo acumulado entre rolês e cobrança só acima de um valor mínimo", "en": "Running balance across nights out, charging only above a minimum" },
+    { "pt": "Beta fechado: o número de WhatsApp é o login, com PIN por pessoa", "en": "Closed beta: your WhatsApp number is the login, with a personal PIN" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "saideira",
+  "outrasUrls": ["https://saideira-chi.vercel.app"],
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["TypeScript", "React", "Hono", "Drizzle", "Postgres", "Claude API"],
+  "cor": "#f2b134",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/saideira", "publico": true },
+  "saude": { "url": "https://saideira-fabio-araujo.vercel.app/api/saude" },
+  "vercel": { "projeto": "saideira" },
+  "pastaLocal": "../saideira",
+  "deploy": {
+    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
+    "automatico": false,
+    "notas": "Build Output API: o app web vai como estático e a API inteira numa função Node (scripts/build-vercel.mjs). Retomar pelo PROGRESSO.md do repo."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "saideira-db",
+    "env": "DATABASE_URL",
+    "notas": "Neon pela integração da Vercel (vercel integration list). Sem DATABASE_URL o app usa PGlite local em ./dados/pglite. Migrações Drizzle em packages/api/migracoes, aplicadas na subida da função."
+  },
+  "envs": [
+    { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon). Posta pela integração." },
+    { "nome": "SAIDEIRA_URL", "segredo": false, "obrigatoria": true, "descricao": "Endereço público usado nos links mandados no WhatsApp." },
+    { "nome": "SAIDEIRA_SEGREDO", "segredo": true, "obrigatoria": true, "descricao": "32+ caracteres; cifra tokens no banco." },
+    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": true, "descricao": "Claude lê comanda, cardápio e a divisão por voz." },
+    { "nome": "ELEVENLABS_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Transcrição do microfone." },
+    { "nome": "SAIDEIRA_ADMIN_SENHA", "segredo": true, "obrigatoria": true, "descricao": "Senha do painel do patrão, que libera números no beta (o caminho fica só no código)." },
+    { "nome": "SAIDEIRA_MERCADOPAGO", "segredo": false, "obrigatoria": false, "descricao": "\"ligado\" religa o Mercado Pago (hoje desligado)." }
+  ],
+  "ordem": 1,
+  "destaque": true
+}
