@@ -1,10 +1,12 @@
 /**
- * npm run saude — pergunta pra cada projeto se ele está de pé.
+ * npm run saude [-- --json] — pergunta pra cada projeto se ele está de pé.
+ * Com --json sai uma lista pra máquina (ou LLM) ler; o código de saída é 1
+ * se algum endereço estiver fora.
  * Também confere as outrasUrls (ex.: saideira-chi.vercel.app) pra ninguém
  * perceber tarde que um endereço antigo morreu.
  */
 import { checarTodos, type Saude } from '../nucleo/saude.ts'
-import { amarelo, cinza, negrito, verde, vermelho } from './lib/cli.ts'
+import { amarelo, cinza, lerArgs, negrito, verde, vermelho } from './lib/cli.ts'
 import { lerRegistro, relatarProblemas } from './lib/registro.ts'
 
 const { projetos, problemas } = lerRegistro()
@@ -16,6 +18,12 @@ const alvos = projetos.flatMap((p) => [
 ])
 
 const resultados = await checarTodos(alvos)
+
+if (lerArgs().opcoes.has('json')) {
+  const lista = resultados.map((s, i) => ({ ...s, endereco: alvos[i]!.url }))
+  console.log(JSON.stringify(lista, null, 2))
+  process.exit(lista.some((s) => s.estado === 'fora') ? 1 : 0)
+}
 
 const icone = (s: Saude) =>
   s.estado === 'no-ar' ? verde('●') : s.estado === 'lento' ? amarelo('●') : s.estado === 'fora' ? vermelho('●') : cinza('○')
