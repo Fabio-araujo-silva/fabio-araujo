@@ -21,7 +21,7 @@ export type TipoDeProjeto = 'subdominio' | 'link'
 
 export type Status = 'no-ar' | 'beta' | 'pausado'
 
-export type TipoDeBanco = 'postgres' | 'sqlite' | 'supabase' | 'navegador' | 'arquivos' | 'nenhum'
+export type TipoDeBanco = 'postgres' | 'sqlite' | 'supabase' | 'redis' | 'navegador' | 'arquivos' | 'nenhum'
 
 export interface Banco {
   tipo: TipoDeBanco

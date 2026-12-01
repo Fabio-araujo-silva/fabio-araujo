@@ -79,7 +79,7 @@
       "additionalProperties": false,
       "required": ["tipo"],
       "properties": {
-        "tipo": { "enum": ["postgres", "sqlite", "supabase", "navegador", "arquivos", "nenhum"] },
+        "tipo": { "enum": ["postgres", "sqlite", "supabase", "redis", "navegador", "arquivos", "nenhum"] },
         "provedor": { "type": "string" },
         "recurso": { "type": "string" },
         "env": { "type": "string" },

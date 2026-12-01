@@ -14,7 +14,7 @@ export interface Problema {
 
 export const STATUS = ['no-ar', 'beta', 'pausado'] as const
 export const TIPOS = ['subdominio', 'link'] as const
-export const TIPOS_DE_BANCO = ['postgres', 'sqlite', 'supabase', 'navegador', 'arquivos', 'nenhum'] as const
+export const TIPOS_DE_BANCO = ['postgres', 'sqlite', 'supabase', 'redis', 'navegador', 'arquivos', 'nenhum'] as const
 
 const CAMPOS_CONHECIDOS = new Set([
   '$schema',
@@ -137,7 +137,7 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
     if (!ehObjeto(o.banco)) erro('banco', 'objeto')
     else if (!TIPOS_DE_BANCO.includes(o.banco.tipo as never)) {
       erro('banco.tipo', `use ${TIPOS_DE_BANCO.map((t) => `"${t}"`).join(', ')}`)
-    } else if (['postgres', 'supabase'].includes(o.banco.tipo as string) && typeof o.banco.env !== 'string') {
+    } else if (['postgres', 'supabase', 'redis'].includes(o.banco.tipo as string) && typeof o.banco.env !== 'string') {
       erro('banco.env', 'diga qual variável de ambiente guarda a conexão (ex.: "DATABASE_URL")')
     }
   }

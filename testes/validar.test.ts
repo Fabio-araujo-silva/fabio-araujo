@@ -98,3 +98,10 @@ describe('validarConjunto', () => {
     expect(r[0]!.campo).toBe('outro.subdominio')
   })
 })
+
+describe('banco redis', () => {
+  it('aceita redis e exige a variável de conexão', () => {
+    expect(campos({ ...bom(), banco: { tipo: 'redis', provedor: 'upstash', env: 'KV_REST_API_URL' } })).toEqual([])
+    expect(campos({ ...bom(), banco: { tipo: 'redis' } })).toContain('banco.env')
+  })
+})
