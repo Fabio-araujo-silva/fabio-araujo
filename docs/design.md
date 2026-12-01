@@ -1,16 +1,14 @@
 # Design da vitrine
 
-## Direção
+A fonte da verdade é o **[DESIGN.md](../DESIGN.md)** na raiz: tokens (cores,
+letra, cantos, espaços, movimento, componentes) no formato do Google Labs e as
+regras de uso, seguindo o Liquid Glass da Apple. `src/estilo/tokens.css`
+espelha os valores de lá. Este arquivo fica com o que é de implementação.
 
-Vidro líquido, escuro, minimalista. O conteúdo são as telas dos apps; o resto
-sai da frente. Uma cor por projeto (a do próprio app) acende o cartão por baixo.
+## Em uma frase
 
-- Letra: Geist (texto) e Geist Mono (endereços), auto-hospedadas.
-- Fundo: quatro luzes em gradiente radial que derivam devagar + grão de filme.
-- Cartão: vidro desenhado (tinta translúcida + borda de luz em gradiente +
-  reflexo que segue o mouse) com a tela do app saindo pela borda de baixo.
-- Folha de detalhes: `<dialog>` de vidro de verdade (desfoque), que no celular
-  vira folha que sobe de baixo; a capa "voa" do cartão pra folha (View Transitions).
+Preto neutro, conteúdo sólido, vidro só na camada de controle (barra do topo e
+folha de detalhes). A única cor da página são as telas dos apps.
 
 ## 60 fps
 
@@ -18,11 +16,10 @@ Regra: **só `transform` e `opacity` animam.** O resto é pintado uma vez.
 
 | Peça | Como fica barata |
 | --- | --- |
-| luzes do fundo | camadas próprias movidas por `transform`; o gradiente já é desfocado (sem `filter: blur`) |
-| cartões | sem `backdrop-filter`: atrás deles só tem gradiente liso, então o vidro é desenhado |
-| barra do topo e folha | `backdrop-filter` de verdade, mas em área pequena ou parada |
+| fundo | um degradê cinza parado e grão de filme; nada anima |
+| cartões | superfície sólida, sem `backdrop-filter`: rolar a página não recalcula desfoque |
+| barra do topo e folha | `backdrop-filter` de verdade (vidro regular), mas em área pequena ou parada |
 | entrada dos cartões | animação guiada pela rolagem (`animation-timeline: view()`), zero JS |
-| reflexo do mouse | um `requestAnimationFrame` por quadro, só no cartão sob o ponteiro |
 | bolinhas de status | pulso em `transform`/`opacity` |
 
 ### Modo leve (`src/desempenho.ts`)
@@ -30,18 +27,19 @@ Regra: **só `transform` e `opacity` animam.** O resto é pintado uma vez.
 Liga sozinho quando o navegador desenha sem placa de vídeo (WebGL por
 SwiftShader / "Microsoft Basic Render Driver" / llvmpipe), quando a mediana
 dos quadros passa de ~22 ms nos primeiros 1,5 s, ou com
-`prefers-reduced-transparency`. Tira o desfoque (vidro desenhado mais denso),
-para as luzes e o pulso. A cara continua a mesma.
-
-Forçar pra testar: `?modo=leve` ou `?modo=pleno`.
+`prefers-reduced-transparency`. Troca o vidro por superfície sólida e para o
+pulso. Forçar pra testar: `?modo=leve` ou `?modo=pleno`.
 
 ## Acessibilidade
 
 - Cartão inteiro clicável por um link esticado com `aria-label`;
-- foco visível na cor do projeto; "pular pros projetos";
+- foco visível; "pular pros projetos" (acompanha a língua);
 - folha em `<dialog>` (foco preso, Esc fecha) e o foco volta pro cartão;
-- `prefers-reduced-motion` desliga as animações;
-- bolinhas com `aria-label` do estado; contagem no topo com `aria-live`.
+- `prefers-reduced-motion` desliga os deslocamentos;
+- `prefers-reduced-transparency` e `prefers-contrast: more` trocam o vidro
+  por sólido (e engrossam as bordas no segundo caso);
+- bolinhas com `aria-label` do estado e "lento/fora do ar" escrito ao lado;
+  contagem no topo com `aria-live`.
 
 ## Textos
 
