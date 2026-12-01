@@ -7,6 +7,7 @@
  */
 import type { Idioma } from '../nucleo/tipos.ts'
 import type { ProjetoNaVitrine } from '../nucleo/vitrine.ts'
+import { TEXTOS } from './i18n.ts'
 import { folha as renderFolha } from './render.ts'
 import { caminhoDo, comBusca } from './rotas.ts'
 import { pintarStatus } from './status.ts'
@@ -46,15 +47,40 @@ export function iniciarFolha(c: Contexto): void {
   ctx = c
   dialogo = document.querySelector<HTMLDialogElement>('[data-folha]')!
 
-  // clicar fora da folha (no fundo escuro) fecha
+  // clicar fora da folha (no fundo escuro) fecha; "copiar link" copia o atalho /ir/<slug>
   dialogo.addEventListener('click', (e) => {
-    if (e.target === dialogo || (e.target as HTMLElement).closest('[data-fechar]')) fecharFolha()
+    const alvo = e.target as HTMLElement
+    if (e.target === dialogo || alvo.closest('[data-fechar]')) return fecharFolha()
+    const copiar = alvo.closest<HTMLButtonElement>('[data-copiar]')
+    if (copiar) void copiarAtalho(copiar)
   })
   // Esc: o dialog fecharia sozinho; a gente fecha do nosso jeito (histórico)
   dialogo.addEventListener('cancel', (e) => {
     e.preventDefault()
     fecharFolha()
   })
+}
+
+/** Link curto pra mandar: https://<vitrine>/ir/<slug> (vai direto pro projeto). */
+export function atalho(origem: string, slug: string): string {
+  return `${origem}/ir/${slug}`
+}
+
+async function copiarAtalho(botao: HTMLButtonElement) {
+  const rotulo = botao.querySelector('span')
+  const t = TEXTOS[ctx.idioma()]
+  try {
+    await navigator.clipboard.writeText(atalho(location.origin, botao.dataset.copiar!))
+    if (rotulo) rotulo.textContent = t.copiado
+    botao.dataset.copiado = ''
+    setTimeout(() => {
+      if (rotulo) rotulo.textContent = t.copiarLink
+      delete botao.dataset.copiado
+    }, 1800)
+  } catch {
+    // sem permissão de área de transferência: abre o atalho, que dá pra copiar da barra
+    window.open(atalho(location.origin, botao.dataset.copiar!), '_blank', 'noopener')
+  }
 }
 
 export function abrirFolha(slug: string, opcoes: { empilhar: boolean; de?: HTMLElement | null }): void {

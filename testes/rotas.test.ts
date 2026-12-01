@@ -28,3 +28,10 @@ describe('caminhoDo / comBusca', () => {
     expect(comBusca('/', '?utm=x')).toBe('/')
   })
 })
+
+describe('atalho', () => {
+  it('monta o link curto /ir/<slug>', async () => {
+    const { atalho } = await import('../src/folha.ts')
+    expect(atalho('https://fabio-araujo.vercel.app', 'saideira')).toBe('https://fabio-araujo.vercel.app/ir/saideira')
+  })
+})

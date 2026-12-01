@@ -196,6 +196,11 @@
   margin-top: 10px;
 }
 
+.folha__acoes [data-copiado] {
+  color: var(--ok);
+  border-color: rgb(61 220 151 / 0.4);
+}
+
 .folha__endereco {
   display: flex;
   align-items: center;

@@ -23,6 +23,8 @@ export interface Textos {
   abrir: string
   codigo: string
   codigoFechado: string
+  copiarLink: string
+  copiado: string
   fechar: string
   destaques: string
   feitoCom: string
@@ -50,6 +52,8 @@ const pt: Textos = {
   abrir: 'Abrir',
   codigo: 'Código',
   codigoFechado: 'Código fechado',
+  copiarLink: 'Copiar link',
+  copiado: 'Link copiado',
   fechar: 'Fechar',
   destaques: 'O que tem de bom',
   feitoCom: 'Feito com',
@@ -77,6 +81,8 @@ const en: Textos = {
   abrir: 'Open',
   codigo: 'Code',
   codigoFechado: 'Closed source',
+  copiarLink: 'Copy link',
+  copiado: 'Link copied',
   fechar: 'Close',
   destaques: 'Highlights',
   feitoCom: 'Built with',

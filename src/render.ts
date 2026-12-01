@@ -125,6 +125,7 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
         ${p.repo
           ? html`<a class="botao botao--vidro" href="${p.repo}" target="_blank" rel="noopener">${icone.codigo(16)}${t.codigo}</a>`
           : html`<span class="botao botao--vidro botao--mudo">${icone.cadeado(16)}${t.codigoFechado}</span>`}
+        <button class="botao botao--vidro" type="button" data-copiar="${p.slug}">${icone.link(16)}<span>${t.copiarLink}</span></button>
       </div>
       <p class="folha__endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span><span class="folha__ms" data-ms="${p.slug}"></span></p>
     </div>
