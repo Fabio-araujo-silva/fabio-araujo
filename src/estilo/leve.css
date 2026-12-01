@@ -3,7 +3,6 @@
  * (SwiftShader, "Basic Render Driver"…), quando os quadros passam de ~22 ms
  * ou quando a pessoa pede menos transparência. Mesma cara, sem custo:
  *   - nada de backdrop-filter (vidro desenhado, mais denso);
- *   - as luzes do fundo param;
  *   - sem pulso infinito nas bolinhas.
  * Forçar: ?modo=leve ou ?modo=pleno na URL.
  */
@@ -15,29 +14,19 @@
 
 .leve .vidro-real {
   background:
-    linear-gradient(180deg, rgb(26 29 40 / 0.95), rgb(17 19 27 / 0.95)) padding-box,
+    linear-gradient(180deg, rgb(28 28 31 / 0.96), rgb(17 17 19 / 0.96)) padding-box,
     linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
 }
 
 .leve .folha__vidro {
   background:
-    linear-gradient(180deg, rgb(28 31 43), rgb(15 17 25)) padding-box,
+    linear-gradient(180deg, rgb(29 29 32), rgb(16 16 18)) padding-box,
     linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
-}
-
-.leve .luz {
-  animation: none;
-  will-change: auto;
 }
 
 .leve .ponto[data-estado='no-ar']::after {
   animation: none;
   opacity: 0;
-}
-
-.leve .grao {
-  mix-blend-mode: normal;
-  opacity: 0.025;
 }
 
 @media (prefers-reduced-transparency: reduce) {
