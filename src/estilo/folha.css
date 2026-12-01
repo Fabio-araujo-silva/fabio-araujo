@@ -1,0 +1,247 @@
+/*
+ * Folha de detalhes: um <dialog> nativo (foco preso, Esc fecha, fundo
+ * inerte de graça). Entra subindo; no celular vira uma folha de baixo.
+ */
+.folha {
+  width: min(100% - 2 * var(--margem), 1000px);
+  max-width: none;
+  max-height: min(100dvh - 48px, 760px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  overflow: visible;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.98);
+  transition:
+    opacity var(--medio) var(--suave),
+    transform var(--medio) var(--mola),
+    overlay var(--medio) allow-discrete,
+    display var(--medio) allow-discrete;
+}
+
+.folha[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .folha[open] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.98);
+  }
+}
+
+.folha::backdrop {
+  background: rgb(4 5 8 / 0);
+  transition:
+    background-color var(--medio) var(--suave),
+    overlay var(--medio) allow-discrete,
+    display var(--medio) allow-discrete;
+}
+
+.folha[open]::backdrop {
+  background: rgb(4 5 8 / 0.72);
+}
+
+@starting-style {
+  .folha[open]::backdrop {
+    background: rgb(4 5 8 / 0);
+  }
+}
+
+.folha__vidro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
+  max-height: inherit;
+  overflow: hidden;
+  border-radius: var(--raio-g);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgb(30 33 46 / 0.82), rgb(14 16 24 / 0.86)) padding-box,
+    linear-gradient(160deg, var(--vidro-brilho), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.14)) border-box;
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 60px 120px -40px rgb(0 0 0 / 0.8);
+}
+
+.folha__fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--tinta-2);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  transition:
+    background-color var(--rapido) var(--suave),
+    transform var(--rapido) var(--mola);
+}
+
+.folha__fechar:hover {
+  color: var(--tinta);
+  background: var(--vidro-forte);
+}
+
+.folha__fechar:active {
+  transform: scale(0.92);
+}
+
+.folha__capa {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 60% at 50% 100%, color-mix(in srgb, var(--cor) 38%, transparent), transparent),
+    rgb(255 255 255 / 0.02);
+  border-right: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.folha__capa img {
+  width: min(78%, 300px);
+  margin: 38px auto 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-bottom: 0;
+  box-shadow: 0 -20px 60px -26px var(--cor);
+}
+
+.folha__capa--vazia {
+  display: grid;
+  place-items: center;
+  font-size: 120px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--cor) 60%, white);
+}
+
+.folha__conteudo {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 34px clamp(22px, 4vw, 44px) 34px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.folha__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folha__nome {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.folha__frase {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.folha__descricao {
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+
+.folha__subtitulo {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.folha__destaques {
+  display: grid;
+  gap: 8px;
+}
+
+.folha__destaques li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--tinta-2);
+}
+
+.folha__destaques li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor);
+  box-shadow: 0 0 12px var(--cor);
+}
+
+.folha__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.folha__endereco {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.folha__ms {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+/* celular: folha que sobe de baixo, capa em cima */
+@media (max-width: 760px) {
+  .folha {
+    width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    transform: translate3d(0, 60px, 0);
+  }
+
+  @starting-style {
+    .folha[open] {
+      transform: translate3d(0, 60px, 0);
+    }
+  }
+
+  .folha__vidro {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 1fr;
+    border-radius: var(--raio-g) var(--raio-g) 0 0;
+  }
+
+  .folha__capa {
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .folha__capa img {
+    width: 52%;
+    margin-top: 26px;
+  }
+
+  .folha__conteudo {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
