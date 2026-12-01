@@ -35,6 +35,7 @@
     "IndexedDB"
   ],
   "cor": "#ff4fd8",
+  "capa": "capa.webp",
   "repo": {
     "url": "https://github.com/Fabio-araujo-silva/kinect-2-dance",
     "publico": true
