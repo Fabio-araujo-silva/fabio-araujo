@@ -1,0 +1,176 @@
+/**
+ * Validação do `projeto.json`, sem dependência: devolve TODOS os problemas
+ * de uma vez, cada um com o caminho do campo, pra quem estiver editando
+ * (pessoa ou LLM) consertar tudo numa passada só.
+ */
+import { ROTULO_DNS } from './enderecos.ts'
+import { textoValido } from './textos.ts'
+import type { Projeto } from './tipos.ts'
+
+export interface Problema {
+  campo: string
+  mensagem: string
+}
+
+export const STATUS = ['no-ar', 'beta', 'pausado'] as const
+export const TIPOS = ['subdominio', 'link'] as const
+export const TIPOS_DE_BANCO = ['postgres', 'sqlite', 'supabase', 'navegador', 'arquivos', 'nenhum'] as const
+
+const CAMPOS_CONHECIDOS = new Set([
+  '$schema',
+  'slug',
+  'nome',
+  'frase',
+  'descricao',
+  'destaques',
+  'tipo',
+  'subdominio',
+  'url',
+  'outrasUrls',
+  'status',
+  'ano',
+  'stack',
+  'cor',
+  'capa',
+  'repo',
+  'saude',
+  'vercel',
+  'pastaLocal',
+  'deploy',
+  'banco',
+  'envs',
+  'ordem',
+  'destaque',
+])
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const COR = /^#[0-9a-fA-F]{6}$/
+const NOME_DE_ENV = /^[A-Z][A-Z0-9_]*$/
+const CAPA = /^[\w.-]+\.(webp|png|jpe?g|avif)$/
+
+/** Slugs que não podem existir porque são caminhos do próprio hub. */
+export const SLUGS_RESERVADOS = new Set(['api', 'assets', 'ir', 'projetos', 'fontes', 'sobre', 'en', 'pt', '404'])
+
+function ehUrlHttps(u: unknown): u is string {
+  if (typeof u !== 'string') return false
+  try {
+    return new URL(u).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+function ehObjeto(v: unknown): v is Record<string, unknown> {
+  return !!v && typeof v === 'object' && !Array.isArray(v)
+}
+
+export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
+  const p: Problema[] = []
+  const erro = (campo: string, mensagem: string) => p.push({ campo, mensagem })
+
+  if (!ehObjeto(bruto)) return [{ campo: '(raiz)', mensagem: 'o projeto.json precisa ser um objeto' }]
+  const o = bruto
+
+  for (const k of Object.keys(o)) if (!CAMPOS_CONHECIDOS.has(k)) erro(k, 'campo desconhecido (erro de digitação?)')
+
+  // identidade
+  if (typeof o.slug !== 'string' || !SLUG.test(o.slug)) erro('slug', 'use minúsculas, números e hífens (ex.: "amigo-secreto")')
+  else {
+    if (SLUGS_RESERVADOS.has(o.slug)) erro('slug', `"${o.slug}" é reservado pelo hub`)
+    if (pasta && pasta !== o.slug) erro('slug', `precisa ser igual ao nome da pasta ("${pasta}")`)
+  }
+  if (typeof o.nome !== 'string' || !o.nome.trim()) erro('nome', 'obrigatório')
+  if (!textoValido(o.frase)) erro('frase', 'texto obrigatório: "…" ou { "pt": "…", "en": "…" }')
+  if (!textoValido(o.descricao)) erro('descricao', 'texto obrigatório: "…" ou { "pt": "…", "en": "…" }')
+  if (o.destaques !== undefined) {
+    if (!Array.isArray(o.destaques)) erro('destaques', 'precisa ser uma lista')
+    else o.destaques.forEach((d, i) => textoValido(d) || erro(`destaques[${i}]`, 'texto inválido'))
+  }
+
+  // endereço
+  if (!TIPOS.includes(o.tipo as never)) erro('tipo', `use ${TIPOS.map((t) => `"${t}"`).join(' ou ')}`)
+  if (o.tipo === 'subdominio') {
+    if (typeof o.subdominio !== 'string' || !ROTULO_DNS.test(o.subdominio)) {
+      erro('subdominio', 'obrigatório no tipo subdominio: minúsculas, números e hífen (ex.: "amgsecreto")')
+    }
+    if (!ehObjeto(o.vercel)) erro('vercel', 'obrigatório no tipo subdominio: { "projeto": "<nome do projeto na Vercel>" }')
+  }
+  if (o.tipo === 'link' && !ehUrlHttps(o.url)) erro('url', 'obrigatório no tipo link, com https')
+  if (o.url !== undefined && !ehUrlHttps(o.url)) erro('url', 'precisa ser https')
+  if (o.outrasUrls !== undefined) {
+    if (!Array.isArray(o.outrasUrls)) erro('outrasUrls', 'precisa ser uma lista')
+    else o.outrasUrls.forEach((u, i) => ehUrlHttps(u) || erro(`outrasUrls[${i}]`, 'precisa ser https'))
+  }
+
+  // vitrine
+  if (!STATUS.includes(o.status as never)) erro('status', `use ${STATUS.map((s) => `"${s}"`).join(', ')}`)
+  if (typeof o.ano !== 'number' || !Number.isInteger(o.ano) || o.ano < 2000 || o.ano > 2100) erro('ano', 'ano com 4 dígitos')
+  if (!Array.isArray(o.stack) || o.stack.length === 0 || o.stack.some((s) => typeof s !== 'string' || !s.trim())) {
+    erro('stack', 'lista com pelo menos uma tecnologia')
+  }
+  if (typeof o.cor !== 'string' || !COR.test(o.cor)) erro('cor', 'cor em hex com 6 dígitos (ex.: "#f5a524")')
+  if (o.capa !== undefined && (typeof o.capa !== 'string' || !CAPA.test(o.capa))) {
+    erro('capa', 'nome de arquivo de imagem dentro da pasta do projeto (webp, png, jpg ou avif)')
+  }
+  if (typeof o.ordem !== 'number' || !Number.isFinite(o.ordem)) erro('ordem', 'número (menor aparece primeiro)')
+  if (o.destaque !== undefined && typeof o.destaque !== 'boolean') erro('destaque', 'true ou false')
+
+  // código e operação
+  if (o.repo !== undefined) {
+    if (!ehObjeto(o.repo) || !ehUrlHttps(o.repo.url) || typeof o.repo.publico !== 'boolean') {
+      erro('repo', '{ "url": "https://github.com/…", "publico": true|false }')
+    }
+  }
+  if (o.saude !== undefined && (!ehObjeto(o.saude) || !ehUrlHttps(o.saude.url))) erro('saude', '{ "url": "https://…" }')
+  if (o.vercel !== undefined && (!ehObjeto(o.vercel) || typeof o.vercel.projeto !== 'string' || !o.vercel.projeto)) {
+    erro('vercel', '{ "projeto": "<nome do projeto na Vercel>" }')
+  }
+  if (o.pastaLocal !== undefined && (typeof o.pastaLocal !== 'string' || !o.pastaLocal.trim())) erro('pastaLocal', 'caminho relativo')
+  if (o.deploy !== undefined) {
+    if (!ehObjeto(o.deploy) || !Array.isArray(o.deploy.comandos) || o.deploy.comandos.some((c) => typeof c !== 'string')) {
+      erro('deploy', '{ "comandos": ["…"], "automatico": false }')
+    } else if (o.deploy.automatico !== undefined && typeof o.deploy.automatico !== 'boolean') {
+      erro('deploy.automatico', 'true ou false')
+    }
+  }
+  if (o.banco !== undefined) {
+    if (!ehObjeto(o.banco)) erro('banco', 'objeto')
+    else if (!TIPOS_DE_BANCO.includes(o.banco.tipo as never)) {
+      erro('banco.tipo', `use ${TIPOS_DE_BANCO.map((t) => `"${t}"`).join(', ')}`)
+    } else if (['postgres', 'supabase'].includes(o.banco.tipo as string) && typeof o.banco.env !== 'string') {
+      erro('banco.env', 'diga qual variável de ambiente guarda a conexão (ex.: "DATABASE_URL")')
+    }
+  }
+  if (o.envs !== undefined) {
+    if (!Array.isArray(o.envs)) erro('envs', 'lista')
+    else
+      o.envs.forEach((e, i) => {
+        if (!ehObjeto(e)) return erro(`envs[${i}]`, 'objeto')
+        if (typeof e.nome !== 'string' || !NOME_DE_ENV.test(e.nome)) erro(`envs[${i}].nome`, 'MAIÚSCULAS_COM_SUBLINHADO')
+        if (typeof e.segredo !== 'boolean') erro(`envs[${i}].segredo`, 'true ou false')
+        if (typeof e.obrigatoria !== 'boolean') erro(`envs[${i}].obrigatoria`, 'true ou false')
+        if (typeof e.descricao !== 'string' || !e.descricao.trim()) erro(`envs[${i}].descricao`, 'obrigatória')
+      })
+  }
+
+  return p
+}
+
+/** Problemas que só aparecem olhando todos os projetos juntos. */
+export function validarConjunto(projetos: Projeto[]): Problema[] {
+  const p: Problema[] = []
+  const vistos = new Map<string, string>()
+  for (const pr of projetos) {
+    for (const [chave, valor] of [
+      ['slug', pr.slug],
+      ['subdominio', pr.subdominio],
+    ] as const) {
+      if (!valor) continue
+      const id = `${chave}:${valor}`
+      const dono = vistos.get(id)
+      if (dono) p.push({ campo: `${pr.slug}.${chave}`, mensagem: `"${valor}" já é usado por ${dono}` })
+      else vistos.set(id, pr.slug)
+    }
+  }
+  return p
+}
