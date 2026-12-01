@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
-  "slug": "ninguem-sabe",
-  "nome": "Ninguém Sabe",
+  "slug": "amigo-secreto-2",
+  "nome": "amigo secreto 2",
   "frase": {
     "pt": "Amigo secreto em que ninguém, nem o servidor, consegue descobrir quem tirou quem.",
     "en": "Secret Santa where nobody, not even the server, can find out who drew whom."
@@ -16,14 +16,16 @@
     { "pt": "Sem cadastro, sem cookie, sem analytics, sem script de terceiros", "en": "No sign-up, no cookies, no analytics, no third-party scripts" }
   ],
   "tipo": "subdominio",
-  "subdominio": "amgsecreto",
+  "subdominio": "amigo-secreto-2",
+  "outrasUrls": ["https://amgsecreto-fabio-araujo.vercel.app"],
+  "apelidos": ["ninguem-sabe"],
   "status": "beta",
   "ano": 2026,
   "stack": ["TypeScript", "React", "Hono", "Postgres", "Criptografia"],
   "cor": "#c8423f",
   "capa": "capa.webp",
   "repo": { "url": "https://github.com/Fabio-araujo-silva/ninguem-sabe", "publico": false },
-  "saude": { "url": "https://amgsecreto-fabio-araujo.vercel.app/api/saude" },
+  "saude": { "url": "https://amigo-secreto-2-fabio-araujo.vercel.app/api/saude" },
   "vercel": { "projeto": "ninguem-sabe" },
   "pastaLocal": "../ninguem-sabe",
   "deploy": {
