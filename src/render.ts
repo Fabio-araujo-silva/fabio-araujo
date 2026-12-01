@@ -37,16 +37,14 @@ export function cartao(p: ProjetoNaVitrine, idioma: Idioma, i: number): Html {
   // a cor vem de src/gerado/cores.css ([data-cor="slug"]): a CSP não deixa style="" inline
   return html`<article class="cartao${p.destaque ? ' cartao--grande' : ''}" data-slug="${p.slug}" data-cor="${p.slug}" data-i="${i}">
     <a class="cartao__link" href="/${p.slug}" aria-label="${t.detalhesDe(p.nome)}"></a>
+    <span class="cartao__seta" aria-hidden="true">${icone.saida(16)}</span>
     <div class="cartao__texto">
       <div class="cartao__topo">${selo(p, idioma)}<span class="cartao__ano">${p.ano}</span></div>
       <h3 class="cartao__nome">${p.nome}</h3>
       <p class="cartao__frase">${texto(p.frase, idioma)}</p>
+      <span class="endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span></span>
     </div>
     ${capa(p, idioma, 'cartao__capa')}
-    <div class="cartao__pe">
-      <span class="endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span></span>
-      <span class="cartao__seta" aria-hidden="true">${icone.saida(16)}</span>
-    </div>
   </article>`
 }
 
