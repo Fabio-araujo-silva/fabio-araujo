@@ -111,6 +111,7 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
     <button class="folha__fechar" type="button" data-fechar aria-label="${t.fechar}">${icone.fechar(18)}</button>
     ${capa(p, idioma, 'folha__capa', 'eager')}
     <div class="folha__conteudo">
+      <div class="folha__texto">
       <div class="folha__topo">${selo(p, idioma)}<span class="cartao__ano">${p.ano}</span></div>
       <h2 class="folha__nome" id="folha-nome">${p.nome}</h2>
       <p class="folha__frase">${texto(p.frase, idioma)}</p>
@@ -120,6 +121,8 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
         <ul class="folha__destaques">${p.destaques.map((x) => html`<li>${texto(x, idioma)}</li>`)}</ul>`}
       <h3 class="folha__subtitulo">${t.feitoCom}</h3>
       <ul class="chips">${p.stack.map((s) => html`<li class="chip">${s}</li>`)}</ul>
+      <p class="folha__endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span><span class="folha__ms" data-ms="${p.slug}"></span></p>
+      </div>
       <div class="folha__acoes">
         <a class="botao botao--cor" href="${p.url}" target="_blank" rel="noopener">${t.abrir}${icone.saida(16)}</a>
         ${p.repo
@@ -127,7 +130,6 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
           : html`<span class="botao botao--vidro botao--mudo">${icone.cadeado(16)}${t.codigoFechado}</span>`}
         <button class="botao botao--vidro" type="button" data-copiar="${p.slug}">${icone.link(16)}<span>${t.copiarLink}</span></button>
       </div>
-      <p class="folha__endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span><span class="folha__ms" data-ms="${p.slug}"></span></p>
     </div>
   </div>`
 }

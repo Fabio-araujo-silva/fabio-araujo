@@ -3,9 +3,12 @@
  * inerte de graça). Entra subindo; no celular vira uma folha de baixo.
  */
 .folha {
+  /* altura máxima da folha; a coluna de texto rola dentro dela */
+  --altura-folha: min(100dvh - 48px, 760px);
+  --folha-x: clamp(22px, 4vw, 44px);
   width: min(100% - 2 * var(--margem), 1000px);
   max-width: none;
-  max-height: min(100dvh - 48px, 760px);
+  max-height: var(--altura-folha);
   margin: auto;
   padding: 0;
   border: 0;
@@ -55,7 +58,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
-  max-height: inherit;
+  max-height: var(--altura-folha);
   overflow: hidden;
   border-radius: var(--raio-g);
   border: 1px solid transparent;
@@ -122,11 +125,23 @@
   color: color-mix(in srgb, var(--cor) 60%, white);
 }
 
+/*
+ * Coluna da direita = texto que rola + pé com os botões. O pé fica FORA da
+ * área que rola (nada de sticky): Abrir sempre à vista, em qualquer altura.
+ */
 .folha__conteudo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  max-height: var(--altura-folha);
+  min-height: 0;
+}
+
+.folha__texto {
   display: grid;
   align-content: start;
   gap: 14px;
-  padding: 34px clamp(22px, 4vw, 44px) 34px;
+  min-height: 0;
+  padding: 34px var(--folha-x) 22px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -193,7 +208,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 10px;
+  padding: 16px var(--folha-x) max(22px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.02);
 }
 
 .folha__acoes [data-copiado] {
@@ -218,8 +235,8 @@
 /* celular: folha que sobe de baixo, capa em cima */
 @media (max-width: 760px) {
   .folha {
+    --altura-folha: 92dvh;
     width: 100%;
-    max-height: 92dvh;
     margin: auto 0 0;
     transform: translate3d(0, 60px, 0);
   }
@@ -247,6 +264,31 @@
   }
 
   .folha__conteudo {
-    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    max-height: calc(var(--altura-folha) - 200px);
+  }
+
+  .folha__texto {
+    padding-top: 26px;
+  }
+
+  /* celular: os três botões numa linha só; "copiar link" vira só o ícone */
+  .folha__acoes {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .folha__acoes .botao {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .folha__acoes [data-copiar] span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

@@ -96,7 +96,7 @@ export function abrirFolha(slug: string, opcoes: { empilhar: boolean; de?: HTMLE
     dialogo.innerHTML = renderFolha(p, ctx.idioma()).valor
     pintarStatus(dialogo, ctx.idioma())
     if (!dialogo.open) dialogo.showModal()
-    dialogo.querySelector<HTMLElement>('.folha__conteudo')?.scrollTo(0, 0)
+    dialogo.querySelector<HTMLElement>('.folha__texto')?.scrollTo(0, 0)
   }, opcoes.empilhar ? capa : null)
   aberto = slug
   document.title = `${p.nome} · ${ctx.tituloBase}`
