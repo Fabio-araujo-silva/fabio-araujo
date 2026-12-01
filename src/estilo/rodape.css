@@ -1,0 +1,50 @@
+.rodape {
+  display: grid;
+  gap: 18px;
+  width: min(100% - 2 * var(--margem), var(--largura));
+  margin: 0 auto;
+  padding: 36px 6px max(48px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.rodape__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.rodape__nome {
+  color: var(--tinta);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rodape__local {
+  color: var(--tinta-3);
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.rodape__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  transition: color var(--rapido) var(--suave);
+}
+
+.rodape__links a:hover {
+  color: var(--tinta);
+}
+
+.rodape__nota {
+  font-size: 13px;
+  color: var(--tinta-3);
+}
