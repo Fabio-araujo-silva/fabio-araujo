@@ -127,10 +127,16 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
   }
   if (o.pastaLocal !== undefined && (typeof o.pastaLocal !== 'string' || !o.pastaLocal.trim())) erro('pastaLocal', 'caminho relativo')
   if (o.deploy !== undefined) {
-    if (!ehObjeto(o.deploy) || !Array.isArray(o.deploy.comandos) || o.deploy.comandos.some((c) => typeof c !== 'string')) {
-      erro('deploy', '{ "comandos": ["…"], "automatico": false }')
-    } else if (o.deploy.automatico !== undefined && typeof o.deploy.automatico !== 'boolean') {
-      erro('deploy.automatico', 'true ou false')
+    const d = o.deploy
+    const comandosOk = (c: unknown) => Array.isArray(c) && c.every((x) => typeof x === 'string')
+    const estatico = ehObjeto(d) && typeof d.pastaEstatica === 'string' && d.pastaEstatica.trim() !== ''
+    if (!ehObjeto(d) || (d.comandos === undefined ? !estatico : !comandosOk(d.comandos))) {
+      erro('deploy', '{ "comandos": ["…"] } ou, pra site estático, { "pastaEstatica": "web" }')
+    } else {
+      if (d.automatico !== undefined && typeof d.automatico !== 'boolean') erro('deploy.automatico', 'true ou false')
+      if (d.pastaEstatica !== undefined && !estatico) erro('deploy.pastaEstatica', 'pasta relativa a pastaLocal')
+      if (d.ignorar !== undefined && !comandosOk(d.ignorar)) erro('deploy.ignorar', 'lista de nomes de arquivo/pasta')
+      if (estatico && o.pastaLocal === undefined) erro('pastaLocal', 'obrigatória com deploy.pastaEstatica')
     }
   }
   if (o.banco !== undefined) {

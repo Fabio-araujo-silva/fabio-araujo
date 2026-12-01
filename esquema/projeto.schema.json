@@ -67,9 +67,11 @@
     "deploy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["comandos"],
+      "anyOf": [{ "required": ["comandos"] }, { "required": ["pastaEstatica"] }],
       "properties": {
-        "comandos": { "type": "array", "items": { "type": "string" } },
+        "comandos": { "type": "array", "items": { "type": "string" }, "description": "Rodados em pastaLocal, na ordem (npm run publicar-projeto <slug>)." },
+        "pastaEstatica": { "type": "string", "description": "Site estático publicado pelo hub sem tocar no repo do projeto (relativa a pastaLocal)." },
+        "ignorar": { "type": "array", "items": { "type": "string" }, "description": "Nomes que não vão na cópia do site estático." },
         "automatico": { "type": "boolean" },
         "notas": { "type": "string" }
       }

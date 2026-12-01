@@ -45,7 +45,14 @@ export interface VariavelDeAmbiente {
 
 export interface Deploy {
   /** comandos, na ordem, rodados dentro de `pastaLocal` */
-  comandos: string[]
+  comandos?: string[]
+  /**
+   * Site estático publicado PELO HUB, sem tocar no repo do projeto: a pasta
+   * (relativa a `pastaLocal`) é copiada pra `.publicacoes/<slug>` e sobe de lá.
+   */
+  pastaEstatica?: string
+  /** nomes de arquivo/pasta que não vão na cópia do site estático */
+  ignorar?: string[]
   /** `true` se um push no GitHub já publica sozinho (integração Git da Vercel) */
   automatico?: boolean
   notas?: string

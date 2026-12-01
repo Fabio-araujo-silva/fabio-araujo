@@ -105,3 +105,15 @@ describe('banco redis', () => {
     expect(campos({ ...bom(), banco: { tipo: 'redis' } })).toContain('banco.env')
   })
 })
+
+describe('deploy estático', () => {
+  it('aceita pastaEstatica sem comandos, desde que tenha pastaLocal', () => {
+    expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: 'web', ignorar: ['teste'] } })).toEqual([])
+    expect(campos({ ...bom(), deploy: { pastaEstatica: 'web' } })).toContain('pastaLocal')
+  })
+
+  it('recusa deploy sem comandos nem pastaEstatica', () => {
+    expect(campos({ ...bom(), deploy: {} })).toContain('deploy')
+    expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: 'web', ignorar: 'teste' } })).toContain('deploy.ignorar')
+  })
+})
