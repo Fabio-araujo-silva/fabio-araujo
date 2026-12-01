@@ -1,0 +1,128 @@
+# AGENTS.md — leia antes de mexer
+
+Você (pessoa ou LLM) está no repositório da **vitrine do Fabio Araujo**:
+https://fabio-araujo.vercel.app. Ela mostra os projetos dele que estão no ar,
+cada um no **seu próprio endereço** (`<sub>-fabio-araujo.vercel.app`).
+
+Este arquivo responde, em ordem: o que é isto, onde fica cada coisa, como pôr
+um projeto novo no ar, qual banco cada projeto usa e o que NUNCA fazer.
+
+---
+
+## 1. Modelo mental em 30 segundos
+
+```
+projetos/<slug>/projeto.json   ← A ÚNICA FONTE DE VERDADE de cada projeto
+        │
+        ├── npm run validar          confere todos os manifestos
+        ├── npm run gerar            → src/gerado/*.json/css + public/capas (a vitrine lê isso)
+        ├── npm run subdominio       liga <sub>-fabio-araujo.vercel.app ao projeto na Vercel
+        ├── npm run publicar-projeto publica UM projeto (comandos dele ou site estático)
+        ├── npm run capturas         tira a capa (tela de celular) de cada projeto
+        ├── npm run saude            pergunta se cada endereço está de pé
+        └── npm run publicar         publica a VITRINE em fabio-araujo.vercel.app
+```
+
+- **Cada projeto continua no repositório dele** (saideira, ninguem-sabe…). Aqui
+  só fica o manifesto: como se chama, onde está, como publica, que banco usa.
+- **Cada projeto é um projeto separado na Vercel** (time `fabio-410b`). O
+  "subdomínio" é só mais um domínio `*.vercel.app` apontado pra ele. Nada de
+  proxy: o tráfego vai direto pro projeto.
+- **A vitrine** é Vite + TypeScript sem framework, pré-renderizada, com uma
+  função só (`/api/status`).
+
+### Por que `saideira-fabio-araujo.vercel.app` e não `saideira.fabio-araujo.vercel.app`?
+
+A Vercel só dá UM nível de nome em `vercel.app`: `a.b.vercel.app` não existe.
+O mais perto disso sem pagar domínio é `saideira-fabio-araujo.vercel.app`. Com
+domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.:
+`"fabioaraujo.dev"`) e rode `npm run subdominio`: todo mundo vira
+`saideira.fabioaraujo.dev`. Detalhes em [docs/dominios.md](docs/dominios.md).
+
+---
+
+## 2. Mapa do repositório
+
+| Caminho | O que é |
+| --- | --- |
+| `hub.config.json` | nome, endereço da vitrine, time/projeto da Vercel, modelo de subdomínio, contatos |
+| `projetos/<slug>/projeto.json` | manifesto de cada projeto (formato: `esquema/projeto.schema.json`) |
+| `projetos/<slug>/capa.webp` | tela de celular 780×1400 (gerada por `npm run capturas`) |
+| `projetos/_modelo/` | modelo copiado pelo `npm run novo` (pastas com `_` são ignoradas) |
+| `nucleo/` | regras puras e testadas: tipos, validação, endereços, saúde |
+| `scripts/` | tudo que roda no terminal (ver tabela da seção 1) |
+| `src/` | a vitrine (render em texto, estilos, governador de desempenho) |
+| `api/status.ts` | função `/api/status` (checa os endereços, cache de 60 s na CDN) |
+| `testes/` | Vitest; `npm test` |
+| `docs/` | arquitetura, novo projeto, bancos, domínios, design |
+
+---
+
+## 3. Pôr um projeto novo no ar (receita)
+
+> Passo a passo longo, com exemplos: [docs/novo-projeto.md](docs/novo-projeto.md).
+
+1. `npm run novo -- <slug> --nome "Nome" --sub <rotulo> --pasta ../<pasta-do-codigo>`
+   cria `projetos/<slug>/projeto.json` a partir do modelo.
+2. Preencha **frase**, **descricao**, **destaques**, **stack**, **cor**, **status**.
+   Textos aceitam `"…"` ou `{ "pt": "…", "en": "…" }` (a vitrine é bilíngue).
+3. Diga **como publica** em `deploy`:
+   - o projeto tem fluxo próprio → `"comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"]`
+     (rodam dentro de `pastaLocal`);
+   - é só HTML/JS estático → `"pastaEstatica": "web"` (o hub copia e publica
+     sem tocar no repo do projeto).
+4. Diga **qual banco** em `banco` (ver seção 4) e liste as **envs** (só nomes e
+   pra que servem, NUNCA valores).
+5. `npm run validar` → `npm run publicar-projeto <slug>` (publica + liga o subdomínio)
+   → `npm run capturas -- <slug>` → `npm run saude`.
+6. `npm run publicar` pra vitrine mostrar o projeto novo.
+7. Commits pequenos, em português, `tipo(escopo): o que mudou`.
+
+---
+
+## 4. Bancos: em qual conectar
+
+Regra: **cada projeto tem o próprio banco**, criado pela integração da Vercel
+no projeto dele, e a conexão chega por variável de ambiente (nunca no código).
+
+| Projeto | Banco | Onde | Variável |
+| --- | --- | --- | --- |
+| saideira | Postgres | Neon `saideira-db` (integração Vercel) | `DATABASE_URL` |
+| ninguem-sabe | Postgres | Neon `ninguem-sabe-db` (integração Vercel) | `DATABASE_URL` |
+| hsk-simulados | Supabase | projeto `hsk-simulados` | `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` |
+| mybandecopal | Redis | Upstash (integração Vercel) | `KV_REST_API_URL` + `KV_REST_API_TOKEN` |
+| passinho | — | IndexedDB no navegador | — |
+
+Projeto novo que precisa de banco: **Postgres no Neon** pela integração
+(`npx vercel integration add neon --name <slug>-db` com o projeto linkado),
+porque já é o padrão de dois projetos e o plano grátis aguenta. Guia completo em
+[docs/bancos.md](docs/bancos.md). **Criar recurso pago ou novo na nuvem: pergunte
+ao Fabio antes.**
+
+---
+
+## 5. Regras (do dono, não negociáveis)
+
+- **Commits só em nome do Fabio.** Nunca `Co-Authored-By`, "Generated with",
+  nem qualquer marca de IA em commit ou PR. Um commit por mudança, em
+  português, direto na `main`, nada de rajada de commits no mesmo segundo.
+- **Não substituir o endereço do hsk-simulados.** Ele é `tipo: "link"`: a
+  vitrine só aponta. Ele tem usuários e login Google amarrado ao endereço.
+- **Nunca valores de segredo** aqui: só nomes de variáveis. Nem caminhos de
+  painel de admin, nem refs internas.
+- Na tela da vitrine, **não usar as palavras "portfólio" nem "deploy"**.
+- Projetos em outros repositórios: mexer só se o Fabio pedir naquele repo.
+- Nada de recurso pago/novo na nuvem (banco, GPU, domínio) sem ele autorizar.
+- Responder o Fabio sempre em **português do Brasil**.
+
+---
+
+## 6. Verificar antes de dizer que terminou
+
+```bash
+npm run validar && npm run typecheck && npm test && npm run build
+npm run saude          # todos os endereços de pé?
+```
+
+Pra ver a vitrine: `npm run dev` (http://localhost:5230). Pra conferir o modo
+leve (computador sem placa de vídeo): `?modo=leve`; o pleno: `?modo=pleno`.
