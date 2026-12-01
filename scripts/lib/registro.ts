@@ -1,7 +1,7 @@
 /**
  * Lê o registro do disco: hub.config.json + projetos/<slug>/projeto.json.
  * Só pra Node (scripts e build). A vitrine recebe o resultado já pronto em
- * src/gerado/projetos.json.
+ * src/gerado/vitrine.json (npm run gerar).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
