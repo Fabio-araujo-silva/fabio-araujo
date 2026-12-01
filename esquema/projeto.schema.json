@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fabio-araujo.vercel.app/esquema/projeto.schema.json",
+  "title": "Projeto da vitrine",
+  "description": "Manifesto de um projeto (projetos/<slug>/projeto.json). Fonte única de verdade: vitrine, subdomínio, saúde e deploy saem daqui. A validação de verdade é nucleo/validar.ts (npm run validar).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "nome", "frase", "descricao", "tipo", "status", "ano", "stack", "cor", "ordem"],
+  "$defs": {
+    "texto": {
+      "description": "Texto em português, ou nas duas línguas da vitrine.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pt", "en"],
+          "properties": { "pt": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+        }
+      ]
+    },
+    "https": { "type": "string", "pattern": "^https://" }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": {
+      "description": "Igual ao nome da pasta. Vira o caminho na vitrine: /<slug>.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "nome": { "type": "string", "minLength": 1 },
+    "frase": { "$ref": "#/$defs/texto", "description": "Uma linha, até ~90 caracteres." },
+    "descricao": { "$ref": "#/$defs/texto", "description": "Um parágrafo." },
+    "destaques": { "type": "array", "items": { "$ref": "#/$defs/texto" }, "description": "O que tem de interessante, em tópicos curtos." },
+    "tipo": {
+      "enum": ["subdominio", "link"],
+      "description": "subdominio: ganha <subdominio>-fabio-araujo.vercel.app (npm run subdominio). link: já tem endereço próprio, a vitrine só aponta."
+    },
+    "subdominio": { "type": "string", "pattern": "^(?!-)[a-z0-9-]{1,63}(?<!-)$" },
+    "url": { "$ref": "#/$defs/https" },
+    "outrasUrls": { "type": "array", "items": { "$ref": "#/$defs/https" } },
+    "status": { "enum": ["no-ar", "beta", "pausado"] },
+    "ano": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+    "stack": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "cor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Cor de destaque do cartão." },
+    "capa": { "type": "string", "pattern": "^[\\w.-]+\\.(webp|png|jpe?g|avif)$", "description": "Imagem dentro da pasta do projeto (npm run capturas gera)." },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "publico"],
+      "properties": { "url": { "$ref": "#/$defs/https" }, "publico": { "type": "boolean" } }
+    },
+    "saude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": { "url": { "$ref": "#/$defs/https" } },
+      "description": "Endereço que responde 2xx quando o projeto está de pé (npm run saude e /api/status)."
+    },
+    "vercel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["projeto"],
+      "properties": { "projeto": { "type": "string", "minLength": 1 } }
+    },
+    "pastaLocal": { "type": "string", "description": "Caminho do código no PC, relativo à raiz deste repositório." },
+    "deploy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comandos"],
+      "properties": {
+        "comandos": { "type": "array", "items": { "type": "string" } },
+        "automatico": { "type": "boolean" },
+        "notas": { "type": "string" }
+      }
+    },
+    "banco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo"],
+      "properties": {
+        "tipo": { "enum": ["postgres", "sqlite", "supabase", "navegador", "arquivos", "nenhum"] },
+        "provedor": { "type": "string" },
+        "recurso": { "type": "string" },
+        "env": { "type": "string" },
+        "notas": { "type": "string" }
+      }
+    },
+    "envs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nome", "segredo", "obrigatoria", "descricao"],
+        "properties": {
+          "nome": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "segredo": { "type": "boolean" },
+          "obrigatoria": { "type": "boolean" },
+          "descricao": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ordem": { "type": "number" },
+    "destaque": { "type": "boolean" }
+  }
+}
