@@ -37,6 +37,8 @@
   24 KB de JS (≈10 KB gzip).
 - **Pré-render.** `/` e `/<slug>` saem prontos (título, descrição, imagem de
   compartilhamento, JSON-LD). O link de um projeto abre com a folha dele.
+  Junto saem `sitemap.xml`, `robots.txt` e `llms.txt` (o site em Markdown,
+  pra LLMs que chegarem pela web).
 - **CSP fechada.** `script-src 'self'`, `style-src 'self'`, nada inline: até a
   cor de cada projeto vem de um CSS gerado, não de `style=""`.
 - **Status ao vivo barato.** `/api/status` checa todos em paralelo e a CDN
