@@ -12,3 +12,6 @@ coverage/
 .capturas-brutas/
 # palco dos sites estáticos publicados pelo hub (npm run publicar-projeto)
 .publicacoes/
+# gerados pelo npm run gerar a partir de projetos/
+src/gerado/
+public/capas/
