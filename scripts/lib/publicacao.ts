@@ -7,9 +7,9 @@ import { basename, join, resolve } from 'node:path'
 import type { HubConfig, Projeto } from '../../nucleo/tipos.ts'
 
 export type Passo =
-  | { tipo: 'copiar'; de: string; para: string; ignorar: string[] }
+  | { tipo: 'copiar'; de: string; para: string; ignorar: string[]; porCima?: boolean }
   | { tipo: 'escrever'; arquivo: string; conteudo: string }
-  | { tipo: 'rodar'; comando: string; pasta: string }
+  | { tipo: 'rodar'; comando: string; pasta: string; env?: Record<string, string> }
   | { tipo: 'subdominio' }
 
 /** Nunca vão pra um site estático, mesmo sem estar em `ignorar`. */
@@ -69,6 +69,10 @@ export function planoDePublicacao(p: Projeto, hub: HubConfig, raizDoHub: string)
         para: palco,
         ignorar: [...SEMPRE_FORA, ...(p.deploy.ignorar ?? [])],
       },
+      ...(p.deploy.extras
+        ? [{ tipo: 'copiar' as const, de: join(raizDoHub, 'projetos', p.slug, p.deploy.extras), para: palco, ignorar: [], porCima: true }]
+        : []),
+      ...(p.deploy.preparar ?? []).map((comando) => ({ tipo: 'rodar' as const, comando, pasta: palco, env: { ORIGEM: pasta } })),
       { tipo: 'escrever', arquivo: join(palco, 'vercel.json'), conteudo: vercelJsonEstatico() },
       { tipo: 'rodar', comando: `npx vercel link --yes --project ${p.vercel.projeto} ${escopo}`, pasta: palco },
       { tipo: 'rodar', comando: `npx vercel deploy --prod --yes ${escopo}`, pasta: palco },
@@ -82,9 +86,9 @@ export function planoDePublicacao(p: Projeto, hub: HubConfig, raizDoHub: string)
 }
 
 /** Copia uma pasta pulando os nomes da lista (em qualquer nível). */
-export function copiarSemIgnorados(de: string, para: string, ignorar: string[]): void {
+export function copiarSemIgnorados(de: string, para: string, ignorar: string[], porCima = false): void {
   if (!existsSync(de)) throw new Error(`Pasta não existe: ${de}`)
-  rmSync(para, { recursive: true, force: true })
+  if (!porCima) rmSync(para, { recursive: true, force: true })
   mkdirSync(para, { recursive: true })
   const fora = new Set(ignorar)
   cpSync(de, para, { recursive: true, filter: (origem) => !fora.has(basename(origem)) })

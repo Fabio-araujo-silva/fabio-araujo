@@ -48,7 +48,7 @@ for (const [i, passo] of passos.entries()) {
   switch (passo.tipo) {
     case 'copiar':
       console.log(`${n} copiar ${passo.de} → ${passo.para} ${cinza(`(sem ${passo.ignorar.join(', ')})`)}`)
-      if (!simulado) copiarSemIgnorados(passo.de, passo.para, passo.ignorar)
+      if (!simulado) copiarSemIgnorados(passo.de, passo.para, passo.ignorar, passo.porCima)
       break
     case 'escrever':
       console.log(`${n} escrever ${passo.arquivo}`)
@@ -57,7 +57,7 @@ for (const [i, passo] of passos.entries()) {
     case 'rodar': {
       console.log(`${n} ${passo.comando} ${cinza(`(em ${passo.pasta})`)}`)
       if (simulado) break
-      const r = rodar(passo.comando, { cwd: passo.pasta, stdio: 'inherit' })
+      const r = rodar(passo.comando, { cwd: passo.pasta, stdio: 'inherit', env: { ...process.env, ...passo.env } })
       if (!r.ok) {
         console.error(vermelho(`\n✗ falhou (código ${r.codigo}). Nada depois disso foi feito.`))
         process.exit(1)

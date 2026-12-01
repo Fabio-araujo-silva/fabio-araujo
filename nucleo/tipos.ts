@@ -53,6 +53,17 @@ export interface Deploy {
   pastaEstatica?: string
   /** nomes de arquivo/pasta que não vão na cópia do site estático */
   ignorar?: string[]
+  /**
+   * Pasta dentro de projetos/<slug>/ copiada POR CIMA do palco do site
+   * estático (ex.: uma função api/ que só existe no ar).
+   */
+  extras?: string
+  /**
+   * Comandos rodados DENTRO do palco antes de publicar, com a variável
+   * ORIGEM apontando pra pasta do projeto (ex.: gerar um JSON que no PC sai
+   * de um servidor local).
+   */
+  preparar?: string[]
   /** `true` se um push no GitHub já publica sozinho (integração Git da Vercel) */
   automatico?: boolean
   notas?: string

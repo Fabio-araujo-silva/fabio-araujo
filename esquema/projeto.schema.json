@@ -77,6 +77,8 @@
         "comandos": { "type": "array", "items": { "type": "string" }, "description": "Rodados em pastaLocal, na ordem (npm run publicar-projeto <slug>)." },
         "pastaEstatica": { "type": "string", "description": "Site estático publicado pelo hub sem tocar no repo do projeto (relativa a pastaLocal)." },
         "ignorar": { "type": "array", "items": { "type": "string" }, "description": "Nomes que não vão na cópia do site estático." },
+        "extras": { "type": "string", "description": "Pasta em projetos/<slug>/ copiada por cima do palco (ex.: uma função api/ que só existe no ar)." },
+        "preparar": { "type": "array", "items": { "type": "string" }, "description": "Comandos rodados no palco antes de publicar, com ORIGEM = pasta do projeto." },
         "automatico": { "type": "boolean" },
         "notas": { "type": "string" }
       }

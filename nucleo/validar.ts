@@ -145,6 +145,13 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
       if (d.automatico !== undefined && typeof d.automatico !== 'boolean') erro('deploy.automatico', 'true ou false')
       if (d.pastaEstatica !== undefined && !estatico) erro('deploy.pastaEstatica', 'pasta relativa a pastaLocal')
       if (d.ignorar !== undefined && !comandosOk(d.ignorar)) erro('deploy.ignorar', 'lista de nomes de arquivo/pasta')
+      if (d.preparar !== undefined && !comandosOk(d.preparar)) erro('deploy.preparar', 'lista de comandos')
+      if (d.extras !== undefined && (typeof d.extras !== 'string' || !/^[\w.-]+$/.test(d.extras))) {
+        erro('deploy.extras', 'nome de uma pasta dentro de projetos/<slug>/')
+      }
+      if ((d.preparar !== undefined || d.extras !== undefined) && !estatico) {
+        erro('deploy', 'preparar e extras só valem com pastaEstatica')
+      }
       if (estatico && o.pastaLocal === undefined) erro('pastaLocal', 'obrigatória com deploy.pastaEstatica')
     }
   }

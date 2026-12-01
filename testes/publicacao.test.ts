@@ -74,3 +74,32 @@ describe('vercelJsonEstatico', () => {
     expect(j.headers.length).toBeGreaterThan(0)
   })
 })
+
+describe('site estático com extras e preparar', () => {
+  it('copia os extras por cima e roda o preparar no palco, com ORIGEM', () => {
+    const plano = planoDePublicacao(
+      { ...base, deploy: { pastaEstatica: '.', extras: 'extras', preparar: ['python gerar.py'] } },
+      hub,
+      '/hub',
+    )
+    expect(plano.map((p) => p.tipo)).toEqual(['copiar', 'copiar', 'rodar', 'escrever', 'rodar', 'rodar', 'subdominio'])
+    const extras = plano[1] as Extract<(typeof plano)[number], { tipo: 'copiar' }>
+    expect(extras.porCima).toBe(true)
+    expect(extras.de.replaceAll('\\', '/')).toMatch(/projetos\/x\/extras$/)
+    const preparar = plano[2] as Extract<(typeof plano)[number], { tipo: 'rodar' }>
+    expect(preparar.comando).toBe('python gerar.py')
+    expect(preparar.pasta.replaceAll('\\', '/')).toMatch(/\.publicacoes\/x$/)
+    expect(preparar.env?.ORIGEM.replaceAll('\\', '/')).toMatch(/\/x$/)
+  })
+
+  it('por cima não apaga o que já estava no palco', () => {
+    const raiz = mkdtempSync(join(tmpdir(), 'pub-'))
+    mkdirSync(join(raiz, 'palco'))
+    writeFileSync(join(raiz, 'palco', 'index.html'), 'oi')
+    mkdirSync(join(raiz, 'extras', 'api'), { recursive: true })
+    writeFileSync(join(raiz, 'extras', 'api', 'f.js'), '1')
+    copiarSemIgnorados(join(raiz, 'extras'), join(raiz, 'palco'), [], true)
+    expect(existsSync(join(raiz, 'palco', 'index.html'))).toBe(true)
+    expect(existsSync(join(raiz, 'palco', 'api', 'f.js'))).toBe(true)
+  })
+})

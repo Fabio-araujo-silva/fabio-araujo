@@ -154,3 +154,11 @@ describe('apelidos', () => {
     expect(validarConjunto([a, b]).length).toBe(1)
   })
 })
+
+describe('deploy.preparar e deploy.extras', () => {
+  it('só valem com pastaEstatica', () => {
+    expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: '.', preparar: ['a'], extras: 'extras' } })).toEqual([])
+    expect(campos({ ...bom(), pastaLocal: '../x', deploy: { comandos: ['a'], preparar: ['b'] } })).toContain('deploy')
+    expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: '.', extras: '../fora' } })).toContain('deploy.extras')
+  })
+})
