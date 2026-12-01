@@ -7,8 +7,10 @@ import type { HubConfig, Projeto } from '../../nucleo/tipos.ts'
 import { rodar } from './cli.ts'
 
 export type ResultadoDoSubdominio =
-  | { estado: 'ligado' | 'ja-estava'; host: string }
-  | { estado: 'ocupado' | 'erro'; host: string; detalhe: string }
+  | { estado: 'ligado'; host: string }
+  | { estado: 'ja-estava'; host: string }
+  | { estado: 'ocupado'; host: string; detalhe: string }
+  | { estado: 'erro'; host: string; detalhe: string }
 
 export function comandoDoSubdominio(p: Projeto, hub: HubConfig): { host: string; comando: string } {
   if (p.tipo !== 'subdominio' || !p.subdominio || !p.vercel) throw new Error(`${p.slug} não é do tipo subdominio`)

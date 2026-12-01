@@ -25,7 +25,7 @@ describe('validarProjeto', () => {
   })
 
   it('aceita link sem vercel', () => {
-    const o = { ...bom(), tipo: 'link', url: 'https://hsk-simulados.vercel.app' }
+    const o: Record<string, unknown> = { ...bom(), tipo: 'link', url: 'https://hsk-simulados.vercel.app' }
     delete o.subdominio
     delete o.vercel
     expect(validarProjeto(o)).toEqual([])
