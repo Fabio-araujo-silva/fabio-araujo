@@ -36,6 +36,10 @@
   ],
   "cor": "#2f8cff",
   "capa": "capa.webp",
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/bateu",
+    "publico": true
+  },
   "saude": {
     "url": "https://bateu-fabio-araujo.vercel.app"
   },
@@ -46,7 +50,7 @@
   "deploy": {
     "pastaEstatica": "web",
     "automatico": false,
-    "notas": "Publicado pelo hub (npm run publicar-projeto bateu): a pasta web/ é copiada pra .publicacoes/bateu com um vercel.json de site estático. O código fica em claudinho/bateu (sem repositório próprio ainda)."
+    "notas": "Publicado pelo hub (npm run publicar-projeto bateu): a pasta web/ é copiada pra .publicacoes/bateu com um vercel.json de site estático. O código fica em claudinho/bateu (repo público Fabio-araujo-silva/bateu)."
   },
   "banco": {
     "tipo": "navegador",
