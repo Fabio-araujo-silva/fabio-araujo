@@ -23,12 +23,11 @@ if (!lerArgs().opcoes.has('vercel')) {
 }
 
 const hub = lerHub()
-const r = spawnSync(`npx vercel env add FA_LOGIN_CHAVE production --scope ${hub.vercel.time} --force`, {
-  cwd: RAIZ,
-  shell: true,
-  input: base64,
-  encoding: 'utf8',
-})
+// valor direto em --value: mandar pelo stdin (pipe) no Windows gravava a variável VAZIA
+const r = spawnSync(
+  `npx vercel env add FA_LOGIN_CHAVE --environment production --value "${base64}" --yes --force --scope ${hub.vercel.time}`,
+  { cwd: RAIZ, shell: true, encoding: 'utf8' },
+)
 if (r.status !== 0) {
   console.error(vermelho(`✗ a Vercel recusou:\n${(r.stdout ?? '') + (r.stderr ?? '')}`))
   process.exit(1)
