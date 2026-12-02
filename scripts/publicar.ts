@@ -3,7 +3,7 @@
  *
  * Publica a VITRINE (este repositório) em fabio-araujo.vercel.app:
  *   1. npm run build (gerar + vite + pré-render);
- *   2. monta .vercel/output: dist/ como estático + api/status.ts como função
+ *   2. monta .vercel/output: dist/ como estático + funcoes/*.ts como funções em /api/*
  *      (esbuild) + config.json com cabeçalhos, rotas e redirecionamentos;
  *   3. npx vercel deploy --prebuilt --prod no projeto do hub.config.json.
  * No dia a dia nada disso é preciso: push na main e a Vercel roda os passos

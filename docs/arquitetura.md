@@ -13,7 +13,7 @@
                               │
                ┌──────────────┴───────────────┐
                ▼                              ▼
-        vite build + scripts/prerender.ts   api/status.ts (esbuild)
+        vite build + scripts/prerender.ts   funcoes/status.ts (esbuild)
         dist/index.html, dist/<slug>/…      checa os endereços, cache 60 s
                └──────────────┬───────────────┘
                               ▼

@@ -52,7 +52,7 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
 | `nucleo/` | regras puras e testadas: tipos, validação, endereços, saúde |
 | `scripts/` | tudo que roda no terminal (ver tabela da seção 1) |
 | `src/` | a vitrine (render em texto, estilos, governador de desempenho) |
-| `api/status.ts` | função `/api/status` (checa os endereços, cache de 60 s na CDN) |
+| `funcoes/` | funções `/api/*` (status, login); fora de `api/` de propósito: a Vercel compilaria `api/*.ts` por cima das nossas |
 | `testes/` | Vitest; `npm test` |
 | `docs/` | arquitetura, novo projeto, bancos, domínios, design, operação (algo caiu?) |
 

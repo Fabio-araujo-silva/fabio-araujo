@@ -1,7 +1,7 @@
 /**
  * O serviço de login da vitrine: as quatro rotas, como funções puras que
  * recebem um pedido simples e devolvem uma resposta simples. As funções da
- * Vercel (api/entrar*.ts, api/sair.ts, api/jwks.ts) só adaptam req/res.
+ * Vercel (funcoes/entrar*.ts, funcoes/sair.ts, funcoes/jwks.ts) só adaptam req/res.
  *
  *   GET /api/entrar?volta=<url>     → já entrou na vitrine? volta na hora com o token.
  *                                     Senão, vai pro Google (PKCE + estado num cookie selado).

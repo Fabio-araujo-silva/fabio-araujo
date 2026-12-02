@@ -94,13 +94,17 @@ export function configDaSaida(projetos: ProjetoDaRota[]) {
   return { version: 3, routes: rotas(projetos) }
 }
 
-/** As funções da vitrine: arquivo em api/ → caminho da função na saída. */
+/**
+ * As funções da vitrine: arquivo em funcoes/ → caminho da função na saída.
+ * NÃO volte a pasta pra api/: no build pelo git a Vercel compila sozinha
+ * qualquer api/*.ts por cima das nossas funções, e a versão dela quebra (500).
+ */
 export const FUNCOES = [
-  { arquivo: 'api/status.ts', rota: 'api/status' },
-  { arquivo: 'api/entrar.ts', rota: 'api/entrar' },
-  { arquivo: 'api/entrar-google.ts', rota: 'api/entrar/google' },
-  { arquivo: 'api/sair.ts', rota: 'api/sair' },
-  { arquivo: 'api/jwks.ts', rota: 'api/jwks' },
+  { arquivo: 'funcoes/status.ts', rota: 'api/status' },
+  { arquivo: 'funcoes/entrar.ts', rota: 'api/entrar' },
+  { arquivo: 'funcoes/entrar-google.ts', rota: 'api/entrar/google' },
+  { arquivo: 'funcoes/sair.ts', rota: 'api/sair' },
+  { arquivo: 'funcoes/jwks.ts', rota: 'api/jwks' },
 ] as const
 
 export const VC_CONFIG_FUNCAO = {

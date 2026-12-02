@@ -4,7 +4,7 @@ import { lerRegistro } from './scripts/lib/registro.ts'
 
 /**
  * No `npm run dev` não existe função da Vercel: este plugin responde
- * /api/status com o mesmo código da função (api/status.ts).
+ * /api/status com o mesmo código da função (funcoes/status.ts).
  */
 function statusNoDev(): Plugin {
   return {
