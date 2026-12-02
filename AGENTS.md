@@ -66,11 +66,13 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
    cria `projetos/<slug>/projeto.json` a partir do modelo.
 2. Preencha **frase**, **descricao**, **destaques**, **stack**, **cor**, **status**.
    Textos aceitam `"…"` ou `{ "pt": "…", "en": "…" }` (a vitrine é bilíngue).
-3. Diga **como publica** em `deploy`:
-   - o projeto tem fluxo próprio → `"comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"]`
-     (rodam dentro de `pastaLocal`);
-   - é só HTML/JS estático → `"pastaEstatica": "web"` (o hub copia e publica
-     sem tocar no repo do projeto).
+3. **Push na main publica sozinho (regra universal pra projeto novo).** Ligue
+   o projeto da Vercel ao repo do GitHub (`npx vercel git connect …`; antes, o
+   Fabio libera o repo no app da Vercel do GitHub), ponha o build no
+   `vercel.json` do repo e no manifesto `"deploy": { "comandos": ["git push origin main"], "automatico": true }`.
+   Receita completa, com os tropeços (`--include=dev` com `NODE_ENV=production`):
+   [docs/novo-projeto.md](docs/novo-projeto.md), passo 3. `pastaEstatica` e
+   deploy pelo CLI ficam só pros projetos antigos que ainda não foram ligados.
 4. Diga **qual banco** em `banco` (ver seção 4) e liste as **envs** (só nomes e
    pra que servem, NUNCA valores).
 5. `npm run validar` → `npm run publicar-projeto <slug>` (publica + liga o subdomínio)
@@ -125,6 +127,8 @@ identificador da pessoa é o `sub`. Tudo em [docs/login.md](docs/login.md).
   `ninguem-sabe`, pacotes `@saideira/*`, variáveis `SAIDEIRA_*`, bancos
   `saideira-db`/`ninguem-sabe-db`, projetos da Vercel `saideira`/`ninguem-sabe`.
   Trocar esses quebra produção e links; não troque sem o Fabio pedir.
+- **Todo projeto novo publica a cada push na `main`** (Vercel ligada ao GitHub,
+  `deploy.automatico: true`). Não entregar projeto novo com deploy à mão.
 - Nada de recurso pago/novo na nuvem (banco, GPU, domínio) sem ele autorizar.
 - Responder o Fabio sempre em **português do Brasil**.
 

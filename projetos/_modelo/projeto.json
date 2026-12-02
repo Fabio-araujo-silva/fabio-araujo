@@ -23,9 +23,9 @@
   "vercel": { "projeto": "PROJETO_VERCEL" },
   "pastaLocal": "PASTA",
   "deploy": {
-    "comandos": ["npx vercel deploy --prod --yes"],
-    "automatico": false,
-    "notas": "Como publicar e o que cuidar. Site só estático? Troque comandos por \"pastaEstatica\": \"<pasta>\"."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (projeto da Vercel ligado ao repo do GitHub; build no vercel.json do repo). Ver docs/novo-projeto.md, passo 3."
   },
   "banco": {
     "tipo": "nenhum",

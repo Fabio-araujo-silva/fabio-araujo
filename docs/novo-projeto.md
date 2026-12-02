@@ -6,13 +6,13 @@ Exemplo completo, do zero, com um projeto imaginário `placar` (código em
 ## 0. O projeto precisa rodar na Vercel
 
 A vitrine não hospeda nada: cada projeto é um projeto da Vercel no time
-`fabio-410b`. Três formatos já testados aqui:
+`fabio-410b`. Três formatos já testados aqui (em todos, **push na main publica**, ver passo 3):
 
 | Formato | Exemplo | Como publica |
 | --- | --- | --- |
-| Site estático (HTML/JS, sem servidor) | passinho | `deploy.pastaEstatica` — o hub copia e publica |
-| App com API própria (Hono, Express…) | DANFE, amigo secreto 2 | Build Output API: um script `build:vercel` monta `.vercel/output` (estático + API numa função) |
-| Framework que a Vercel já entende (Vite/Next + `api/`) | mybandecopal | `npx vercel --prod` dentro da pasta |
+| Site estático (HTML/JS, sem servidor) | — (novo) | `vercel.json` com `outputDirectory` e push na main (passo 3) |
+| App com API própria (Hono, Express…) | DANFE | Build Output API: um script `build:vercel` monta `.vercel/output` (estático + API numa função); a Vercel roda ele a cada push |
+| Framework que a Vercel já entende (Vite/Next + `api/`) | — (novo) | a Vercel detecta o build; push na main publica |
 
 Servidor Node com estado em memória (WebSocket, SQLite em arquivo, relógio
 de fundo) **não roda como está** em função da Vercel: precisa de banco de
@@ -45,21 +45,61 @@ Abra o `projeto.json` (o editor autocompleta pelo `$schema`). O que importa:
 - `ordem`: menor aparece primeiro;
 - `saude.url`: um endereço que responda 2xx quando está tudo bem (ideal: `/api/saude`).
 
-## 3. Dizer como publica
+## 3. Push na main publica sozinho (regra de todo projeto novo)
+
+**Regra universal:** todo projeto novo com subdomínio nasce com o projeto da
+Vercel **ligado ao repositório do GitHub**. Um `git push origin main` publica em
+produção, sem ninguém rodar comando de deploy. Não há exceção para projeto novo:
+site estático, app com API e framework, todos seguem a regra. (Os antigos que
+ainda publicam à mão estão com `"automatico": false` no manifesto.)
+
+O build mora **no repo do projeto**, num `vercel.json`, não no hub:
+
+```jsonc
+// app com API própria (Build Output API: o script monta .vercel/output)
+{
+  "framework": null,
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build:vercel"
+}
+```
+
+```jsonc
+// site estático (HTML/JS na pasta web/, sem build)
+{ "framework": null, "buildCommand": "", "outputDirectory": "web" }
+```
+
+Framework que a Vercel entende sozinha (Vite, Next) não precisa de `vercel.json`
+para o build.
+
+`--include=dev` é obrigatório quando as envs de produção têm
+`NODE_ENV=production`: sem ele o `npm ci` pula as devDependencies (esbuild,
+vite…) e o build quebra com `Cannot find package`.
+
+Pra ligar (uma vez por projeto):
+
+1. **Dar acesso do app da Vercel ao repo:** github.com/settings/installations →
+   Vercel → Configure → *Only select repositories* → adicionar o repo → Save.
+   O GitHub pede confirmação (sudo mode, celular/autenticador): **quem confirma é
+   o Fabio**. Sem esse passo o `git connect` falha com "Failed to connect".
+2. Na pasta do projeto, já linkada (`npx vercel link --project <projeto>`):
+   `npx vercel git connect https://github.com/Fabio-araujo-silva/<repo>.git --yes`
+3. Commitar o `vercel.json`, dar push e esperar o deploy: `npx vercel ls <projeto>`
+   até `Ready` (se der `Error`: `npx vercel inspect <url> --logs`).
+4. `npm run saude` pra confirmar que o endereço respondeu.
+
+No manifesto:
 
 ```jsonc
 "deploy": {
-  "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
-  "automatico": false,
+  "comandos": ["git push origin main"],
+  "automatico": true,
   "notas": "o que alguém precisa saber pra publicar sem quebrar"
 }
 ```
 
-ou, pra site estático:
-
-```jsonc
-"deploy": { "pastaEstatica": "web", "ignorar": ["teste"] }
-```
+`npm run publicar-projeto <slug>` continua valendo pra ligar o subdomínio na
+primeira vez (ele roda o `git push` e chama o `subdominio`).
 
 ## 4. Banco e variáveis
 
