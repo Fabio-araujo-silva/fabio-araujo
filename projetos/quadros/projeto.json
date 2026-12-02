@@ -3,25 +3,25 @@
   "slug": "quadros",
   "nome": "Simulador da parede",
   "frase": {
-    "pt": "Os 12 quadros na foto da parede em tamanho real: ajusta, arrasta e vê quanto vai custar.",
-    "en": "The 12 posters on a photo of the wall at real size: resize, drag and see what it will cost."
+    "pt": "Seus quadros na foto da sua parede, em tamanho real, antes de mandar imprimir.",
+    "en": "Your posters on a photo of your own wall, at real size, before you print them."
   },
   "descricao": {
-    "pt": "Antes de mandar imprimir, dá pra ver os quadros na parede de verdade, em centímetros. A foto foi calibrada (0,3525 cm por pixel) e limpa com IA; cada quadro pode ser redimensionado sozinho ou todos juntos, arrastado com o mouse ou com as setas, e o simulador mostra a área total, a altura em relação ao chão, a resolução de cada imagem no tamanho escolhido e o custo pelo preço do m² da gráfica. No PC, o mesmo simulador gera os arquivos pra gráfica em TIFF CMYK 300 dpi, com e sem sangria.",
-    "en": "Before printing, see the posters on the real wall, in centimeters. The photo was calibrated (0.3525 cm per pixel) and cleaned up with AI; each poster can be resized alone or all together, dragged with the mouse or arrow keys, and the simulator shows total area, height from the floor, each image's resolution at the chosen size and the cost at the print shop's price per m². On the PC, the same simulator exports print-ready CMYK 300 dpi TIFFs, with and without bleed."
+    "pt": "Tire uma foto da parede, arraste quatro alfinetes até os cantos e digite as medidas reais (com trena): o simulador endireita a foto, corrigindo a perspectiva, e põe a parede na escala exata em centímetros. Depois é escolher as fotos dos quadros: pra cada uma ele mostra a resolução, o dpi no tamanho escolhido e até que tamanho ela fica nítida. Dá pra arrastar, redimensionar um ou todos juntos, ver a altura de cada quadro em relação ao chão e o custo pelo preço do m² da gráfica, e baixar a simulação com a lista de medidas. Sem login tudo fica no navegador; entrando com o Google, as paredes vão pra sua conta e só você vê. A parede de exemplo, com 12 pôsteres, continua lá.",
+    "en": "Take a photo of the wall, drag four pins to its corners and type the real measurements (tape measure): the simulator straightens the photo, fixing the perspective, and puts the wall at exact scale in centimeters. Then pick the photos of your posters: for each one it shows the resolution, the dpi at the chosen size and how big it can go and stay sharp. Drag, resize one or all together, see each poster's height from the floor and the cost at the print shop's price per m², and download the simulation with the list of sizes. Without login everything stays in the browser; signing in with Google, your walls go to your account and only you can see them. The example wall, with 12 posters, is still there."
   },
   "destaques": [
     {
-      "pt": "Escala da foto calibrada em cm, com a linha do chão medida",
-      "en": "Photo scale calibrated in cm, with the floor line measured"
+      "pt": "Alfinetes nos cantos + medidas reais: a foto é endireitada (homografia) na escala exata",
+      "en": "Pins on the corners + real measurements: the photo is straightened (homography) at exact scale"
     },
     {
-      "pt": "Alerta de resolução: mostra o dpi de cada quadro no tamanho escolhido",
-      "en": "Resolution check: shows each poster's dpi at the chosen size"
+      "pt": "Resolução de cada foto: dpi no tamanho escolhido e até onde ela fica nítida",
+      "en": "Each photo's resolution: dpi at the chosen size and how big it stays sharp"
     },
     {
-      "pt": "Exportação pra gráfica em CMYK (SWOP) com marcas de corte, no PC",
-      "en": "Print export in CMYK (SWOP) with crop marks, on the PC"
+      "pt": "Login com Google: suas paredes e fotos na sua conta, visíveis só pra você",
+      "en": "Google sign-in: your walls and photos in your account, visible only to you"
     }
   ],
   "tipo": "subdominio",
@@ -30,45 +30,44 @@
   "ano": 2026,
   "stack": [
     "JavaScript",
-    "Python",
-    "Pillow",
-    "Real-ESRGAN"
+    "Canvas",
+    "IndexedDB",
+    "Postgres",
+    "Vercel Functions"
   ],
   "cor": "#c9a46b",
   "capa": "capa.webp",
   "vercel": {
     "projeto": "simulador-parede"
   },
-  "pastaLocal": "../albuns/simulador",
+  "pastaLocal": "../simulador-parede",
   "deploy": {
-    "pastaEstatica": ".",
-    "ignorar": [
-      "exports",
-      "__pycache__",
-      "server.py",
-      "posters.py",
-      "preparar.py",
-      "abrir simulador.bat",
-      "README.md",
-      ".gitignore"
-    ],
-    "extras": "extras",
-    "preparar": [
-      "python -c \"import sys, os, json; sys.path.insert(0, os.environ['ORIGEM']); import server; os.makedirs('dados', exist_ok=True); open('dados/config.json', 'w', encoding='utf-8').write(json.dumps(server.config(), ensure_ascii=False))\""
+    "comandos": [
+      "npx vercel deploy --prod --scope fabio-410b --yes"
     ],
     "automatico": false,
-    "notas": "Publicado pelo hub sem mexer na pasta do simulador: copia index.html + static/, gera dados/config.json a partir do server.py (o mesmo JSON que ele responde em /api/config no PC; a reescrita leva /api/config pra lá) e põe a função api/exportar.js (extras/), que avisa que a exportação TIFF roda só no PC.",
-    "reescritas": [
-      {
-        "de": "/api/config",
-        "para": "/dados/config.json"
-      }
-    ]
+    "notas": "Repo próprio (simulador-parede), sem build: páginas estáticas + a função api/rota.js. Enquanto o app da Vercel no GitHub não tiver acesso ao repo, publica pela CLI; depois de liberado (docs/novo-projeto.md, passo 1), `npx vercel git connect` e push na main publica sozinho. A exportação TIFF CMYK pra gráfica continua só no PC (albuns/simulador, privado)."
   },
   "banco": {
-    "tipo": "navegador",
-    "notas": "O layout fica no localStorage de quem usa."
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "simulador-parede-db",
+    "env": "DATABASE_URL",
+    "notas": "Tabelas criadas sozinhas (servidor/banco.js): usuarios, paredes (JSON do layout) e imagens (bytea, só a dona lê). Sem login nada vem pro banco: fica no IndexedDB do navegador."
   },
   "ordem": 7,
-  "destaque": false
+  "destaque": false,
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/simulador-parede",
+    "publico": true
+  },
+  "envs": [
+    {
+      "nome": "DATABASE_URL",
+      "segredo": true,
+      "obrigatoria": true,
+      "descricao": "Postgres (Neon), posto pela integração."
+    }
+  ],
+  "login": true
 }
