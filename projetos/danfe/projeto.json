@@ -30,9 +30,9 @@
   "vercel": { "projeto": "saideira" },
   "pastaLocal": "../saideira",
   "deploy": {
-    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
-    "automatico": false,
-    "notas": "Build Output API: o app web vai como estático e a API inteira numa função Node (scripts/build-vercel.mjs). Retomar pelo PROGRESSO.md do repo."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (Vercel ligada ao GitHub desde 01/12/2026). O vercel.json do repo roda npm ci --include=dev + npm run build:vercel (Build Output API: app estático + API numa função Node); o --include=dev é porque NODE_ENV=production está nas envs. À mão, se precisar: npm run build:vercel && npx vercel deploy --prebuilt --prod --yes. Retomar pelo PROGRESSO.md do repo."
   },
   "banco": {
     "tipo": "postgres",
