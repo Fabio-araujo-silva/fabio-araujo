@@ -23,6 +23,7 @@
     "og": "node scripts/og.ts",
     "login:chave": "node scripts/login-chave.ts",
     "publicar": "node scripts/publicar.ts",
+    "build:vercel": "node scripts/publicar.ts --so-build",
     "publicar-projeto": "node scripts/publicar-projeto.ts"
   },
   "devDependencies": {

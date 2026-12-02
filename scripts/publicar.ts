@@ -1,11 +1,13 @@
 /**
- * npm run publicar [--dry]
+ * npm run publicar [--dry]   |   npm run build:vercel (= --so-build)
  *
  * Publica a VITRINE (este repositório) em fabio-araujo.vercel.app:
  *   1. npm run build (gerar + vite + pré-render);
  *   2. monta .vercel/output: dist/ como estático + api/status.ts como função
  *      (esbuild) + config.json com cabeçalhos, rotas e redirecionamentos;
  *   3. npx vercel deploy --prebuilt --prod no projeto do hub.config.json.
+ * No dia a dia nada disso é preciso: push na main e a Vercel roda os passos
+ * 1 e 2 sozinha (build:vercel, pelo vercel.json). O passo 3 é o plano B à mão.
  * Pra publicar um PROJETO (saideira, passinho…), é npm run publicar-projeto <slug>.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -18,6 +20,7 @@ import { configDaSaida, FUNCOES, VC_CONFIG_FUNCAO } from './lib/saida-vercel.ts'
 
 const { opcoes } = lerArgs()
 const simulado = opcoes.has('dry')
+const soBuild = opcoes.has('so-build')
 const hub = lerHub()
 const escopo = `--scope ${hub.vercel.time}`
 
@@ -58,6 +61,8 @@ for (const f of FUNCOES) {
 const dados = JSON.parse(readFileSync(join(RAIZ, 'src', 'gerado', 'vitrine.json'), 'utf8')) as DadosDaVitrine
 writeFileSync(join(saida, 'config.json'), JSON.stringify(configDaSaida(dados.projetos), null, 2))
 console.log(verde(`  ✓ ${saida}`))
+
+if (soBuild) process.exit(0)
 
 passo('3. publicar')
 if (simulado) {
