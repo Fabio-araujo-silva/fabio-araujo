@@ -51,7 +51,7 @@ const NOME_DE_ENV = /^[A-Z][A-Z0-9_]*$/
 const CAPA = /^[\w.-]+\.(webp|png|jpe?g|avif)$/
 
 /** Slugs que não podem existir porque são caminhos do próprio hub. */
-export const SLUGS_RESERVADOS = new Set(['api', 'assets', 'ir', 'projetos', 'fontes', 'sobre', 'en', 'pt', '404'])
+export const SLUGS_RESERVADOS = new Set(['api', 'assets', 'ir', 'projetos', 'fontes', 'sobre', 'en', 'pt', '404', 'privacidade', 'termos', 'login'])
 
 function ehUrlHttps(u: unknown): u is string {
   if (typeof u !== 'string') return false

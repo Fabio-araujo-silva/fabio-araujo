@@ -80,6 +80,9 @@ export function rotas(projetos: ProjetoDaRota[]): Rota[] {
     // barra no fim → sem barra
     { src: `^/(${slugs.join('|')})/$`, status: 308, headers: { location: '/$1' } },
     { handle: 'filesystem' },
+    // páginas legais do login (o Google pede na tela de consentimento)
+    { src: '^/privacidade/?$', dest: '/privacidade.html' },
+    { src: '^/termos/?$', dest: '/termos.html' },
     // /<slug> → o HTML pré-renderizado daquele projeto
     ...slugs.map((s) => ({ src: `^/${s}$`, dest: `/${s}/index.html` })),
     // o resto: 404 com a vitrine
