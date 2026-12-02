@@ -48,11 +48,9 @@
   },
   "pastaLocal": "../djset",
   "deploy": {
-    "comandos": [
-      "npx vercel deploy --prod --yes"
-    ],
-    "automatico": false,
-    "notas": "A Vercel builda (npm run build) a partir do vercel.json do repo, que manda os cabeçalhos COOP/COEP: sem eles a IA roda numa thread só. O .vercelignore deixa de fora o tools/.venv (python, mais de 1 GB). Os pesos do modelo (84 MB) vão junto, em public/models."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho: a Vercel builda (npm run build) a partir do vercel.json do repo, que manda os cabeçalhos COOP/COEP: sem eles a IA roda numa thread só. Os pesos do modelo (84 MB) estão no git, em public/models. Só o que está commitado vai pro ar."
   },
   "banco": {
     "tipo": "navegador",

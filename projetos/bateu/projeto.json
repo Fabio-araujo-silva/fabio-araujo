@@ -48,9 +48,9 @@
   },
   "pastaLocal": "../bateu",
   "deploy": {
-    "pastaEstatica": "web",
-    "automatico": false,
-    "notas": "Publicado pelo hub (npm run publicar-projeto bateu): a pasta web/ é copiada pra .publicacoes/bateu com um vercel.json de site estático. O código fica em claudinho/bateu (repo público Fabio-araujo-silva/bateu)."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho: o vercel.json do repo serve a pasta web/ como site estático (sem build), direto do repo, sem cópia pelo hub."
   },
   "banco": {
     "tipo": "navegador",

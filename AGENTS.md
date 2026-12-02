@@ -71,8 +71,9 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
    Fabio libera o repo no app da Vercel do GitHub), ponha o build no
    `vercel.json` do repo e no manifesto `"deploy": { "comandos": ["git push origin main"], "automatico": true }`.
    Receita completa, com os tropeços (`--include=dev` com `NODE_ENV=production`):
-   [docs/novo-projeto.md](docs/novo-projeto.md), passo 3. `pastaEstatica` e
-   deploy pelo CLI ficam só pros projetos antigos que ainda não foram ligados.
+   [docs/novo-projeto.md](docs/novo-projeto.md), passo 3. Todos os projetos
+   (e a própria vitrine) já publicam assim; `pastaEstatica` e deploy pelo CLI
+   ficam só como plano B.
 4. Diga **qual banco** em `banco` (ver seção 4) e liste as **envs** (só nomes e
    pra que servem, NUNCA valores).
 5. `npm run validar` → `npm run publicar-projeto <slug>` (publica + liga o subdomínio)

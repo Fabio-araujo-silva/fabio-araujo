@@ -42,11 +42,9 @@
   },
   "pastaLocal": "../simulador-parede",
   "deploy": {
-    "comandos": [
-      "npx vercel deploy --prod --scope fabio-410b --yes"
-    ],
-    "automatico": false,
-    "notas": "Repo próprio (simulador-parede), sem build: páginas estáticas + a função api/rota.js. Enquanto o app da Vercel no GitHub não tiver acesso ao repo, publica pela CLI; depois de liberado (docs/novo-projeto.md, passo 1), `npx vercel git connect` e push na main publica sozinho. A exportação TIFF CMYK pra gráfica continua só no PC (albuns/simulador, privado)."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (Vercel ligada ao repo simulador-parede desde 01/12/2026), sem build: páginas estáticas + a função api/rota.js. A exportação TIFF CMYK pra gráfica continua só no PC (albuns/simulador, privado)."
   },
   "banco": {
     "tipo": "postgres",

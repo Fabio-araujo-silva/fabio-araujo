@@ -29,9 +29,9 @@
   "vercel": { "projeto": "ninguem-sabe" },
   "pastaLocal": "../ninguem-sabe",
   "deploy": {
-    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
-    "automatico": false,
-    "notas": "Build Output API (scripts/build-vercel.mjs): app estático com a CSP fechada nos cabeçalhos + API numa função Node. Na Vercel a espera longa consulta o banco (não há memória compartilhada entre funções). Docs: docs/vercel.md do repo."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (Vercel ligada ao GitHub). O vercel.json do repo roda npm ci --include=dev + npm run build:vercel (Build Output API: app estático com a CSP fechada nos cabeçalhos + API numa função Node). Na Vercel a espera longa consulta o banco (não há memória compartilhada entre funções). Docs: docs/vercel.md do repo."
   },
   "banco": {
     "tipo": "postgres",

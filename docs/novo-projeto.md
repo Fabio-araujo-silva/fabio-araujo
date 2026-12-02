@@ -50,8 +50,8 @@ Abra o `projeto.json` (o editor autocompleta pelo `$schema`). O que importa:
 **Regra universal:** todo projeto novo com subdomínio nasce com o projeto da
 Vercel **ligado ao repositório do GitHub**. Um `git push origin main` publica em
 produção, sem ninguém rodar comando de deploy. Não há exceção para projeto novo:
-site estático, app com API e framework, todos seguem a regra. (Os antigos que
-ainda publicam à mão estão com `"automatico": false` no manifesto.)
+site estático, app com API e framework, todos seguem a regra. (Desde 01/12/2026
+todos os projetos da vitrine, inclusive a própria vitrine, já seguem a regra.)
 
 O build mora **no repo do projeto**, num `vercel.json`, não no hub:
 

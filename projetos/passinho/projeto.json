@@ -48,12 +48,9 @@
   },
   "pastaLocal": "../kinect-2-dance",
   "deploy": {
-    "pastaEstatica": "web",
-    "ignorar": [
-      "teste"
-    ],
-    "automatico": false,
-    "notas": "Publicado pelo hub (npm run publicar-projeto passinho): a pasta web/ é copiada pra .publicacoes/passinho com um vercel.json de site estático, sem mexer no repo kinect-2-dance. Webcam exige https (a Vercel já dá)."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho: o vercel.json do repo kinect-2-dance serve a pasta web/ como site estático (sem build). web/teste fica fora do git, então não vai pro ar. Webcam exige https (a Vercel já dá)."
   },
   "banco": {
     "tipo": "navegador",

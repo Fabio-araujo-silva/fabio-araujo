@@ -27,9 +27,9 @@
   "vercel": { "projeto": "ofensiva" },
   "pastaLocal": "../ofensiva",
   "deploy": {
-    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
-    "automatico": false,
-    "notas": "No PC continua o modo local (npm start, porta 4848, dados/estado.json). Online: public/ marcado como nuvem + login.js da vitrine e a API em nuvem/ (Postgres). O painel do admin fica em /admin (OFENSIVA_ADMINS, padrão araujo.fabio@usp.br). Levar um estado do PC pra uma conta: node --env-file=.env.local scripts/importar-nuvem.mjs <email>."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (vercel.json do repo: npm ci --include=dev + npm run build:vercel). No PC continua o modo local (npm start, porta 4848, dados/estado.json). Online: public/ marcado como nuvem + login.js da vitrine e a API em nuvem/ (Postgres). O painel do admin fica em /admin (OFENSIVA_ADMINS, padrão araujo.fabio@usp.br). Levar um estado do PC pra uma conta: node --env-file=.env.local scripts/importar-nuvem.mjs <email>."
   },
   "banco": {
     "tipo": "postgres",

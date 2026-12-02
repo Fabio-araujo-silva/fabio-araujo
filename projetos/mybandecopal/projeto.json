@@ -28,9 +28,9 @@
   "vercel": { "projeto": "mybandecopal" },
   "pastaLocal": "../../cardapio-usp/web",
   "deploy": {
-    "comandos": ["npx vercel --prod"],
-    "automatico": false,
-    "notas": "O projeto da Vercel não está ligado ao git: push não publica. Receitas do cartaz entram pela skill cardapio-receitas (public/receitas.json)."
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (Vercel ligada ao GitHub; vercel.json serve public/ + funções api/ + cron). Receitas do cartaz entram pela skill cardapio-receitas (public/receitas.json)."
   },
   "banco": {
     "tipo": "redis",
