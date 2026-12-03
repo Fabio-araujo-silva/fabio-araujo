@@ -1,0 +1,78 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "eopix",
+  "nome": "eopix",
+  "frase": {
+    "pt": "Finanças por hábito: veja se o pão de queijo da tarde cabe no seu dia e toque no +.",
+    "en": "Habit-based finances: check if the afternoon snack fits your day and tap +."
+  },
+  "descricao": {
+    "pt": "O eopix estuda o seu consumo do dia a dia e responde à pergunta de sempre: posso? Ele nunca diz não, só sugere, olhando o orçamento do mês, o seu normal, a mesada do dia e o que você troca por quê. Está sendo construído regra por regra, com cada decisão registrada no repositório. Por enquanto é fechado pra amigos: entre com o Google e peça acesso.",
+    "en": "eopix studies your day-to-day spending and answers the usual question: can I? It never says no, it only suggests, looking at the month's budget, your normal, the day's allowance and what you trade for what. It is being built rule by rule, with every decision recorded in the repository. For now it is closed to friends: sign in with Google and ask for access."
+  },
+  "destaques": [
+    {
+      "pt": "Regras de negócio decididas uma a uma e registradas em docs/regras-de-negocio.md",
+      "en": "Business rules decided one by one and recorded in docs/regras-de-negocio.md"
+    },
+    {
+      "pt": "Allowlist com pedido de acesso; o admin nunca vê gasto de ninguém",
+      "en": "Allowlist with access requests; the admin never sees anyone's spending"
+    },
+    {
+      "pt": "API testada contra Postgres de verdade em memória (PGlite)",
+      "en": "API tested against a real in-memory Postgres (PGlite)"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "eopix",
+  "status": "beta",
+  "ano": 2026,
+  "stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Postgres",
+    "Vercel Functions"
+  ],
+  "cor": "#7fd99a",
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/eopix",
+    "publico": true
+  },
+  "vercel": {
+    "projeto": "eopix"
+  },
+  "pastaLocal": "../eopix",
+  "deploy": {
+    "comandos": [
+      "git push origin main"
+    ],
+    "automatico": true,
+    "notas": "Push na main publica sozinho (projeto da Vercel ligado ao repo eopix; build no vercel.json do repo: Vite em dist/ + a função api/rota.js)."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "eopix-db",
+    "env": "DATABASE_URL",
+    "notas": "Tabelas criadas sozinhas na primeira consulta (servidor/banco.js), com advisory lock: usuarios, allowlist e pedidos_acesso."
+  },
+  "envs": [
+    {
+      "nome": "DATABASE_URL",
+      "segredo": true,
+      "obrigatoria": true,
+      "descricao": "Postgres (Neon), posto pela integração."
+    },
+    {
+      "nome": "EOPIX_ADMINS",
+      "segredo": true,
+      "obrigatoria": true,
+      "descricao": "E-mails Google de quem administra a allowlist, separados por vírgula."
+    }
+  ],
+  "ordem": 9,
+  "destaque": false,
+  "login": true
+}
