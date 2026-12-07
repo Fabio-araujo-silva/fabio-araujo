@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Capa do GPT Ponte na vitrine: é extensão + ponte local, sem site pra
+  fotografar. Mostra o caminho do pedido (igual ao diagrama do README) e um curl.
+  Refazer: npm run capturas -- gpt-ponte --url file:///D:/Users/fabio/Desktop/claudinho/fabio-araujo/projetos/gpt-ponte/capa-mock.html
+-->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 60% at 50% 0%, #14262a 0%, #0f1114 55%, #0b0c0e 100%);
+    font-family: system-ui, "Segoe UI", sans-serif; color: #e7eaee; overflow: hidden;
+    padding: 0 18px; box-sizing: border-box;
+  }
+  .topo { display: flex; align-items: center; gap: 12px; padding: 30px 0 6px; }
+  .topo img { width: 46px; height: 46px; border-radius: 10px; }
+  h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.02em; }
+  .sub { margin: 2px 0 0; font-size: 13px; color: #9aa3ad; line-height: 1.35; }
+  .caixa { background: #171a1f; border: 1px solid #2a2f37; border-radius: 14px; padding: 12px 14px; }
+  .caixa small { display: block; font-size: 11px; letter-spacing: .08em; color: #7d8792; font-weight: 700; margin-bottom: 3px; }
+  .caixa b { font-size: 15px; }
+  .caixa span { display: block; font-size: 12.5px; color: #9aa3ad; margin-top: 2px; }
+  .ponte { border-color: #2f6f62; background: #12201e; }
+  .seta { text-align: center; color: #4fbfa8; font-size: 12px; margin: 6px 0; font-family: ui-monospace, Consolas, monospace; }
+  .fluxo { margin-top: 18px; }
+  pre {
+    margin: 18px 0 0; background: #0a0b0d; border: 1px solid #23272e; border-radius: 12px;
+    padding: 12px 13px; font: 11.5px/1.55 ui-monospace, Consolas, monospace; color: #c9d1d9; white-space: pre-wrap;
+  }
+  .p { color: #4fbfa8; } .s { color: #e3b66b; } .c { color: #6b7480; }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <img src="file:///D:/Users/fabio/Desktop/claudinho/gpt-ponte/extensao/icones/icone-128.png" alt="" />
+    <div><h1>GPT Ponte</h1><p class="sub">O ChatGPT do navegador como API da OpenAI.</p></div>
+  </div>
+  <div class="fluxo">
+    <div class="caixa"><small>SEU PROGRAMA</small><b>OpenCode · SDK · curl</b><span>POST /v1/chat/completions</span></div>
+    <div class="seta">▼ HTTP no formato da OpenAI ▲ stream SSE</div>
+    <div class="caixa ponte"><small>PONTE NO SEU PC</small><b>127.0.0.1:4545/v1</b><span>Node.js puro, sem dependências</span></div>
+    <div class="seta">▼ WebSocket ▲</div>
+    <div class="caixa"><small>NAVEGADOR</small><b>Extensão + aba do chatgpt.com</b><span>sua conta responde, sem chave de API</span></div>
+  </div>
+<pre><span class="p">$</span> curl 127.0.0.1:4545/v1/chat/completions \
+  -d <span class="s">'{"model":"chatgpt","messages":[
+    {"role":"user","content":"oi!"}]}'</span>
+<span class="c"># → {"choices":[{"message":{"role":
+#    "assistant","content":"Oi! Como
+#    posso ajudar?"}}], ...}</span></pre>
+</body>
+</html>

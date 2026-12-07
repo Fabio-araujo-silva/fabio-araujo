@@ -1,0 +1,48 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "gpt-ponte",
+  "nome": "GPT Ponte",
+  "frase": {
+    "pt": "Extensão do Chrome + ponte local que transformam o ChatGPT do navegador numa API da OpenAI.",
+    "en": "Chrome extension + local bridge that turn the ChatGPT in your browser into an OpenAI-style API."
+  },
+  "descricao": {
+    "pt": "A ponte abre um endereço http://127.0.0.1:4545/v1 que qualquer programa no formato da OpenAI entende (OpenCode, Continue, Cline, Aider, os SDKs oficiais, curl). Quem responde é a sua conta do ChatGPT, numa aba do navegador, sem chave de API. Ela até simula chamada de ferramentas, que o ChatGPT do site não tem: descreve as ferramentas no prompt e devolve tool_calls como a OpenAI devolveria, o que deixa o OpenCode trabalhar como agente no seu PC. Projeto sem relação com a OpenAI: automatizar o ChatGPT vai contra os termos de uso e pode limitar a conta.",
+    "en": "The bridge exposes http://127.0.0.1:4545/v1, which any OpenAI-style program understands (OpenCode, Continue, Cline, Aider, the official SDKs, curl). Your ChatGPT account answers, in a browser tab, with no API key. It even emulates tool calling, which the ChatGPT website lacks: it describes the tools in the prompt and returns tool_calls just like OpenAI would, so OpenCode can work as an agent on your PC. Not affiliated with OpenAI: automating ChatGPT goes against its terms of use and may get the account limited."
+  },
+  "destaques": [
+    {
+      "pt": "Chamada de ferramentas (tool_calls) por cima do ChatGPT do site, com correção automática na mesma conversa",
+      "en": "Tool calling (tool_calls) on top of the ChatGPT website, with automatic fixes in the same conversation"
+    },
+    {
+      "pt": "Ponte em Node.js puro, sem nenhuma dependência, e modo simulação pra testar sem gastar mensagens",
+      "en": "Bridge in plain Node.js with zero dependencies, plus a simulation mode to test without spending messages"
+    },
+    {
+      "pt": "Monitor ao vivo de cada chamada e conversa reaproveitada a cada passo do agente",
+      "en": "Live monitor for every call, and the same conversation reused at each agent step"
+    }
+  ],
+  "tipo": "link",
+  "url": "https://github.com/Fabio-araujo-silva/gpt-ponte",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["JavaScript", "Node.js", "Chrome Manifest V3", "WebSocket"],
+  "cor": "#4fbfa8",
+  "capa": "capa.webp",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/gpt-ponte", "publico": true },
+  "saude": { "url": "https://github.com/Fabio-araujo-silva/gpt-ponte" },
+  "pastaLocal": "../gpt-ponte",
+  "deploy": {
+    "comandos": ["git push origin main"],
+    "notas": "Extensão do Chrome + ponte local: não tem site. A vitrine aponta pro repositório (instalação no README e em docs/instalacao.md). Capa feita de capa-mock.html (ilustração do caminho do pedido, não é print)."
+  },
+  "banco": {
+    "tipo": "nenhum",
+    "notas": "Tudo roda no PC de quem usa: ponte local na porta 4545 e a aba do ChatGPT no navegador."
+  },
+  "envs": [],
+  "ordem": 12,
+  "destaque": false
+}
