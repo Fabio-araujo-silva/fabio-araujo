@@ -51,10 +51,21 @@
   transition: transform var(--medio) var(--mola);
 }
 
-.cartao--grande {
-  grid-column: span 3;
-  min-height: 600px;
-  --altura-capa: 380px;
+/*
+ * Quem é grande sai da QUANTIDADE de projetos, pra toda linha fechar cheia
+ * (6 colunas: grande = 3, normal = 2):
+ *   N múltiplo de 3      → todos normais, três por linha
+ *   N = 3k + 2           → os 2 primeiros grandes, depois três por linha
+ *   N = 3k + 1           → os 4 primeiros grandes (2 linhas de 2), depois três por linha
+ * O campo "destaque" do manifesto não muda mais o tamanho.
+ */
+@media (min-width: 1021px) {
+  .grade:has(> .cartao:last-child:nth-child(3n + 2)) > .cartao:nth-child(-n + 2),
+  .grade:has(> .cartao:last-child:nth-child(3n + 1)) > .cartao:nth-child(-n + 4) {
+    grid-column: span 3;
+    min-height: 600px;
+    --altura-capa: 380px;
+  }
 }
 
 /* reflexo que segue o ponteiro (--mx/--my vêm do brilho.ts) */
@@ -102,8 +113,11 @@
   letter-spacing: -0.04em;
 }
 
-.cartao--grande .cartao__nome {
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+@media (min-width: 1021px) {
+  .grade:has(> .cartao:last-child:nth-child(3n + 2)) > .cartao:nth-child(-n + 2) .cartao__nome,
+  .grade:has(> .cartao:last-child:nth-child(3n + 1)) > .cartao:nth-child(-n + 4) .cartao__nome {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+  }
 }
 
 .cartao__frase {
@@ -132,8 +146,11 @@
   transition: transform var(--medio) var(--mola);
 }
 
-.cartao--grande .cartao__capa {
-  width: min(52%, 300px);
+@media (min-width: 1021px) {
+  .grade:has(> .cartao:last-child:nth-child(3n + 2)) > .cartao:nth-child(-n + 2) .cartao__capa,
+  .grade:has(> .cartao:last-child:nth-child(3n + 1)) > .cartao:nth-child(-n + 4) .cartao__capa {
+    width: min(52%, 300px);
+  }
 }
 
 .cartao__capa img {
@@ -222,12 +239,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .cartao,
-  .cartao--grande {
+  .grade > .cartao.cartao {
     grid-column: span 1;
+    min-height: 520px;
+    --altura-capa: 300px;
   }
 
-  .cartao--grande:first-child {
+  /* número ímpar de projetos: o primeiro ocupa a linha inteira e o resto fecha em pares */
+  .grade:has(> .cartao:last-child:nth-child(odd)) > .cartao.cartao:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -237,15 +256,13 @@
     grid-template-columns: 1fr;
   }
 
-  .cartao,
-  .cartao--grande,
-  .cartao--grande:first-child {
+  .grade > .cartao.cartao,
+  .grade > .cartao.cartao:first-child {
     grid-column: auto;
     min-height: 500px;
   }
 
-  .cartao__capa,
-  .cartao--grande .cartao__capa {
+  .grade > .cartao.cartao .cartao__capa {
     width: min(64%, 260px);
     --altura-capa: 280px;
   }

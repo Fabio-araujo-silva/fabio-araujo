@@ -41,7 +41,7 @@ Abra o `projeto.json` (o editor autocompleta pelo `$schema`). O que importa:
 - `frase` (uma linha) e `descricao` (um parágrafo), em `{ "pt", "en" }`;
 - `destaques`: 2 a 4 coisas concretas e verificáveis (número, técnica, escolha);
 - `stack`, `cor` (hex, puxa a cor do app), `status` (`no-ar`, `beta`, `pausado`);
-- `destaque: true` deixa o cartão grande (use em no máximo 2);
+- o tamanho do cartão sai da posição (`ordem`): a grade escolhe sozinha quais ficam grandes pra toda linha fechar cheia (ver DESIGN.md › Layout); `destaque` não muda mais o tamanho;
 - `ordem`: menor aparece primeiro;
 - `saude.url`: um endereço que responda 2xx quando está tudo bem (ideal: `/api/saude`).
 

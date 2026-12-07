@@ -168,9 +168,12 @@ mono, porque são coisas que a pessoa digita.
 
 ## Layout
 
-Coluna de até 1180px com margem fluida. Grade em 6 colunas: dois cartões
-grandes por linha (3 colunas cada) e os demais em três por linha (2 colunas
-cada); 2 colunas no tablet, 1 no celular.
+Coluna de até 1180px com margem fluida. Grade em 6 colunas: cartões grandes
+em pares (3 colunas cada) e os demais em três por linha (2 colunas cada).
+Quantos são grandes sai da quantidade de projetos, pra **toda linha fechar
+cheia**: múltiplo de 3 → nenhum; sobra 2 → os 2 primeiros; sobra 1 → os 4
+primeiros (só CSS, `src/estilo/cartao.css`). No tablet, 2 colunas (com número
+ímpar, o primeiro ocupa a linha toda); no celular, 1.
 
 ## Elevation & Depth
 
