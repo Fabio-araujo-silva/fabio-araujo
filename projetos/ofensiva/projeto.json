@@ -43,6 +43,6 @@
     { "nome": "OFENSIVA_ADMINS", "segredo": false, "obrigatoria": false, "descricao": "E-mails que veem o /admin, separados por vírgula (padrão araujo.fabio@usp.br)." }
   ],
   "login": true,
-  "ordem": 3,
+  "ordem": 0,
   "destaque": false
 }
