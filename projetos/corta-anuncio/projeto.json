@@ -1,0 +1,48 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "corta-anuncio",
+  "nome": "Corta Anúncio em L",
+  "frase": {
+    "pt": "Extensão do Chrome que esconde o anúncio em L das lives do YouTube e devolve o jogo pra tela inteira.",
+    "en": "Chrome extension that hides the L-shaped ad baked into YouTube live streams and brings the game back to full screen."
+  },
+  "descricao": {
+    "pt": "Em algumas transmissões ao vivo (é comum na CazéTV), o jogo encolhe pro canto e uma propaganda ocupa a lateral e a faixa de baixo. Esse anúncio faz parte da própria imagem, então aparece até com YouTube Premium e nenhum bloqueador tira. A extensão percebe quando o L aparece e dá zoom no jogo até ele ocupar o player inteiro; quando o anúncio sai, o vídeo volta ao normal. Sem IA e sem servidor: só uma regra de geometria rodando no seu navegador.",
+    "en": "In some live streams (common on CazéTV), the game shrinks into a corner and an ad takes over the side and bottom strip. The ad is part of the video itself, so it shows even with YouTube Premium and no ad blocker can remove it. The extension notices when the L appears and zooms the game until it fills the player; when the ad leaves, the video goes back to normal. No AI and no server: just a geometry rule running in your browser."
+  },
+  "destaques": [
+    {
+      "pt": "Calibrada numa transmissão inteira da CazéTV (2h40): 32 anúncios cortados, nenhum falso positivo",
+      "en": "Tuned on a full CazéTV broadcast (2h40): 32 ads cut, zero false positives"
+    },
+    {
+      "pt": "Procura um par de bordas retas formando o L a cada 0,5 s, num quadro de 256×144",
+      "en": "Looks for a pair of straight edges forming the L every 0.5 s, on a 256×144 frame"
+    },
+    {
+      "pt": "O corte é só CSS no vídeo: nada é baixado nem enviado",
+      "en": "The cut is plain CSS on the video: nothing is downloaded or sent"
+    }
+  ],
+  "tipo": "link",
+  "url": "https://github.com/Fabio-araujo-silva/corta-anuncio-l",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": ["JavaScript", "Chrome Manifest V3", "Canvas"],
+  "cor": "#e5484d",
+  "capa": "capa.webp",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/corta-anuncio-l", "publico": true },
+  "saude": { "url": "https://github.com/Fabio-araujo-silva/corta-anuncio-l" },
+  "pastaLocal": "../corta-anuncio-l",
+  "deploy": {
+    "comandos": ["git push origin main"],
+    "notas": "Extensão do Chrome: não tem site. A vitrine aponta pro repositório, que tem o passo a passo de instalação (Code → Download ZIP → Carregar sem compactação). Capa feita de capa-mock.html (imagens de docs/)."
+  },
+  "banco": {
+    "tipo": "navegador",
+    "notas": "Só liga/desliga e modo debug no chrome.storage. Nada vai pra servidor."
+  },
+  "envs": [],
+  "ordem": 11,
+  "destaque": false
+}

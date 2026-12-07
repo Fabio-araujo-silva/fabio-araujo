@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Capa do Corta Anúncio em L na vitrine: extensão não tem site pra fotografar,
+  então mostra o antes/depois de docs/exemplo.png (repo corta-anuncio-l) em pé.
+  Refazer: npm run capturas -- corta-anuncio --url file:///D:/Users/fabio/Desktop/claudinho/fabio-araujo/projetos/corta-anuncio/capa-mock.html
+-->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 60% at 50% 0%, #2a1416 0%, #111014 55%, #0b0a0d 100%);
+    font-family: system-ui, "Segoe UI", sans-serif; color: #e9e6ee; overflow: hidden;
+    padding: 0 16px; box-sizing: border-box;
+  }
+  .topo { display: flex; align-items: center; gap: 12px; padding: 20px 0 8px; }
+  .topo img { width: 48px; height: 48px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .sub { margin: 2px 0 0; font-size: 13px; color: #a9a4b3; line-height: 1.35; }
+  .rotulo { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; font-size: 12.5px; color: #b9b4c2; }
+  .pilula { font-weight: 800; font-size: 11px; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; }
+  .sem { background: #3b1518; color: #ff6b6b; }
+  .com { background: #13301f; color: #4ade80; }
+  /* recorte de um dos dois players de docs/exemplo.png (2560×1600): cada um tem 1137×640 */
+  .player { position: relative; width: 358px; height: 201.5px; overflow: hidden; border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+  .player img { position: absolute; width: 806.2px; top: -148.6px; }
+  .esq img { left: -30.2px; }
+  .dir img { left: -418.2px; }
+  .seta { text-align: center; font-size: 26px; color: #e5484d; margin: 6px 0 -8px; }
+  .legenda { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #b9b4c2; font-size: 14px; line-height: 1.4; margin: 0; }
+  .legenda b { color: #fff; }
+  .rodape { position: absolute; left: 16px; right: 16px; bottom: 30px; display: grid; gap: 8px; }
+  .item { background: #17161b; border: 1px solid #2a2830; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #a9a4b3; }
+  .item b { color: #fff; display: block; font-size: 14px; margin-bottom: 1px; }
+</style>
+</head>
+<body>
+  <div class="topo">
+    <img src="file:///D:/Users/fabio/Desktop/claudinho/corta-anuncio-l/icones/128.png" alt="" />
+    <div><h1>Corta Anúncio em L</h1><p class="sub">Esconde o anúncio embutido nas lives do YouTube.</p></div>
+  </div>
+  <div class="rotulo"><span class="pilula sem">SEM A EXTENSÃO</span>o jogo encolhe pro canto</div>
+  <div class="player esq"><img src="file:///D:/Users/fabio/Desktop/claudinho/corta-anuncio-l/docs/exemplo.png" alt="" /></div>
+  <div class="seta">↓</div>
+  <div class="rotulo"><span class="pilula com">COM A EXTENSÃO</span>zoom automático, anúncio fora</div>
+  <div class="player dir"><img src="file:///D:/Users/fabio/Desktop/claudinho/corta-anuncio-l/docs/exemplo.png" alt="" /></div>
+  <p class="legenda">Sem IA, sem servidor, sem coletar nada.<br /><b>Só geometria no seu navegador.</b></p>
+</body>
+</html>
