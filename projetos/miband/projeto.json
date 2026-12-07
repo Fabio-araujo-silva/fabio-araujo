@@ -1,0 +1,53 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "miband",
+  "nome": "Ponte (Mi Band)",
+  "frase": {
+    "pt": "Manda texto e fórmulas do PC para um app próprio na Mi Band 7, sem celular.",
+    "en": "Sends text and formulas from the PC to a custom app on the Mi Band 7, no phone needed."
+  },
+  "descricao": {
+    "pt": "Engenharia reversa do protocolo Bluetooth do Zepp OS: o PC Windows faz o papel do app do celular, autentica na pulseira com a auth key (ECDH na curva B-163 + AES), instala um app próprio nela e conversa com ele pelo canal de mensagens dos apps. O site é o painel de controle: ele comanda um conector pequeno no seu PC (127.0.0.1), que só aceita ordens deste site e do próprio PC. Dá para mandar texto, LaTeX convertido em símbolos com prévia da tela, e controlar tela, brilho, vibração e a conexão.",
+    "en": "Reverse engineering of the Zepp OS Bluetooth protocol: a Windows PC plays the phone app's role, authenticates with the band's auth key (ECDH on curve B-163 + AES), installs a custom app on it and talks to it over the apps' messaging channel. The site is the control panel: it drives a small connector on your PC (127.0.0.1) that only takes orders from this site and the PC itself. Send text or LaTeX turned into symbols with a screen preview, and control screen, brightness, vibration and the connection."
+  },
+  "destaques": [
+    {
+      "pt": "Protocolo portado do Gadgetbridge para Python e conferido byte a byte contra o Java original (116 testes)",
+      "en": "Protocol ported from Gadgetbridge to Python and checked byte for byte against the original Java (116 tests)"
+    },
+    {
+      "pt": "Instala o app na pulseira direto do PC, em menos de 1 segundo, sem Android",
+      "en": "Installs the app on the band straight from the PC, in under 1 second, no Android"
+    },
+    {
+      "pt": "20 linhas de LaTeX entregues em 0,65 s, com confirmação da pulseira",
+      "en": "20 lines of LaTeX delivered in 0.65 s, confirmed by the band"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "miband",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["Python", "Bluetooth LE (bleak)", "Zepp OS", "JavaScript"],
+  "cor": "#1478ff",
+  "capa": "capa.webp",
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/miband-ponte",
+    "publico": true
+  },
+  "vercel": { "projeto": "miband-ponte" },
+  "saude": { "url": "https://miband-fabio-araujo.vercel.app/" },
+  "pastaLocal": "../miband-ponte",
+  "deploy": {
+    "comandos": ["npx vercel deploy --prod --yes --scope fabio-410b"],
+    "automatico": false,
+    "notas": "Site estático (mibandponte/web, ver vercel.json e .vercelignore do repo: só a página sobe, nunca o .env com a auth key). Deploy pelo CLI até o Fabio liberar o repo miband-ponte no app da Vercel do GitHub; depois `npx vercel git connect` e push na main publica (docs/novo-projeto.md, passo 3). O site só funciona com o conector rodando no PC (ferramentas/servico.py)."
+  },
+  "banco": {
+    "tipo": "nenhum",
+    "notas": "Nada no servidor: configurações e última mensagem ficam no PC (dados/ do repo) e na pulseira."
+  },
+  "envs": [],
+  "ordem": 14,
+  "destaque": false
+}
