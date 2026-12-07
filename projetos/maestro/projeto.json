@@ -1,0 +1,48 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "maestro",
+  "nome": "Maestro",
+  "frase": {
+    "pt": "Extensão do Chrome: sua música pausa sozinha quando outro áudio começa e volta quando ele acaba.",
+    "en": "Chrome extension: your music pauses on its own when other audio starts and comes back when it ends."
+  },
+  "descricao": {
+    "pt": "Você escolhe uma vez qual é a sua música: uma aba do YouTube, YouTube Music, Spotify Web ou o aplicativo do Spotify do computador. Daí em diante, quando outro áudio começa (uma aula, um vídeo, um áudio do WhatsApp Web), a música abaixa devagar e pausa; quando ele para, ela volta do ponto exato onde estava. Não cai em pegadinha: ignora vídeo mudo, som de notificação e prévia do YouTube, e não devolve a música se foi você quem pausou. Instala em uns 3 minutos, sem saber programar.",
+    "en": "You pick your music once: a YouTube, YouTube Music or Spotify Web tab, or the Spotify desktop app. From then on, when other audio starts (a lecture, a video, a WhatsApp Web voice note), the music fades out and pauses; when it stops, the music resumes right where it was. No false alarms: it ignores muted videos, notification pings and YouTube previews, and won't resume if you were the one who paused. Installs in about 3 minutes, no coding needed."
+  },
+  "destaques": [
+    {
+      "pt": "Controla também o app do Spotify do computador (Windows e Mac), por um ajudante local",
+      "en": "Also controls the Spotify desktop app (Windows and Mac) through a small local helper"
+    },
+    {
+      "pt": "Volta com fade, do ponto exato, e não pausa com vídeo mudo nem notificação",
+      "en": "Resumes with a fade from the exact spot, and ignores muted videos and notifications"
+    },
+    {
+      "pt": "Nenhum dado coletado: tudo roda no seu computador",
+      "en": "No data collected: everything runs on your computer"
+    }
+  ],
+  "tipo": "link",
+  "url": "https://github.com/Fabio-araujo-silva/maestro",
+  "status": "no-ar",
+  "ano": 2026,
+  "stack": ["JavaScript", "Chrome Manifest V3", "Native Messaging", "PowerShell"],
+  "cor": "#8b5cf6",
+  "capa": "capa.webp",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/maestro", "publico": true },
+  "saude": { "url": "https://github.com/Fabio-araujo-silva/maestro" },
+  "pastaLocal": "../maestro",
+  "deploy": {
+    "comandos": ["git push origin main"],
+    "notas": "Extensão do Chrome: não tem site. A vitrine aponta pro repositório, que tem o botão de baixar (releases/latest/download/Maestro.zip) e o guia de instalação. Versão nova = release nova no GitHub. Capa feita de capa-mock.html (popup de verdade, de docs/img)."
+  },
+  "banco": {
+    "tipo": "navegador",
+    "notas": "Preferências no chrome.storage do próprio navegador. Nada vai pra servidor."
+  },
+  "envs": [],
+  "ordem": 10,
+  "destaque": false
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Capa do Maestro na vitrine: extensão não tem site pra fotografar, então
+  mostra o popup de verdade (docs/img do repo maestro) saindo da barra do Chrome.
+  Refazer: npm run capturas -- maestro --url file:///D:/Users/fabio/Desktop/claudinho/fabio-araujo/projetos/maestro/capa-mock.html
+-->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 70% at 80% 0%, #2a1d4d 0%, #110d1c 55%, #0b0a10 100%);
+    font-family: system-ui, "Segoe UI", sans-serif; overflow: hidden;
+  }
+  .barra {
+    height: 46px; background: #1d1b24; border-bottom: 1px solid #2b2934;
+    display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  }
+  .endereco { flex: 1; height: 28px; border-radius: 14px; background: #2a2833; color: #a7a3b5; font-size: 12px; display: flex; align-items: center; padding: 0 12px; }
+  .icone { width: 28px; height: 28px; border-radius: 8px; background: #3a2d66; display: grid; place-items: center; }
+  .icone img { width: 20px; height: 20px; }
+  .popup {
+    position: absolute; top: 54px; right: 12px; width: 330px; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .popup img { display: block; width: 100%; }
+  .legenda { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; color: #cfc8e6; font-size: 15px; line-height: 1.4; }
+  .legenda b { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="barra">
+    <div class="endereco">youtube.com/watch?v=aula-de-calculo</div>
+    <div class="icone"><img src="file:///D:/Users/fabio/Desktop/claudinho/maestro/extensao/icones/icone-48.png" alt="" onerror="this.remove()" /></div>
+  </div>
+  <div class="popup"><img src="file:///D:/Users/fabio/Desktop/claudinho/maestro/docs/img/tela-popup-tocando.png" alt="" /></div>
+  <p class="legenda">Outro áudio começou? <b>A música dá a vez.</b><br />Ele parou? <b>Ela volta sozinha.</b></p>
+</body>
+</html>
