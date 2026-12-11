@@ -10,6 +10,7 @@
  * No fim, se o projeto é do tipo "subdominio", liga o endereço dele.
  */
 import { join } from 'node:path'
+import { texto } from '../nucleo/textos.ts'
 import { amarelo, cinza, lerArgs, negrito, rodar, verde, vermelho } from './lib/cli.ts'
 import { copiarSemIgnorados, escrever, planoDePublicacao, type Passo } from './lib/publicacao.ts'
 import { lerRegistro, RAIZ, relatarProblemas } from './lib/registro.ts'
@@ -31,7 +32,7 @@ if (!p) {
   process.exit(1)
 }
 if (p.deploy?.automatico) {
-  console.log(amarelo(`${p.nome} publica sozinho a cada push (deploy.automatico). Rodando os comandos mesmo assim.`))
+  console.log(amarelo(`${texto(p.nome, 'pt')} publica sozinho a cada push (deploy.automatico). Rodando os comandos mesmo assim.`))
 }
 
 let passos: Passo[]
@@ -42,7 +43,7 @@ try {
   process.exit(1)
 }
 
-console.log(negrito(`\nPublicando ${p.nome} → ${p.urlFinal}\n`))
+console.log(negrito(`\nPublicando ${texto(p.nome, 'pt')} → ${p.urlFinal}\n`))
 for (const [i, passo] of passos.entries()) {
   const n = cinza(`${i + 1}/${passos.length}`)
   switch (passo.tipo) {

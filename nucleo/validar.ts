@@ -81,7 +81,7 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
     if (SLUGS_RESERVADOS.has(o.slug)) erro('slug', `"${o.slug}" é reservado pelo hub`)
     if (pasta && pasta !== o.slug) erro('slug', `precisa ser igual ao nome da pasta ("${pasta}")`)
   }
-  if (typeof o.nome !== 'string' || !o.nome.trim()) erro('nome', 'obrigatório')
+  if (!textoValido(o.nome)) erro('nome', 'obrigatório: "…" ou { "pt": "…", "en": "…" }')
   if (!textoValido(o.frase)) erro('frase', 'texto obrigatório: "…" ou { "pt": "…", "en": "…" }')
   if (!textoValido(o.descricao)) erro('descricao', 'texto obrigatório: "…" ou { "pt": "…", "en": "…" }')
   if (o.destaques !== undefined) {

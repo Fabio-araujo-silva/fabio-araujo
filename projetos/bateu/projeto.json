@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "bateu",
-  "nome": "Bateu!",
+  "nome": { "pt": "Bateu!", "en": "Going Out!" },
   "frase": {
     "pt": "Placar de buraco com barras gigantes e bonequinhos 3D que comemoram cada ponto.",
     "en": "A Buraco card game scoreboard with giant progress bars and 3D characters cheering every point."

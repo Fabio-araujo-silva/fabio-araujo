@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "ofensiva",
-  "nome": "ofensiva",
+  "nome": { "pt": "ofensiva", "en": "streak" },
   "frase": {
     "pt": "Rastreador de hábitos com ofensiva estilo Duolingo e o ano inteiro num mapa de calor.",
     "en": "Habit tracker with Duolingo-style streaks and the whole year in a heatmap."

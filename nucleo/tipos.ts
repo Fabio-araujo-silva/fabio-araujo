@@ -73,7 +73,8 @@ export interface Deploy {
 
 export interface Projeto {
   slug: string
-  nome: string
+  /** nome que aparece na vitrine; pode ter versão em inglês */
+  nome: Texto
   /** uma linha, até ~90 caracteres */
   frase: Texto
   /** um parágrafo */

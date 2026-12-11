@@ -5,6 +5,7 @@
  *    quando o navegador tem e o modo é pleno;
  *  - foco devolvido pro cartão de onde a pessoa veio.
  */
+import { texto } from '../nucleo/textos.ts'
 import type { Idioma } from '../nucleo/tipos.ts'
 import type { ProjetoNaVitrine } from '../nucleo/vitrine.ts'
 import { TEXTOS } from './i18n.ts'
@@ -99,7 +100,7 @@ export function abrirFolha(slug: string, opcoes: { empilhar: boolean; de?: HTMLE
     dialogo.querySelector<HTMLElement>('.folha__texto')?.scrollTo(0, 0)
   }, opcoes.empilhar ? capa : null)
   aberto = slug
-  document.title = `${p.nome} · ${ctx.tituloBase}`
+  document.title = `${texto(p.nome, ctx.idioma())} · ${ctx.tituloBase}`
 }
 
 /** Fecha a folha. Se ela empilhou histórico, volta (o popstate termina o serviço). */
@@ -146,5 +147,5 @@ export function redesenharFolha(): void {
   const p = ctx.projetos.get(aberto)!
   dialogo.innerHTML = renderFolha(p, ctx.idioma()).valor
   pintarStatus(dialogo, ctx.idioma())
-  document.title = `${p.nome} · ${ctx.tituloBase}`
+  document.title = `${texto(p.nome, ctx.idioma())} · ${ctx.tituloBase}`
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "amigo-secreto-2",
-  "nome": "amigo secreto 2",
+  "nome": { "pt": "amigo secreto 2", "en": "Secret Santa 2" },
   "frase": {
     "pt": "Amigo secreto em que ninguém, nem o servidor, consegue descobrir quem tirou quem.",
     "en": "Secret Santa where nobody, not even the server, can find out who drew whom."

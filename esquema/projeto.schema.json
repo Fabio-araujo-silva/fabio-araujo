@@ -28,7 +28,7 @@
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
     },
-    "nome": { "type": "string", "minLength": 1 },
+    "nome": { "$ref": "#/$defs/texto", "description": "Nome na vitrine; { \"pt\", \"en\" } quando muda em inglês." },
     "frase": { "$ref": "#/$defs/texto", "description": "Uma linha, até ~90 caracteres." },
     "descricao": { "$ref": "#/$defs/texto", "description": "Um parágrafo." },
     "destaques": { "type": "array", "items": { "$ref": "#/$defs/texto" }, "description": "O que tem de interessante, em tópicos curtos." },

@@ -25,21 +25,21 @@ function ponto(p: ProjetoNaVitrine, idioma: Idioma): Html {
 
 function capa(p: ProjetoNaVitrine, idioma: Idioma, classe: string, carregar: 'lazy' | 'eager' = 'lazy'): Html {
   if (!p.capa) {
-    return html`<div class="${classe} ${classe}--vazia" aria-hidden="true"><span>${p.nome.slice(0, 1)}</span></div>`
+    return html`<div class="${classe} ${classe}--vazia" aria-hidden="true"><span>${texto(p.nome, idioma).slice(0, 1)}</span></div>`
   }
   return html`<div class="${classe}">
-    <img src="${p.capa}" alt="${TEXTOS[idioma].telaDe(p.nome)}" width="${CAPA_L}" height="${CAPA_A}" loading="${carregar}" decoding="async" />
+    <img src="${p.capa}" alt="${TEXTOS[idioma].telaDe(texto(p.nome, idioma))}" width="${CAPA_L}" height="${CAPA_A}" loading="${carregar}" decoding="async" />
   </div>`
 }
 
 export function cartao(p: ProjetoNaVitrine, idioma: Idioma, i: number): Html {
   const t = TEXTOS[idioma]
   return html`<article class="cartao${p.destaque ? ' cartao--grande' : ''}" data-slug="${p.slug}" data-i="${i}">
-    <a class="cartao__link" href="/${p.slug}" aria-label="${t.detalhesDe(p.nome)}"></a>
+    <a class="cartao__link" href="/${p.slug}" aria-label="${t.detalhesDe(texto(p.nome, idioma))}"></a>
     <span class="cartao__seta" aria-hidden="true">${icone.saida(16)}</span>
     <div class="cartao__texto">
       <div class="cartao__topo">${selo(p, idioma)}<span class="cartao__ano">${p.ano}</span></div>
-      <h3 class="cartao__nome">${p.nome}</h3>
+      <h3 class="cartao__nome">${texto(p.nome, idioma)}</h3>
       <p class="cartao__frase">${texto(p.frase, idioma)}</p>
       <span class="endereco">${ponto(p, idioma)}<span class="endereco__host">${p.host}</span><span class="endereco__estado" data-aviso="${p.slug}"></span></span>
     </div>
@@ -112,7 +112,7 @@ export function folha(p: ProjetoNaVitrine, idioma: Idioma): Html {
     <div class="folha__conteudo">
       <div class="folha__texto">
       <div class="folha__topo">${selo(p, idioma)}<span class="cartao__ano">${p.ano}</span></div>
-      <h2 class="folha__nome" id="folha-nome">${p.nome}</h2>
+      <h2 class="folha__nome" id="folha-nome">${texto(p.nome, idioma)}</h2>
       <p class="folha__frase">${texto(p.frase, idioma)}</p>
       <p class="folha__descricao">${texto(p.descricao, idioma)}</p>
       ${p.destaques.length > 0 &&

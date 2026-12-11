@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "hsk-simulados",
-  "nome": "HSK Simulados",
+  "nome": { "pt": "HSK Simulados", "en": "HSK Mock Exams" },
   "frase": {
     "pt": "Simulados do HSK 1–3 e HSKK feitos só com provas oficiais, áudio original sincronizado.",
     "en": "HSK 1–3 and HSKK mock exams built only from real past papers, with the original audio synced."

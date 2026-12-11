@@ -1,4 +1,5 @@
 import { hostDe, urlDoProjeto } from './enderecos.ts'
+import { texto } from './textos.ts'
 import type { HubConfig, Projeto, ProjetoResolvido } from './tipos.ts'
 
 /** Calcula o endereço final de cada projeto e põe na ordem da vitrine. */
@@ -8,5 +9,5 @@ export function resolverProjetos(projetos: Projeto[], hub: Pick<HubConfig, 'subd
       const urlFinal = urlDoProjeto(p, hub)
       return { ...p, urlFinal, host: hostDe(urlFinal) }
     })
-    .sort((a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome, 'pt-BR'))
+    .sort((a, b) => a.ordem - b.ordem || texto(a.nome, 'pt').localeCompare(texto(b.nome, 'pt'), 'pt-BR'))
 }

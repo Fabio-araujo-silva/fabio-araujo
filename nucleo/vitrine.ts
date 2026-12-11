@@ -3,7 +3,7 @@ import type { Status, Texto, TipoDeProjeto } from './tipos.ts'
 
 export interface ProjetoNaVitrine {
   slug: string
-  nome: string
+  nome: Texto
   frase: Texto
   descricao: Texto
   destaques: Texto[]

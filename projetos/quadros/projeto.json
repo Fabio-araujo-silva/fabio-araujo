@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "quadros",
-  "nome": "Simulador da parede",
+  "nome": { "pt": "Simulador da parede", "en": "Wall Simulator" },
   "frase": {
     "pt": "Seus quadros na foto da sua parede, em tamanho real, antes de mandar imprimir.",
     "en": "Your posters on a photo of your own wall, at real size, before you print them."

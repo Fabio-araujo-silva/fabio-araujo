@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "passinho",
-  "nome": "passinho.",
+  "nome": { "pt": "passinho.", "en": "steps." },
   "frase": {
     "pt": "Jogo de dança que aprende a coreografia de qualquer vídeo e te dá nota pela webcam.",
     "en": "A dance game that learns the choreography from any video and scores you through the webcam."

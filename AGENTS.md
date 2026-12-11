@@ -65,7 +65,7 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
 1. `npm run novo -- <slug> --nome "Nome" --sub <rotulo> --pasta ../<pasta-do-codigo>`
    cria `projetos/<slug>/projeto.json` a partir do modelo.
 2. Preencha **frase**, **descricao**, **destaques**, **stack**, **cor**, **status**.
-   Textos aceitam `"…"` ou `{ "pt": "…", "en": "…" }` (a vitrine é bilíngue).
+   Textos (o **nome** também) aceitam `"…"` ou `{ "pt": "…", "en": "…" }` (a vitrine é bilíngue).
 3. **Push na main publica sozinho (regra universal pra projeto novo).** Ligue
    o projeto da Vercel ao repo do GitHub (`npx vercel git connect …`; antes, o
    Fabio libera o repo no app da Vercel do GitHub), ponha o build no

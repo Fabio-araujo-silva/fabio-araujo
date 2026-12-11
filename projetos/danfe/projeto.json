@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "danfe",
-  "nome": "DANFE",
+  "nome": { "pt": "DANFE", "en": "Split the Tab" },
   "frase": {
     "pt": "Racha a conta do boteco: foto da comanda, cada um no que consumiu, Pix no zap.",
     "en": "Splits the bar tab: snap the bill, tap who had what, Pix charges over WhatsApp."

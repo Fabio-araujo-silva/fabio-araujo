@@ -77,6 +77,17 @@ describe('folha', () => {
   })
 })
 
+describe('nome bilíngue', () => {
+  const p = projeto('ofensiva', { nome: { pt: 'ofensiva', en: 'streak' } })
+  it('cartão e folha mostram o nome da língua pedida', () => {
+    const d: DadosDaVitrine = { ...dados, projetos: [p] }
+    expect(pagina(d, 'pt').valor).toContain('<h3 class="cartao__nome">ofensiva</h3>')
+    expect(pagina(d, 'en').valor).toContain('<h3 class="cartao__nome">streak</h3>')
+    expect(folha(p, 'en').valor).toContain('id="folha-nome">streak</h2>')
+    expect(folha(p, 'pt').valor).toContain('id="folha-nome">ofensiva</h2>')
+  })
+})
+
 describe('descricaoPagina', () => {
   it('nome que termina em ponto (passinho.) não vira ponto dobrado', async () => {
     const { TEXTOS } = await import('../src/i18n.ts')

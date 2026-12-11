@@ -75,7 +75,7 @@ function pessoa(d: DadosDaVitrine) {
 function app(p: ProjetoNaVitrine, d: DadosDaVitrine) {
   return {
     '@type': 'WebApplication',
-    name: p.nome,
+    name: texto(p.nome, 'pt'),
     description: texto(p.descricao, 'pt'),
     url: p.url,
     applicationCategory: 'WebApplication',
@@ -100,7 +100,7 @@ export function llmsTxt(d: DadosDaVitrine): string {
   const linhas = [
     `# ${d.hub.nome}`,
     '',
-    `> ${TEXTOS.pt.descricaoPagina(d.projetos.map((p) => p.nome).join(', '))}`,
+    `> ${TEXTOS.pt.descricaoPagina(d.projetos.map((p) => texto(p.nome, 'pt')).join(', '))}`,
     '',
     'Cada projeto abaixo está no ar no próprio endereço.',
     '',
@@ -108,7 +108,7 @@ export function llmsTxt(d: DadosDaVitrine): string {
     '',
     ...d.projetos.map(
       (p) =>
-        `- [${p.nome}](${p.url}): ${texto(p.frase, 'pt')} Feito com ${p.stack.join(', ')}.${p.repo ? ` Código: ${p.repo}` : ''}`,
+        `- [${texto(p.nome, 'pt')}](${p.url}): ${texto(p.frase, 'pt')} Feito com ${p.stack.join(', ')}.${p.repo ? ` Código: ${p.repo}` : ''}`,
     ),
     '',
     '## Contato',
@@ -126,7 +126,7 @@ function principal() {
   const modelo = readFileSync(join(DIST, 'index.html'), 'utf8')
   const corpo = pagina(dados, 'pt').valor
   const t = TEXTOS.pt
-  const nomes = dados.projetos.map((p) => p.nome).join(', ')
+  const nomes = dados.projetos.map((p) => texto(p.nome, 'pt')).join(', ')
   const og = `${dados.hub.url}/og.png`
 
   const raiz = preencher(
@@ -150,7 +150,7 @@ function principal() {
     const html = preencher(
       modelo,
       montarCabeca({
-        titulo: `${p.nome} · ${dados.hub.nome}`,
+        titulo: `${texto(p.nome, 'pt')} · ${dados.hub.nome}`,
         descricao: texto(p.frase, 'pt'),
         url: `${dados.hub.url}/${p.slug}`,
         imagem: p.capa ? `${dados.hub.url}${p.capa}` : og,

@@ -1,7 +1,7 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "mybandecopal",
-  "nome": "mybandecopal",
+  "nome": { "pt": "mybandecopal", "en": "mytraypal" },
   "frase": {
     "pt": "O cardápio do bandejão da USP já com calorias e macros da bandeja.",
     "en": "The USP cafeteria menu with the calories and macros of your tray already worked out."
