@@ -117,8 +117,10 @@ identificador da pessoa é o `sub`. Tudo em [docs/login.md](docs/login.md).
 - **Commits só em nome do Fabio.** Nunca `Co-Authored-By`, "Generated with",
   nem qualquer marca de IA em commit ou PR. Um commit por mudança, em
   português, direto na `main`, nada de rajada de commits no mesmo segundo.
-- **Não substituir o endereço do hsk-simulados.** Ele é `tipo: "link"`: a
-  vitrine só aponta. Ele tem usuários e login Google amarrado ao endereço.
+- **hsk-simulados mora em `hsk-fabio-araujo.vercel.app`** (desde 13/12/2026;
+  o antigo `hsk-simulados.vercel.app` foi removido a pedido do Fabio). O login
+  é do Supabase: trocar esse endereço exige trocar a Site URL e as Redirect
+  URLs lá, senão o "Entrar com Google" quebra.
 - **Nunca valores de segredo** aqui: só nomes de variáveis. Nem caminhos de
   painel de admin, nem refs internas.
 - Na tela da vitrine, **não usar as palavras "portfólio" nem "deploy"**.

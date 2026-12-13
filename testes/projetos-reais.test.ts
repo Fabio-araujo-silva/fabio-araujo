@@ -12,10 +12,10 @@ describe('projetos/ deste repositório', () => {
     expect(Object.fromEntries(problemas)).toEqual({})
   })
 
-  it('o hsk-simulados continua só como link, no endereço dele', () => {
+  it('o hsk-simulados fica no subdomínio hsk', () => {
     const hsk = projetos.find((p) => p.slug === 'hsk-simulados')!
-    expect(hsk.tipo).toBe('link')
-    expect(hsk.urlFinal).toBe('https://hsk-simulados.vercel.app')
+    expect(hsk.tipo).toBe('subdominio')
+    expect(hsk.urlFinal).toBe('https://hsk-fabio-araujo.vercel.app')
   })
 
   it('todo subdomínio segue o modelo do hub', () => {

@@ -15,28 +15,28 @@
     { "pt": "Texto do áudio alinhado a 98,7–100% dos caracteres", "en": "Audio transcript aligned to 98.7–100% of characters" },
     { "pt": "Login com Google e progresso na nuvem (Supabase)", "en": "Google sign-in and cloud progress (Supabase)" }
   ],
-  "tipo": "link",
-  "url": "https://hsk-simulados.vercel.app",
+  "tipo": "subdominio",
+  "subdominio": "hsk",
   "status": "no-ar",
   "ano": 2026,
   "stack": ["TypeScript", "React", "Supabase", "Python", "ElevenLabs"],
   "cor": "#e5484d",
   "capa": "capa.webp",
   "repo": { "url": "https://github.com/Fabio-araujo-silva/hsk-simulados", "publico": true },
-  "saude": { "url": "https://hsk-simulados.vercel.app" },
+  "saude": { "url": "https://hsk-fabio-araujo.vercel.app" },
   "vercel": { "projeto": "hsk-simulados" },
   "pastaLocal": "../hsk3-simulados",
   "deploy": {
     "comandos": ["git push origin main"],
     "automatico": true,
-    "notas": "NÃO trocar o endereço nem criar subdomínio: o site tem usuários e login Google amarrado a hsk-simulados.vercel.app. A vitrine só aponta pra ele. A pasta progresso/ e a porta 5180 são do dono (estudo real): nunca usar em teste."
+    "notas": "Desde 13/12/2026 o único endereço é hsk-fabio-araujo.vercel.app: o antigo hsk-simulados.vercel.app foi removido do projeto a pedido do dono (o progresso sem conta que ficava no navegador naquele endereço se perdeu; o da nuvem não). Ele precisa estar como Site URL e nas Redirect URLs do Supabase (Authentication → URL Configuration). A pasta progresso/ e a porta 5180 são do dono (estudo real): nunca usar em teste."
   },
   "banco": {
     "tipo": "supabase",
     "provedor": "supabase",
     "recurso": "hsk-simulados",
     "env": "VITE_SUPABASE_URL",
-    "notas": "Login com Google; tabela admins; migrações em supabase/. A chave anon vai no front (VITE_SUPABASE_ANON_KEY)."
+    "notas": "Login com Google; tabela admins; migrações em supabase/. A chave anon vai no front (VITE_SUPABASE_ANON_KEY). Plano grátis: o Supabase PAUSA o projeto depois de 7 dias sem acesso e o login para de funcionar (o endereço do projeto some do DNS); volta em Resume project no painel, com os dados intactos."
   },
   "envs": [
     { "nome": "VITE_SUPABASE_URL", "segredo": false, "obrigatoria": true, "descricao": "URL do projeto Supabase." },
