@@ -22,6 +22,7 @@
   "ano": 2026,
   "stack": ["JavaScript", "Node", "Postgres", "Claude API", "Vercel Cron", "Google login"],
   "cor": "#2f7df6",
+  "capa": "capa.webp",
   "repo": { "url": "https://github.com/Fabio-araujo-silva/lupa", "publico": true },
   "saude": { "url": "https://lupa-fabio-araujo.vercel.app/api/saude" },
   "vercel": { "projeto": "lupa" },
