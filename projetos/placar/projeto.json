@@ -1,0 +1,55 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "placar",
+  "nome": "Pontusca",
+  "frase": {
+    "pt": "Placar ao vivo de jogos universitários: lance a lance, de 42 modalidades.",
+    "en": "Live scoreboard for college sports: play by play, across 42 sports."
+  },
+  "descricao": {
+    "pt": "O mesário marca cada lance no celular, na beira da quadra, e a torcida vê o placar mudar em segundos, com o lance a lance, a classificação das atléticas e o quadro de medalhas. A organização monta o torneio, escala quem opera cada jogo e acompanha tudo num painel. O placar nunca é digitado: ele é sempre a soma dos lances, então desfazer um erro é só anular o lance. Abra com ?sandbox=1 no endereço pra ver um dia inteiro de jogos sendo disputado por um simulador.",
+    "en": "The scorekeeper logs every play on a phone by the court, and fans watch the score change within seconds, with the play by play, the standings and the medal table. Organizers set up the tournament, assign who runs each game and follow everything on a dashboard. The score is never typed in: it is always the sum of the plays, so fixing a mistake just means voiding a play. Add ?sandbox=1 to the address to watch a full day of games played by a simulator."
+  },
+  "destaques": [
+    { "pt": "Um motor de regras pra 42 modalidades: sets, tempo corrido, ranking, tênis, beisebol", "en": "One rules engine for 42 sports: sets, timed periods, rankings, tennis, baseball" },
+    { "pt": "Mesário sem internet continua marcando; os lances sobem depois sem duplicar", "en": "Scorekeepers keep logging offline; plays sync later without duplicates" },
+    { "pt": "O mesmo código roda com WebSocket num servidor ou sem servidor nenhum, com Postgres", "en": "The same code runs over WebSocket on a server or fully serverless on Postgres" },
+    { "pt": "Vários processos no mesmo jogo: cada lance entra em fila, nenhum se perde", "en": "Many processes on the same game: every play is queued, none is lost" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "placar",
+  "outrasUrls": ["https://pontusca.vercel.app"],
+  "apelidos": ["pontusca"],
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["TypeScript", "React", "NestJS", "Prisma", "Postgres"],
+  "cor": "#FF8A15",
+  "capa": "capa.webp",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/pontusca", "publico": true },
+  "saude": { "url": "https://placar-fabio-araujo.vercel.app/api/saude" },
+  "vercel": { "projeto": "pontusca" },
+  "pastaLocal": "../pontusca",
+  "deploy": {
+    "comandos": ["npm run build:vercel", "npx vercel deploy --prebuilt --prod --yes"],
+    "automatico": false,
+    "notas": "PENDENTE: ligar o projeto da Vercel ao GitHub (liberar o repo pontusca no app da Vercel e rodar npx vercel git connect, ver docs/novo-projeto.md passo 3); depois trocar comandos pra git push origin main e automatico pra true. O vercel.json do repo já está pronto pra isso. Até lá publica à mão: build:vercel monta .vercel/output (front estático + a API Nest inteira numa função, Build Output API). Sem DATABASE_URL no ambiente o build só empacota; se o schema do Prisma mudou, rode antes npx vercel env pull e exporte DATABASE_URL e DATABASE_URL_UNPOOLED pra ele aplicar as tabelas. Como o app funciona em função está em docs/vercel.md do repo."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "pontusca-db",
+    "env": "DATABASE_URL",
+    "notas": "Neon pela integração da Vercel, região sa-east-1 (a função roda em gru1). Local e Docker usam SQLite; o schema do Prisma é o mesmo e a versão Postgres é gerada no build. Tabelas aplicadas com prisma db push no build de produção."
+  },
+  "envs": [
+    { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon) com pooler. Posta pela integração." },
+    { "nome": "DATABASE_URL_UNPOOLED", "segredo": true, "obrigatoria": true, "descricao": "Conexão direta, usada só pra aplicar as tabelas no build. Posta pela integração." },
+    { "nome": "JWT_SECRET", "segredo": true, "obrigatoria": true, "descricao": "Assina o login de mesários e organização." },
+    { "nome": "ADMIN_EMAIL", "segredo": false, "obrigatoria": true, "descricao": "E-mail do primeiro administrador, criado só se não houver nenhum." },
+    { "nome": "ADMIN_PASSWORD", "segredo": true, "obrigatoria": true, "descricao": "Senha do primeiro administrador." },
+    { "nome": "SANDBOX_AUTOSTART", "segredo": false, "obrigatoria": false, "descricao": "\"1\" = a demonstração se gera e joga sozinha quando alguém abre com ?sandbox=1." },
+    { "nome": "FUNCTION_REGION", "segredo": false, "obrigatoria": false, "descricao": "Região da função; sem ela, gru1 (a mesma do banco)." }
+  ],
+  "ordem": 16,
+  "destaque": false
+}

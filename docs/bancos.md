@@ -49,6 +49,7 @@ Pra testar sem a nuvem: PGlite (Postgres em WebAssembly) servido por socket com
 | --- | --- | --- | --- |
 | DANFE (repo `saideira`) | Postgres | Neon `saideira-db` | `DATABASE_URL` |
 | amigo secreto 2 (repo `ninguem-sabe`) | Postgres | Neon `ninguem-sabe-db` | `DATABASE_URL` |
+| Pontusca (repo `pontusca`) | Postgres | Neon `pontusca-db` | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` |
 | hsk-simulados | Supabase | projeto `hsk-simulados` | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 | mybandecopal | Redis | Upstash (integração) | `KV_REST_API_URL`, `KV_REST_API_TOKEN` |
 | passinho | navegador | IndexedDB | — |
