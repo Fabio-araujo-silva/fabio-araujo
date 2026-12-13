@@ -1,0 +1,51 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "lupa",
+  "nome": "Lupa",
+  "frase": {
+    "pt": "As ofertas dos mercados de São Carlos conferidas contra o histórico de preço: desconto de verdade, \"de\" inflado ou embalagem que encolheu.",
+    "en": "São Carlos supermarket deals checked against price history: a real discount, an inflated \"was\" price or a shrinking package."
+  },
+  "descricao": {
+    "pt": "Todo dia a Lupa visita o Savegnago, o Atacadão e o Tenda, guarda o preço de uns 27 mil produtos e julga cada oferta pelo histórico: baixou de verdade, o preço \"de\" foi inflado, é o preço de sempre no cartaz ou a embalagem encolheu e o quilo subiu (reduflação). Pelo código de barras ela também mostra quando o mesmo produto sai mais barato em outro mercado da cidade. A busca entende o que a pessoa quis dizer: \"nescal\" traz Nescau primeiro e depois os outros achocolatados, \"bombril\" traz lã de aço, \"coisa pra fazer brigadeiro\" monta a lista dos ingredientes. A tela é de vidro líquido feito à mão e roda a 60 quadros por segundo até em PC sem placa de vídeo.",
+    "en": "Every day Lupa visits three supermarkets (Savegnago, Atacadão and Tenda), stores the price of about 27 thousand products and judges each deal by its history: a real drop, an inflated \"was\" price, the usual price on a sale sign, or a package that shrank while the price per kilo went up (shrinkflation). Matching barcodes, it also shows when the same product is cheaper at another store in town. Search understands what people mean: \"nescal\" brings Nescau first and then other chocolate drink mixes, \"bombril\" brings steel wool, \"stuff to make brigadeiro\" builds the ingredient list. The interface is hand-made liquid glass and runs at 60 frames per second even on a PC without a graphics card."
+  },
+  "destaques": [
+    { "pt": "Veredito de cada oferta pelo histórico guardado no próprio banco, com reduflação pelo preço por quilo", "en": "A verdict on every deal from the price history in its own database, with shrinkflation caught by price per kilo" },
+    { "pt": "Busca com o Claude que entende marca, tipo e categoria; buscas já feitas saem do banco, de graça", "en": "Claude-powered search that understands brand, type and category; past searches come from the database for free" },
+    { "pt": "Coleta diária na Vercel em pedaços de 4 minutos que continuam de onde pararam", "en": "Daily collection on Vercel in 4-minute pieces that resume where they stopped" },
+    { "pt": "Vidro líquido adaptado de dois designers, com lista em janela para manter 60 fps sem GPU", "en": "Liquid glass adapted from two designers, with a windowed list to keep 60 fps without a GPU" }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "lupa",
+  "status": "beta",
+  "ano": 2026,
+  "stack": ["JavaScript", "Node", "Postgres", "Claude API", "Vercel Cron", "Google login"],
+  "cor": "#2f7df6",
+  "repo": { "url": "https://github.com/Fabio-araujo-silva/lupa", "publico": true },
+  "saude": { "url": "https://lupa-fabio-araujo.vercel.app/api/saude" },
+  "vercel": { "projeto": "lupa" },
+  "pastaLocal": "../lupa",
+  "deploy": {
+    "comandos": ["git push origin main"],
+    "automatico": true,
+    "notas": "vercel.json do repo: web/ estática + funções em gru1 (api/[...rota].js e api/cron/coletar.js, 300 s) + agendador da coleta às 06:05 e 11:35 de Brasília. Enquanto o repo não estiver liberado no app da Vercel do GitHub, publicar com `npx vercel deploy --prod --yes --scope fabio-410b` dentro da pasta. No PC: iniciar.bat (porta 4141, Postgres embutido em dados/pg, sem login)."
+  },
+  "banco": {
+    "tipo": "postgres",
+    "provedor": "neon",
+    "recurso": "lupa-db",
+    "env": "DATABASE_URL",
+    "notas": "Região sa-east-1 (São Paulo), perto da função. Tabelas criadas sozinhas com trava (src/banco.js). Dados iniciais copiados do SQLite do PC por scripts/migrar-sqlite.js."
+  },
+  "envs": [
+    { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon), posto pela integração." },
+    { "nome": "CRON_SECRET", "segredo": true, "obrigatoria": true, "descricao": "Segredo que o agendador da Vercel manda para /api/cron/coletar (e que a coleta usa para chamar o próximo pedaço)." },
+    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Claude: interpreta as buscas novas. Sem ela, a busca funciona no modo simples." },
+    { "nome": "LUPA_ADMINS", "segredo": false, "obrigatoria": false, "descricao": "E-mails do dono (trocam loja e mandam coletar; IA sem limite), separados por vírgula." },
+    { "nome": "LUPA_IA_LIMITE", "segredo": false, "obrigatoria": false, "descricao": "Buscas novas com IA por pessoa por dia (padrão 20)." }
+  ],
+  "login": true,
+  "ordem": 18,
+  "destaque": false
+}
