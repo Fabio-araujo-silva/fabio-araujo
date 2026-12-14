@@ -28,10 +28,13 @@ for (const c of CHAVES_UNIVERSAIS) {
 
 if (!opcoes.has('aplicar')) process.exit(0)
 
-const alvo = projetos.filter((p) => chavesDoProjeto(p).length && (!soltos.length || soltos.includes(p.slug)))
-const desconhecidos = soltos.filter((s) => !projetos.some((p) => p.slug === s))
+// `--aplicar lupa` chega como opção com valor (aplicar=lupa): esse valor também é um slug
+const aplicar = opcoes.get('aplicar')
+const slugs = typeof aplicar === 'string' ? [aplicar, ...soltos] : soltos
+const alvo = projetos.filter((p) => chavesDoProjeto(p).length && (!slugs.length || slugs.includes(p.slug)))
+const desconhecidos = slugs.filter((s) => !projetos.some((p) => p.slug === s))
 if (desconhecidos.length) console.log(amarelo(`  ! sem manifesto: ${desconhecidos.join(', ')}`))
-const semUso = soltos.filter((s) => projetos.some((p) => p.slug === s && !chavesDoProjeto(p).length))
+const semUso = slugs.filter((s) => projetos.some((p) => p.slug === s && !chavesDoProjeto(p).length))
 if (semUso.length) console.log(amarelo(`  ! não lista chave universal em envs: ${semUso.join(', ')}`))
 
 let falhas = 0
