@@ -40,6 +40,8 @@
   },
   "envs": [
     { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon), posto pela integração." },
+    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Chave universal da Claude: o Claudinho e o horóscopo com IA, só nas contas de OFENSIVA_CLAUDINHO_IA." },
+    { "nome": "OFENSIVA_CLAUDINHO_IA", "segredo": false, "obrigatoria": false, "descricao": "E-mails com o Claudinho pela Claude, separados por vírgula (padrão: os admins). Os outros usam frases prontas." },
     { "nome": "OFENSIVA_ADMINS", "segredo": false, "obrigatoria": false, "descricao": "E-mails que veem o /admin, separados por vírgula (padrão araujo.fabio@usp.br)." }
   ],
   "login": true,
