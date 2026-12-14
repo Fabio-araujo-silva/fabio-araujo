@@ -42,7 +42,8 @@
   "envs": [
     { "nome": "DATABASE_URL", "segredo": true, "obrigatoria": true, "descricao": "Postgres (Neon), posto pela integração." },
     { "nome": "CRON_SECRET", "segredo": true, "obrigatoria": true, "descricao": "Segredo que o agendador da Vercel manda para /api/cron/coletar (e que a coleta usa para chamar o próximo pedaço)." },
-    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Claude: interpreta as buscas novas. Sem ela, a busca funciona no modo simples." },
+    { "nome": "ANTHROPIC_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "Claude (chave universal): interpreta as buscas novas e os pedidos do agente do carrinho. Sem ela, a busca funciona no modo simples." },
+    { "nome": "ELEVENLABS_API_KEY", "segredo": true, "obrigatoria": false, "descricao": "ElevenLabs (chave universal): transcreve ao vivo o pedido falado ao agente. Sem ela, o microfone usa o reconhecimento do navegador." },
     { "nome": "LUPA_ADMINS", "segredo": false, "obrigatoria": false, "descricao": "E-mails do dono (trocam loja e mandam coletar; IA sem limite), separados por vírgula." },
     { "nome": "LUPA_IA_LIMITE", "segredo": false, "obrigatoria": false, "descricao": "Buscas novas com IA por pessoa por dia (padrão 20)." }
   ],
