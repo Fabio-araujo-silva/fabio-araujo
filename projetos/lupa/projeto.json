@@ -30,7 +30,7 @@
   "deploy": {
     "comandos": ["git push origin main"],
     "automatico": true,
-    "notas": "vercel.json do repo: web/ estática + funções em gru1 (api/[...rota].js e api/cron/coletar.js, 300 s) + agendador da coleta às 06:05 e 11:35 de Brasília. Enquanto o repo não estiver liberado no app da Vercel do GitHub, publicar com `npx vercel deploy --prod --yes --scope fabio-410b` dentro da pasta. No PC: iniciar.bat (porta 4141, Postgres embutido em dados/pg, sem login)."
+    "notas": "vercel.json do repo: web/ estática + funções em gru1 (api/[...rota].js e api/cron/coletar.js, 300 s) + agendador da coleta às 06:05 e 11:35 de Brasília. Repo ligado ao app da Vercel do GitHub desde 14/12/2026: push na main publica sozinho. No PC: iniciar.bat (porta 4141, Postgres embutido em dados/pg, sem login)."
   },
   "banco": {
     "tipo": "postgres",
