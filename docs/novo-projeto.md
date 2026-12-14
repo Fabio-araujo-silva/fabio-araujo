@@ -114,6 +114,19 @@ Veja [bancos.md](bancos.md). No manifesto vai só a descrição:
 
 Nunca escreva o VALOR de uma variável aqui.
 
+### Chaves universais (Claude e ElevenLabs)
+
+Projeto que usa IA ou voz **não ganha chave própria**: existem duas chaves universais, uma do Claude
+(`ANTHROPIC_API_KEY`) e uma da ElevenLabs (`ELEVENLABS_API_KEY`), guardadas só no PC em `.env.chaves`
+(raiz deste repositório, fora do git). Para usar:
+
+1. liste o nome em `envs` no manifesto (`"segredo": true`);
+2. `npm run chaves -- --aplicar <slug>`: grava na Vercel (produção e preview, como segredo) e no `.env` da pasta local;
+3. um push na main faz o deploy já com a chave.
+
+`npm run chaves` sozinho mostra quais projetos usam cada uma. Trocar uma chave = editar `.env.chaves`
+e rodar `npm run chaves -- --aplicar` (sem slug, aplica em todos os que a listam).
+
 ## 5. Publicar e ligar o endereço
 
 ```bash

@@ -85,6 +85,7 @@ function principal() {
   console.log(`\n${negrito('Agora:')}`)
   console.log(`  1. preencha frase, descricao, destaques, stack, cor, status ${cinza('(textos em pt/en)')}`)
   console.log(`  2. diga como publica (deploy) e qual banco usa ${cinza('(docs/bancos.md)')}`)
+  console.log(`     IA ou voz? liste ANTHROPIC_API_KEY / ELEVENLABS_API_KEY em envs e rode npm run chaves -- --aplicar ${slug} ${cinza('(chaves universais)')}`)
   console.log(`  3. npm run validar → npm run publicar-projeto ${slug} → npm run capturas -- ${slug}`)
   console.log(`  4. npm run publicar ${cinza('(a vitrine passa a mostrar o projeto)')}`)
 }

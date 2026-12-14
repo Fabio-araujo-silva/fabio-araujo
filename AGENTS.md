@@ -132,6 +132,11 @@ identificador da pessoa é o `sub`. Tudo em [docs/login.md](docs/login.md).
   Trocar esses quebra produção e links; não troque sem o Fabio pedir.
 - **Todo projeto novo publica a cada push na `main`** (Vercel ligada ao GitHub,
   `deploy.automatico: true`). Não entregar projeto novo com deploy à mão.
+- **Chaves universais de IA e voz.** Claude (`ANTHROPIC_API_KEY`) e ElevenLabs
+  (`ELEVENLABS_API_KEY`) são UMA chave de cada para todos os projetos. Os valores
+  ficam só no PC, em `.env.chaves` (raiz, fora do git). Projeto que precisa de
+  IA ou de voz lista o nome em `envs` e roda `npm run chaves -- --aplicar <slug>`
+  (grava na Vercel e no `.env` local). Nunca criar ou pedir chave própria por projeto.
 - Nada de recurso pago/novo na nuvem (banco, GPU, domínio) sem ele autorizar.
 - Responder o Fabio sempre em **português do Brasil**.
 
