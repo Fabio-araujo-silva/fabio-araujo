@@ -22,6 +22,7 @@
     "capturas": "node scripts/capturas.ts",
     "og": "node scripts/og.ts",
     "login:chave": "node scripts/login-chave.ts",
+    "chaves": "node scripts/chaves.ts",
     "publicar": "node scripts/publicar.ts",
     "build:vercel": "node scripts/publicar.ts --so-build",
     "publicar-projeto": "node scripts/publicar-projeto.ts"
