@@ -1,0 +1,108 @@
+{
+  "$schema": "../../esquema/projeto.schema.json",
+  "slug": "sarau",
+  "nome": "Sarau",
+  "frase": {
+    "pt": "Seu EPUB ou PDF vira audiolivro com elenco: o Claude separa quem fala e a ElevenLabs dá uma voz a cada personagem.",
+    "en": "Your EPUB or PDF becomes a full-cast audiobook: Claude works out who is speaking and ElevenLabs gives each character a voice."
+  },
+  "descricao": {
+    "pt": "O Sarau lê o livro capítulo por capítulo, como um leitor de audiolivro, mas com elenco. O Claude lê o capítulo inteiro, decide quem diz cada fala (inclusive quando o autor não escreve \"disse fulano\"), descobre o gênero e a idade de cada personagem, escolhe a entonação de cada trecho e marca onde cabe um efeito sonoro. Cada personagem ganha uma voz do catálogo que a pessoa montou nos ajustes, em ordem de prioridade ou sorteada, e o narrador fica com a voz escolhida. A ElevenLabs gera o diálogo com o tempo de cada palavra, e o texto acompanha o áudio com a palavra da vez sublinhada. Converte um capítulo por vez, mostra o custo antes e guarda o áudio no aparelho, pra não gastar crédito duas vezes. Cada pessoa entra com o Google e usa a própria chave da ElevenLabs.",
+    "en": "Sarau reads the book chapter by chapter, like an audiobook reader, but with a cast. Claude reads the whole chapter, decides who says each line (even when the author never writes \"she said\"), works out each character's gender and age, picks the delivery for every passage and marks where a sound effect fits. Each character gets a voice from the catalog the person set up, by priority or at random, and the narrator keeps the chosen voice. ElevenLabs generates the dialogue with per-word timing, and the text follows the audio with the current word underlined. It converts one chapter at a time, shows the cost first and keeps the audio on the device so no credit is spent twice. Everyone signs in with Google and uses their own ElevenLabs key."
+  },
+  "destaques": [
+    {
+      "pt": "Atribuição de falas pelo Claude com elenco de N personagens, gênero, idade e entonação por trecho",
+      "en": "Claude attributes dialogue across any number of characters, with gender, age and delivery for each passage"
+    },
+    {
+      "pt": "Palavra da vez sublinhada no texto pelo tempo de cada caractere que a ElevenLabs devolve",
+      "en": "Current word underlined in the text using the per-character timing ElevenLabs returns"
+    },
+    {
+      "pt": "Um capítulo por vez, custo estimado antes e áudio guardado no aparelho (IndexedDB)",
+      "en": "One chapter at a time, cost estimated up front and audio stored on the device (IndexedDB)"
+    },
+    {
+      "pt": "Efeitos sonoros opcionais e nove sons de fundo sintetizados no navegador",
+      "en": "Optional sound effects and nine background ambiences synthesized in the browser"
+    }
+  ],
+  "tipo": "subdominio",
+  "subdominio": "sarau",
+  "status": "beta",
+  "ano": 2026,
+  "stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Claude API",
+    "ElevenLabs",
+    "Google login"
+  ],
+  "cor": "#e8e8ea",
+  "capa": "capa.webp",
+  "repo": {
+    "url": "https://github.com/Fabio-araujo-silva/sarau",
+    "publico": false
+  },
+  "vercel": {
+    "projeto": "sarau"
+  },
+  "pastaLocal": "../sarau",
+  "deploy": {
+    "comandos": [
+      "npx vercel --prod --yes --scope fabio-410b"
+    ],
+    "automatico": false,
+    "notas": "vercel.json do repo: Vite em dist/ + funções em api/ (roteiro 300 s) na região gru1. Enquanto o app da Vercel não tiver acesso ao repo (privado) no GitHub, publica com npx vercel --prod --scope fabio-410b na pasta do projeto; depois de liberar, git connect e push na main publica sozinho. No PC: npm run dev (porta 4646, SARAU_LOCAL=1 entra sem login, Postgres embutido em dados/pg)."
+  },
+  "banco": {
+    "tipo": "nenhum",
+    "notas": "Sem banco na nuvem por enquanto: as chaves de cada pessoa vão cifradas (AES-GCM com SARAU_SEGREDO) num cofre guardado no navegador, e os ajustes ficam no aparelho. O código já fala Postgres: com DATABASE_URL (Neon sarau-db, a criar com autorização) o perfil passa a acompanhar a pessoa e o cofre é importado sozinho. Livros e áudios ficam sempre no IndexedDB do aparelho."
+  },
+  "envs": [
+    {
+      "nome": "ANTHROPIC_API_KEY",
+      "segredo": true,
+      "obrigatoria": true,
+      "descricao": "Claude (chave universal): lê o capítulo e monta o roteiro com falas, elenco, entonação e efeitos. Quem cadastrar a própria chave do Claude usa a dela."
+    },
+    {
+      "nome": "ELEVENLABS_API_KEY",
+      "segredo": true,
+      "obrigatoria": false,
+      "descricao": "ElevenLabs (chave universal): só os e-mails de SARAU_ADMINS usam; as outras pessoas cadastram a própria chave."
+    },
+    {
+      "nome": "SARAU_SEGREDO",
+      "segredo": true,
+      "obrigatoria": true,
+      "descricao": "32 bytes em base64: cifra as chaves que cada pessoa cadastra (no banco ou no cofre do aparelho)."
+    },
+    {
+      "nome": "SARAU_ADMINS",
+      "segredo": false,
+      "obrigatoria": false,
+      "descricao": "E-mails do dono, separados por vírgula: sem cota diária do roteirista e com a chave universal da ElevenLabs."
+    },
+    {
+      "nome": "SARAU_COTA_DIARIA",
+      "segredo": false,
+      "obrigatoria": false,
+      "descricao": "Caracteres por pessoa por dia que o roteirista lê com a chave universal do Claude (padrão 60 mil)."
+    },
+    {
+      "nome": "DATABASE_URL",
+      "segredo": true,
+      "obrigatoria": false,
+      "descricao": "Postgres (Neon), quando existir: perfil e ajustes acompanham a pessoa entre aparelhos."
+    }
+  ],
+  "ordem": 19,
+  "destaque": false,
+  "saude": {
+    "url": "https://sarau-fabio-araujo.vercel.app/api/saude"
+  },
+  "login": true
+}
