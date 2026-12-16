@@ -30,6 +30,11 @@ projetos/<slug>/projeto.json   ← A ÚNICA FONTE DE VERDADE de cada projeto
   proxy: o tráfego vai direto pro projeto.
 - **A vitrine** é Vite + TypeScript sem framework, pré-renderizada, com uma
   função só (`/api/status`).
+- **A ordem dos cartões** é `projetos/ordem.json` (lista de slugs). O Fabio
+  muda pelo painel da vitrine, que grava esse arquivo na `main` (um commit
+  dele; o push publica). Por isso a `main` do GitHub pode estar à frente da
+  cópia local: `git pull --rebase` antes de commitar. Tudo em
+  [docs/ordem.md](docs/ordem.md).
 
 ### Por que `danfe-fabio-araujo.vercel.app` e não `danfe.fabio-araujo.vercel.app`?
 
@@ -49,6 +54,8 @@ domínio próprio, troque `subdominios.dominioProprio` em `hub.config.json` (ex.
 | `projetos/<slug>/projeto.json` | manifesto de cada projeto (formato: `esquema/projeto.schema.json`) |
 | `projetos/<slug>/capa.webp` | tela de celular 780×1400 (gerada por `npm run capturas`) |
 | `projetos/_modelo/` | modelo copiado pelo `npm run novo` (pastas com `_` são ignoradas) |
+| `projetos/ordem.json` | a ordem da vitrine; quem não está nela entra no fim, pelo campo `ordem` ([docs/ordem.md](docs/ordem.md)) |
+| `admin.html` | o painel do dono (ordem dos projetos): `src/admin.ts` + `funcoes/admin-ordem.ts` |
 | `nucleo/` | regras puras e testadas: tipos, validação, endereços, saúde |
 | `scripts/` | tudo que roda no terminal (ver tabela da seção 1) |
 | `src/` | a vitrine (render em texto, estilos, governador de desempenho) |

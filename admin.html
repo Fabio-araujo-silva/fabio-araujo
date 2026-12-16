@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Painel · Fabio Araujo</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/admin.ts"></script>
+  </head>
+  <body class="painel">
+    <div class="fundo" aria-hidden="true">
+      <div class="grao"></div>
+    </div>
+    <header class="topo vidro-real">
+      <a class="topo__marca" href="/">
+        <span class="monograma" aria-hidden="true">fa</span><span class="topo__nome">Painel</span>
+      </a>
+      <div class="topo__acoes" data-conta></div>
+    </header>
+    <main class="painel__corpo" id="painel" aria-busy="true">
+      <p class="painel__carregando">Carregando…</p>
+    </main>
+    <p class="painel__anuncio" aria-live="polite" data-anuncio></p>
+  </body>
+</html>

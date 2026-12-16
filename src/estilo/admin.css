@@ -1,0 +1,390 @@
+/*
+ * Painel da vitrine (admin.html). Mesmas regras do DESIGN.md: linhas são
+ * conteúdo (sólidas), vidro só na barra do topo e na barra de salvar.
+ * Só transform e opacity animam.
+ */
+.painel__corpo {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: calc(max(14px, env(safe-area-inset-top)) + 58px + 40px) var(--margem) 150px;
+}
+
+.painel__carregando {
+  color: var(--tinta-3);
+}
+
+.painel__cabeca {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.painel__titulo {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.painel__texto {
+  max-width: 58ch;
+  color: var(--tinta-2);
+  font-size: 15px;
+}
+
+.painel__nota {
+  margin-top: 18px;
+  color: var(--tinta-3);
+  font-size: 14px;
+}
+
+.painel__aviso {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgb(245 196 81 / 0.35);
+  border-radius: var(--raio-m);
+  background: rgb(245 196 81 / 0.08);
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+/* entrar / conta errada / erro */
+.painel__caixa {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  margin-top: 8vh;
+  padding: 26px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-g);
+  background: var(--superficie);
+  box-shadow: var(--sombra-funda);
+}
+
+.painel__caixa .botao {
+  margin-top: 6px;
+}
+
+.painel__conta {
+  max-width: 26ch;
+  overflow: hidden;
+  color: var(--tinta-2);
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.painel__sair {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.painel__anuncio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- a lista ---------- */
+
+.ordem {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.linha {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 26px 36px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 84px;
+  padding: 9px 10px 9px 4px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: var(--superficie);
+  transition: transform var(--rapido) var(--suave);
+}
+
+.ordem--arrastando .linha {
+  cursor: grabbing;
+}
+
+.linha--arrastando {
+  z-index: 2;
+  border-color: var(--borda-forte);
+  background: var(--superficie-alta);
+  box-shadow: var(--sombra-funda);
+  transition: none;
+}
+
+.linha__alca {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 56px;
+  border-radius: 14px;
+  color: var(--tinta-3);
+  cursor: grab;
+  touch-action: none;
+}
+
+.linha__alca:hover,
+.linha--arrastando .linha__alca {
+  color: var(--tinta);
+}
+
+.linha__pos {
+  color: var(--tinta-3);
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.linha--mudou .linha__pos {
+  color: var(--tinta);
+}
+
+.linha--mudou .linha__pos::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--tinta);
+  vertical-align: 2px;
+}
+
+.linha__capa {
+  width: 36px;
+  height: 64px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  background: var(--superficie-alta);
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.linha__capa--vazia {
+  display: grid;
+  place-items: center;
+  color: var(--tinta-3);
+  font-weight: 600;
+}
+
+.linha__texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.linha__nome,
+.linha__host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linha__nome {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.linha__host {
+  color: var(--tinta-3);
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+}
+
+.linha__selo {
+  padding: 4px 9px;
+  border-radius: var(--raio-p);
+  background: rgb(255 255 255 / 0.05);
+  color: var(--tinta-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  visibility: hidden;
+}
+
+.linha--grande .linha__selo {
+  visibility: visible;
+}
+
+.linha__setas {
+  display: flex;
+  gap: 2px;
+}
+
+.linha__seta {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--tinta-2);
+  transition: background-color var(--rapido) var(--suave);
+}
+
+.linha__seta:hover:not(:disabled) {
+  background: var(--vidro-forte);
+  color: var(--tinta);
+}
+
+.linha__seta:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ---------- a barra de salvar (controle: vidro) ---------- */
+
+.barra {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(calc(100% - 2 * var(--margem)), 720px);
+  min-height: 60px;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--raio-p);
+  transform: translateX(-50%);
+}
+
+.barra__estado {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--tinta-2);
+  font-size: 14px;
+}
+
+.barra__estado::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cinza);
+}
+
+.barra__estado[data-fase='mudou']::before {
+  background: var(--tinta);
+}
+
+.barra__estado[data-fase='salvando']::before,
+.barra__estado[data-fase='publicando']::before {
+  background: var(--lento);
+}
+
+.barra__estado[data-fase='no-ar']::before {
+  background: var(--ok);
+}
+
+.barra__estado[data-fase='erro']::before {
+  background: var(--fora);
+}
+
+.barra__estado[data-fase='erro'] {
+  color: var(--tinta);
+}
+
+.barra__botoes {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.barra .botao:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.barra .botao:disabled:active {
+  transform: none;
+}
+
+.botao--claro:disabled:hover {
+  background: var(--tinta);
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 560px) {
+  .linha {
+    grid-template-columns: 36px 20px 30px minmax(0, 1fr) auto;
+    gap: 9px;
+    min-height: 72px;
+  }
+
+  .linha__capa {
+    width: 30px;
+    height: 54px;
+  }
+
+  .linha__selo {
+    display: none;
+  }
+
+  .linha__seta {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* celular: o estado numa linha em cima, os dois botões dividindo a de baixo */
+  .barra {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 10px 10px;
+    border-radius: 26px;
+  }
+
+  .barra__estado {
+    flex-basis: 100%;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .barra__botoes {
+    flex: 1;
+  }
+
+  .barra .botao {
+    flex: 1;
+    justify-content: center;
+    padding: 0 14px;
+  }
+
+  .painel__corpo {
+    padding-bottom: 190px;
+  }
+
+  .painel__conta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha {
+    transition: none;
+  }
+}

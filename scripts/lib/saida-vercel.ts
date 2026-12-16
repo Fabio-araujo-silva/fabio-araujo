@@ -63,6 +63,8 @@ export function rotas(projetos: ProjetoDaRota[]): Rota[] {
     ),
     // funções: status e o login com Google (docs/login.md)
     { src: '^/api/status/?$', dest: '/api/status' },
+    // painel do dono: a ordem dos projetos (docs/ordem.md)
+    { src: '^/api/admin/ordem/?$', dest: '/api/admin/ordem' },
     { src: '^/api/entrar/google/?$', dest: '/api/entrar/google' },
     { src: '^/api/entrar/?$', dest: '/api/entrar' },
     { src: '^/api/sair/?$', dest: '/api/sair' },
@@ -86,6 +88,8 @@ export function rotas(projetos: ProjetoDaRota[]): Rota[] {
     // páginas legais do login (o Google pede na tela de consentimento)
     { src: '^/privacidade/?$', dest: '/privacidade.html' },
     { src: '^/termos/?$', dest: '/termos.html' },
+    // o painel do dono (a página; quem decide quem entra é /api/admin/ordem)
+    { src: '^/admin/?$', dest: '/admin.html', headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } },
     // /<slug> → o HTML pré-renderizado daquele projeto
     ...slugs.map((s) => ({ src: `^/${s}$`, dest: `/${s}/index.html` })),
     // o resto: 404 com a vitrine
@@ -104,6 +108,7 @@ export function configDaSaida(projetos: ProjetoDaRota[]) {
  */
 export const FUNCOES = [
   { arquivo: 'funcoes/status.ts', rota: 'api/status' },
+  { arquivo: 'funcoes/admin-ordem.ts', rota: 'api/admin/ordem' },
   { arquivo: 'funcoes/entrar.ts', rota: 'api/entrar' },
   { arquivo: 'funcoes/entrar-google.ts', rota: 'api/entrar/google' },
   { arquivo: 'funcoes/sair.ts', rota: 'api/sair' },
