@@ -27,8 +27,24 @@ npx vercel domains add <sub>-fabio-araujo.vercel.app <projeto-vercel> --scope fa
 ```
 
 O domínio fica no projeto e segue sozinho cada publicação de produção. Os
-endereços antigos (`saideira-chi.vercel.app`, `saideira-fabio-araujo.vercel.app`, `amgsecreto-fabio-araujo.vercel.app`, `mybandecopal.vercel.app`)
+endereços antigos (`saideira-chi.vercel.app`, `saideira-fabio-araujo.vercel.app`, `amgsecreto-fabio-araujo.vercel.app`, `mybandecopal.vercel.app`, `sarau-fabio-araujo.vercel.app`)
 continuam funcionando; estão em `outrasUrls` e o `npm run saude` confere.
+
+**App que guarda dados no navegador** (IndexedDB, localStorage) perde tudo de
+vista quando troca de endereço: o navegador separa os dados por origem. Antes
+de trocar, o app precisa levar os dados pro endereço novo, e o antigo fica no
+ar e em `outrasUrls` (o login e o Drive aceitam as `outrasUrls`) até todo mundo
+mudar. Foi o caso do Audiobook: `sarau-fabio-araujo.vercel.app` →
+`audiobook-fabio-araujo.vercel.app`, com a tela "Levar minha biblioteca" no
+endereço antigo.
+
+**App que confere o login no próprio servidor** (`kit/verificar-login.mjs`): o
+token sai com `aud` = a origem em que a pessoa entrou. Quem entra pelo endereço
+novo traz um token com o `aud` novo, então o servidor do app precisa aceitar o
+endereço novo e, enquanto o antigo estiver no ar, o antigo também. Se ele
+compara com um endereço fixo (constante ou variável de ambiente), ajuste isso e
+publique o app antes da vitrine. Senão, quem entra pelo endereço novo recebe
+401 em todas as chamadas.
 
 ## Com domínio próprio (quando comprar)
 

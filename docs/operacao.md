@@ -40,7 +40,10 @@ npm run publicar                  # a vitrine
 
 1. mude `subdominio` no `projeto.json`;
 2. `npm run subdominio -- <slug>` (liga o novo; o antigo continua até você tirar
-   com `npx vercel domains rm <antigo> --scope fabio-410b`);
+   com `npx vercel domains rm <antigo> --scope fabio-410b`). Se o app guarda
+   dados no navegador ou usa o login, ponha o antigo em `outrasUrls`, não tire
+   o domínio antes de as pessoas levarem os dados e confira se o servidor do
+   app aceita o token (`aud`) do endereço novo (docs/dominios.md);
 3. `npm run publicar` (a vitrine mostra o novo).
 
 ## 5. Tirar um projeto da vitrine

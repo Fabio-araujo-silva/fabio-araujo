@@ -220,7 +220,7 @@ if (window.FaLogin && FaLogin.drive) {          // vitrine antiga: sem Drive, es
   estava ali é apagada.
 - **A pasta oculta é do cliente OAuth, não de cada app.** Todos os apps com
   Drive usam o mesmo cliente da vitrine, então enxergam a mesma pasta:
-  **prefixe os arquivos com o slug do app** (ex.: `sarau/biblioteca.json`) e
+  **prefixe os arquivos com o slug do app** (ex.: `<slug>/biblioteca.json`) e
   nunca liste nem apague o que não é seu.
 
 ### Contrato
