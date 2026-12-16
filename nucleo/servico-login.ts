@@ -5,6 +5,10 @@
  *
  *   GET /api/entrar?volta=<url>     → já entrou na vitrine? volta na hora com o token.
  *                                     Senão, vai pro Google (PKCE + estado num cookie selado).
+ *       …&n=<nonce>                 → o pedido da aba (login.js): volta igual no fragmento (fa_n),
+ *                                     pra o app só aceitar a volta que ELE pediu.
+ *       …&drive=1                   → sempre pelo Google, pedindo também a pasta oculta do app
+ *                                     no Drive; volta com a concessão (nucleo/drive.ts).
  *   GET /api/entrar/google?code&state → troca o código, cria a sessão da vitrine
  *                                     (cookie de 30 dias) e volta com o token.
  *   GET /api/sair?volta=<url>       → apaga a sessão da vitrine e volta.
@@ -27,6 +31,7 @@ import {
   type ParDeChaves,
   type Usuario,
 } from './login.ts'
+import { ESCOPO_DRIVE, selarConcessao, temEscopoDrive } from './drive.ts'
 
 export const DIAS_DE_SESSAO = 30
 const SEG_DIA = 86_400
@@ -41,6 +46,8 @@ export interface ConfigLogin {
   chave: ParDeChaves
   /** origens que podem receber token (projetos com "login": true) */
   origens: ReadonlySet<string>
+  /** origens que podem conectar o Google Drive (projetos com "drive": true) */
+  origensDrive?: ReadonlySet<string>
 }
 
 export interface Pedido {
@@ -79,9 +86,21 @@ function tokenPara(u: Usuario, aud: string, amr: DadosDoToken['amr'], c: ConfigL
 }
 
 /** O token vai no fragmento: não aparece em log de servidor nem no Referer. */
-function voltarCom(url: string, token: string, cookies: string[] = []): Resposta {
-  return redirecionar(`${url}#fa_login=${token}`, cookies)
+function voltarCom(url: string, token: string, cookies: string[] = [], extra = ''): Resposta {
+  return redirecionar(`${url}#fa_login=${token}${extra}`, cookies)
 }
+
+const SEM_ORIGENS: ReadonlySet<string> = new Set()
+
+/**
+ * O `n` do pedido: nonce que o login.js sorteia por aba (≥ 128 bits em base64url, guardado no
+ * sessionStorage dela). A vitrine só o devolve igual, no fragmento (`fa_n`); quem confere é o
+ * login.js, que recusa a concessão do Drive (e o login com `fa_n` trocado) que a aba não pediu.
+ */
+export const FORMATO_DO_PEDIDO = /^[\w-]{22,128}$/
+
+/** `&fa_n=<n>` pro fragmento da volta, ou nada (app com login.js antigo, que não manda `n`). */
+const comPedido = (n: string | undefined) => (n ? `&fa_n=${n}` : '')
 
 interface EstadoOAuth {
   nonce: string
@@ -89,37 +108,55 @@ interface EstadoOAuth {
   volta: string
   origem: string
   exp: number
+  /** pediu também o Google Drive (?drive=1) */
+  drive?: true
+  /** o nonce da aba que pediu (?n=), devolvido como fa_n */
+  n?: string
 }
 
 export function entrar(p: Pedido, c: ConfigLogin, d: Deps = {}): Resposta {
   const u = new URL(p.url)
-  const volta = voltaPermitida(u.searchParams.get('volta'), c.origens)
-  if (!volta) return pagina(400, 'Endereço de volta não permitido', 'Esse app não está liberado pra usar o login da vitrine.')
+  const drive = u.searchParams.get('drive') === '1'
+  const volta = voltaPermitida(u.searchParams.get('volta'), drive ? (c.origensDrive ?? SEM_ORIGENS) : c.origens)
+  if (!volta) {
+    return drive
+      ? pagina(400, 'Endereço de volta não permitido', 'Esse app não está liberado pra usar o Google Drive pela vitrine.')
+      : pagina(400, 'Endereço de volta não permitido', 'Esse app não está liberado pra usar o login da vitrine.')
+  }
+  // sem n: login.js antigo, segue como sempre (o app aceita o login, mas nunca uma concessão do Drive)
+  const n = u.searchParams.get('n') ?? undefined
+  if (n !== undefined && !FORMATO_DO_PEDIDO.test(n)) {
+    return pagina(400, 'Pedido de login inválido', 'Volte pro app, recarregue a página e tente de novo.')
+  }
   const agora = seg(d)
 
-  // já entrou na vitrine (outro app, outro dia): volta na hora, sem passar pelo Google
+  // já entrou na vitrine (outro app, outro dia): volta na hora, sem passar pelo Google.
+  // Com o Drive não tem atalho: só o Google dá o refresh token.
   const sessao = lerCookies(p.cookie)[COOKIE_SESSAO]
-  if (sessao && u.searchParams.get('trocar') !== '1') {
+  if (sessao && !drive && u.searchParams.get('trocar') !== '1') {
     try {
       const s = verificarToken(sessao, c.chave.publica, { iss: c.hub, aud: c.hub, agora })
       const { sub, email, nome, foto } = s
-      return voltarCom(volta.url, tokenPara({ sub, email, nome, foto }, volta.origem, 'sessao', c, agora))
+      return voltarCom(volta.url, tokenPara({ sub, email, nome, foto }, volta.origem, 'sessao', c, agora), [], comPedido(n))
     } catch {
       // sessão velha ou de outra chave: segue pro Google
     }
   }
 
   const estado: EstadoOAuth = { nonce: aleatorio(16), verificador: aleatorio(32), volta: volta.url, origem: volta.origem, exp: agora + 600 }
+  if (drive) estado.drive = true
+  if (n) estado.n = n
   const google = new URL('https://accounts.google.com/o/oauth2/v2/auth')
   google.search = new URLSearchParams({
     client_id: c.clientId,
     redirect_uri: `${c.hub}/api/entrar/google`,
     response_type: 'code',
-    scope: 'openid email profile',
+    scope: drive ? `openid email profile ${ESCOPO_DRIVE}` : 'openid email profile',
     state: estado.nonce,
     code_challenge: desafioPkce(estado.verificador),
     code_challenge_method: 'S256',
-    prompt: 'select_account',
+    // com o Drive: refresh token (offline) e a tela de consentimento sempre, senão o Google não o devolve de novo
+    ...(drive ? { access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true' } : { prompt: 'select_account' }),
   }).toString()
   return redirecionar(google.href, [cookie(COOKIE_OAUTH, selar(estado, segredoDosSelos(c.chave)), 600, '/api/entrar')])
 }
@@ -131,17 +168,22 @@ export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Pr
   const estado = abrirSelo<EstadoOAuth>(lerCookies(p.cookie)[COOKIE_OAUTH], segredoDosSelos(c.chave))
   if (u.searchParams.get('error')) {
     const volta = estado && voltaPermitida(estado.volta, c.origens)
-    return volta ? redirecionar(`${volta.url}#fa_login_erro=cancelado`, [apagarEstado]) : pagina(400, 'Login cancelado', 'Você pode fechar esta aba.')
+    // cancelou a tela do Google ao conectar o Drive: o app, que só olha FaLogin.drive, também fica sabendo
+    const extra = estado?.drive ? '&fa_drive_erro=negado' : ''
+    return volta
+      ? redirecionar(`${volta.url}#fa_login_erro=cancelado${comPedido(estado?.n)}${extra}`, [apagarEstado])
+      : pagina(400, 'Login cancelado', 'Você pode fechar esta aba.')
   }
   if (!estado || estado.exp < agora || estado.nonce !== u.searchParams.get('state')) {
     return pagina(400, 'Login expirado', 'Esse pedido de login venceu ou não veio daqui. Volte pro app e tente de novo.')
   }
-  const volta = voltaPermitida(estado.volta, c.origens)
+  const volta = voltaPermitida(estado.volta, estado.drive ? (c.origensDrive ?? SEM_ORIGENS) : c.origens)
   const codigo = u.searchParams.get('code')
   if (!volta || !codigo) return pagina(400, 'Login inválido', 'Faltou informação no retorno do Google.')
 
   const f = d.fetch ?? fetch
   let usuario: Usuario
+  let doGoogle: { refresh_token?: unknown; scope?: unknown }
   try {
     const r = await f('https://oauth2.googleapis.com/token', {
       method: 'POST',
@@ -155,18 +197,33 @@ export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Pr
         code_verifier: estado.verificador,
       }),
     })
-    const j = (await r.json()) as { id_token?: string }
+    const j = (await r.json()) as { id_token?: string; refresh_token?: unknown; scope?: unknown }
     if (!r.ok || !j.id_token) throw new Error(`google ${r.status}`)
     usuario = lerIdTokenGoogle(j.id_token, c.clientId, agora)
+    doGoogle = j
   } catch {
     return pagina(502, 'O Google não confirmou o login', 'Tente de novo em instantes.')
   }
 
+  // Drive: o login vale de qualquer jeito; a concessão só sai com o escopo marcado e o refresh token.
+  // Fragmento: #fa_login=<token>[&fa_n=<n>][&fa_drive=<concessão> | &fa_drive_erro=…]
+  let extra = comPedido(estado.n)
+  if (estado.drive) {
+    if (!temEscopoDrive(doGoogle.scope)) extra += '&fa_drive_erro=negado'
+    else if (typeof doGoogle.refresh_token !== 'string' || !doGoogle.refresh_token) extra += '&fa_drive_erro=falhou'
+    else {
+      const em = d.agora?.() ?? Date.now()
+      extra += `&fa_drive=${selarConcessao({ v: 1, sub: usuario.sub, aud: volta.origem, rt: doGoogle.refresh_token, em }, c.chave)}`
+    }
+  }
+
   const sessao = tokenPara(usuario, c.hub, 'google', c, agora)
-  return voltarCom(volta.url, tokenPara(usuario, volta.origem, 'google', c, agora), [
-    apagarEstado,
-    cookie(COOKIE_SESSAO, sessao, DIAS_DE_SESSAO * SEG_DIA),
-  ])
+  return voltarCom(
+    volta.url,
+    tokenPara(usuario, volta.origem, 'google', c, agora),
+    [apagarEstado, cookie(COOKIE_SESSAO, sessao, DIAS_DE_SESSAO * SEG_DIA)],
+    extra,
+  )
 }
 
 export function sair(p: Pedido, c: ConfigLogin): Resposta {

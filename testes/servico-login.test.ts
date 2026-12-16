@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { b64url, desafioPkce, gerarChave, lerChave, verificarToken } from '../nucleo/login.ts'
-import { chavePublica, entrar, sair, voltaDoGoogle, type ConfigLogin, type Resposta } from '../nucleo/servico-login.ts'
+import { abrirSelo, b64url, desafioPkce, gerarChave, lerChave, segredoDosSelos, verificarToken } from '../nucleo/login.ts'
+import { chavePublica, entrar, FORMATO_DO_PEDIDO, sair, voltaDoGoogle, type ConfigLogin, type Resposta } from '../nucleo/servico-login.ts'
 
 const HUB = 'https://fabio-araujo.vercel.app'
 const APP = 'https://ofensiva-fabio-araujo.vercel.app'
@@ -112,6 +112,77 @@ describe('fluxo completo', () => {
     const ida = entrar({ url: `${HUB}/api/entrar?volta=${APP}/` }, c, { agora })
     const r = await voltaDoGoogle({ url: `${HUB}/api/entrar/google?error=access_denied`, cookie: `fa_oauth=${encodeURIComponent(valorDoCookie(ida, 'fa_oauth'))}` }, c, { agora })
     expect(String(r.headers.location)).toBe(`${APP}/#fa_login_erro=cancelado`)
+  })
+})
+
+describe('nonce do pedido (n → fa_n)', () => {
+  const N = 'Abc_123-xyzABC_123-xyz0123'
+  const fragmento = (r: Resposta) => new URLSearchParams(new URL(String(r.headers.location)).hash.slice(1))
+
+  async function pelaVolta(q: string) {
+    const ida = entrar({ url: `${HUB}/api/entrar?${q}volta=${encodeURIComponent(`${APP}/hoje`)}` }, c, { agora })
+    const state = new URL(String(ida.headers.location)).searchParams.get('state')
+    const volta = await voltaDoGoogle(
+      { url: `${HUB}/api/entrar/google?code=abc&state=${state}`, cookie: `fa_oauth=${encodeURIComponent(valorDoCookie(ida, 'fa_oauth'))}` },
+      c,
+      { agora, fetch: googleFalso().f },
+    )
+    return { ida, volta }
+  }
+
+  it('vai no estado selado (não pro Google) e volta igual como fa_n, logo depois do fa_login', async () => {
+    const { ida, volta } = await pelaVolta(`n=${N}&`)
+    expect(String(ida.headers.location)).not.toContain(N)
+    expect(abrirSelo<{ n?: string }>(valorDoCookie(ida, 'fa_oauth'), segredoDosSelos(c.chave))!.n).toBe(N)
+    expect([...fragmento(volta).keys()]).toEqual(['fa_login', 'fa_n'])
+    expect(fragmento(volta).get('fa_n')).toBe(N)
+    expect(verificarToken(fragmento(volta).get('fa_login')!, c.chave.publica, { iss: HUB, aud: APP, agora: 1_800_000_010 }).sub).toBe('google:777')
+  })
+
+  it('no atalho da sessão da vitrine também', async () => {
+    const { volta } = await pelaVolta('')
+    const sessao = `fa_sessao=${encodeURIComponent(valorDoCookie(volta, 'fa_sessao'))}`
+    const comN = entrar({ url: `${HUB}/api/entrar?n=${N}&volta=${APP}/`, cookie: sessao }, c, { agora })
+    expect(String(comN.headers.location)).toMatch(new RegExp(`^${APP}/#fa_login=[\\w.-]+&fa_n=${N}$`))
+    const semN = entrar({ url: `${HUB}/api/entrar?volta=${APP}/`, cookie: sessao }, c, { agora })
+    expect([...fragmento(semN).keys()]).toEqual(['fa_login'])
+  })
+
+  it('sem n: tudo igual a antes (estado sem n, fragmento só com fa_login)', async () => {
+    const { ida, volta } = await pelaVolta('')
+    expect(abrirSelo<Record<string, unknown>>(valorDoCookie(ida, 'fa_oauth'), segredoDosSelos(c.chave))).not.toHaveProperty('n')
+    expect(String(volta.headers.location)).toMatch(new RegExp(`^${APP}/hoje#fa_login=[\\w.-]+$`))
+    // o pedido ao Google é o mesmo com ou sem n (tirando o que é sorteado)
+    const semSorteio = (r: Resposta) => {
+      const u = new URL(String(r.headers.location))
+      for (const k of ['state', 'code_challenge']) u.searchParams.delete(k)
+      return u.href
+    }
+    expect(semSorteio((await pelaVolta(`n=${N}&`)).ida)).toBe(semSorteio(ida))
+  })
+
+  it('cancelar no Google devolve o fa_n também', async () => {
+    const ida = entrar({ url: `${HUB}/api/entrar?n=${N}&volta=${APP}/` }, c, { agora })
+    const r = await voltaDoGoogle({ url: `${HUB}/api/entrar/google?error=access_denied`, cookie: `fa_oauth=${encodeURIComponent(valorDoCookie(ida, 'fa_oauth'))}` }, c, { agora })
+    expect(String(r.headers.location)).toBe(`${APP}/#fa_login_erro=cancelado&fa_n=${N}`)
+  })
+
+  it('n fora do formato (curto, longo, vazio, caractere estranho) → 400, sem ir pro Google nem usar a sessão', async () => {
+    const { volta } = await pelaVolta('')
+    const sessao = `fa_sessao=${encodeURIComponent(valorDoCookie(volta, 'fa_sessao'))}`
+    const ruins = ['', 'a'.repeat(21), 'a'.repeat(129), `${'a'.repeat(22)}.`, `${'a'.repeat(22)}=`, `${'a'.repeat(22)}+`, `${'a'.repeat(22)}#x`, `${'a'.repeat(21)}&fa_drive=x`, 'ação'.repeat(8)]
+    for (const n of ruins) {
+      for (const q of ['', 'drive=1&']) {
+        const r = entrar({ url: `${HUB}/api/entrar?${q}n=${encodeURIComponent(n)}&volta=${APP}/`, cookie: sessao }, { ...c, origensDrive: new Set([APP]) }, { agora })
+        expect(r.status, `n=${n} ${q}`).toBe(400)
+        expect(r.headers.location).toBeUndefined()
+        expect(r.headers['set-cookie']).toBeUndefined()
+      }
+    }
+    for (const n of ['a'.repeat(22), `${'Z9_-'.repeat(32)}`]) {
+      expect(FORMATO_DO_PEDIDO.test(n)).toBe(true)
+      expect(entrar({ url: `${HUB}/api/entrar?n=${n}&volta=${APP}/` }, c, { agora }).status).toBe(302)
+    }
   })
 })
 
