@@ -35,7 +35,7 @@ import { ESCOPO_DRIVE, selarConcessao, temEscopoDrive } from './drive.ts'
 
 export const DIAS_DE_SESSAO = 30
 const SEG_DIA = 86_400
-const COOKIE_SESSAO = 'fa_sessao'
+export const COOKIE_SESSAO = 'fa_sessao'
 const COOKIE_OAUTH = 'fa_oauth'
 
 export interface ConfigLogin {
@@ -85,10 +85,18 @@ function tokenPara(u: Usuario, aud: string, amr: DadosDoToken['amr'], c: ConfigL
   return assinarToken({ ...u, iss: c.hub, aud, iat: agora, exp: agora + DIAS_DE_SESSAO * SEG_DIA, amr }, c.chave)
 }
 
-/** O token vai no fragmento: não aparece em log de servidor nem no Referer. */
-function voltarCom(url: string, token: string, cookies: string[] = [], extra = ''): Resposta {
+/**
+ * O token vai no fragmento: não aparece em log de servidor nem no Referer.
+ * Pra própria vitrine (o painel do dono, docs/ordem.md) volta SEM token: lá o
+ * cookie de sessão basta, e um token com aud = vitrine valeria como a sessão inteira.
+ */
+function voltarCom(url: string, token: string, cookies: string[] = [], extra = '', hub?: string): Resposta {
+  if (hub && new URL(url).origin === hub) return redirecionar(url, cookies)
   return redirecionar(`${url}#fa_login=${token}${extra}`, cookies)
 }
+
+/** Pra onde o login pode voltar: os apps com "login": true e a própria vitrine (o painel do dono). */
+const voltasDoLogin = (c: ConfigLogin): ReadonlySet<string> => new Set([...c.origens, c.hub])
 
 const SEM_ORIGENS: ReadonlySet<string> = new Set()
 
@@ -117,7 +125,7 @@ interface EstadoOAuth {
 export function entrar(p: Pedido, c: ConfigLogin, d: Deps = {}): Resposta {
   const u = new URL(p.url)
   const drive = u.searchParams.get('drive') === '1'
-  const volta = voltaPermitida(u.searchParams.get('volta'), drive ? (c.origensDrive ?? SEM_ORIGENS) : c.origens)
+  const volta = voltaPermitida(u.searchParams.get('volta'), drive ? (c.origensDrive ?? SEM_ORIGENS) : voltasDoLogin(c))
   if (!volta) {
     return drive
       ? pagina(400, 'Endereço de volta não permitido', 'Esse app não está liberado pra usar o Google Drive pela vitrine.')
@@ -137,7 +145,7 @@ export function entrar(p: Pedido, c: ConfigLogin, d: Deps = {}): Resposta {
     try {
       const s = verificarToken(sessao, c.chave.publica, { iss: c.hub, aud: c.hub, agora })
       const { sub, email, nome, foto } = s
-      return voltarCom(volta.url, tokenPara({ sub, email, nome, foto }, volta.origem, 'sessao', c, agora), [], comPedido(n))
+      return voltarCom(volta.url, tokenPara({ sub, email, nome, foto }, volta.origem, 'sessao', c, agora), [], comPedido(n), c.hub)
     } catch {
       // sessão velha ou de outra chave: segue pro Google
     }
@@ -167,7 +175,7 @@ export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Pr
   const apagarEstado = cookie(COOKIE_OAUTH, '', 0, '/api/entrar')
   const estado = abrirSelo<EstadoOAuth>(lerCookies(p.cookie)[COOKIE_OAUTH], segredoDosSelos(c.chave))
   if (u.searchParams.get('error')) {
-    const volta = estado && voltaPermitida(estado.volta, c.origens)
+    const volta = estado && voltaPermitida(estado.volta, voltasDoLogin(c))
     // cancelou a tela do Google ao conectar o Drive: o app, que só olha FaLogin.drive, também fica sabendo
     const extra = estado?.drive ? '&fa_drive_erro=negado' : ''
     return volta
@@ -177,7 +185,7 @@ export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Pr
   if (!estado || estado.exp < agora || estado.nonce !== u.searchParams.get('state')) {
     return pagina(400, 'Login expirado', 'Esse pedido de login venceu ou não veio daqui. Volte pro app e tente de novo.')
   }
-  const volta = voltaPermitida(estado.volta, estado.drive ? (c.origensDrive ?? SEM_ORIGENS) : c.origens)
+  const volta = voltaPermitida(estado.volta, estado.drive ? (c.origensDrive ?? SEM_ORIGENS) : voltasDoLogin(c))
   const codigo = u.searchParams.get('code')
   if (!volta || !codigo) return pagina(400, 'Login inválido', 'Faltou informação no retorno do Google.')
 
@@ -223,11 +231,12 @@ export async function voltaDoGoogle(p: Pedido, c: ConfigLogin, d: Deps = {}): Pr
     tokenPara(usuario, volta.origem, 'google', c, agora),
     [apagarEstado, cookie(COOKIE_SESSAO, sessao, DIAS_DE_SESSAO * SEG_DIA)],
     extra,
+    c.hub,
   )
 }
 
 export function sair(p: Pedido, c: ConfigLogin): Resposta {
-  const volta = voltaPermitida(new URL(p.url).searchParams.get('volta'), c.origens)
+  const volta = voltaPermitida(new URL(p.url).searchParams.get('volta'), voltasDoLogin(c))
   return redirecionar(volta?.url ?? c.hub, [cookie(COOKIE_SESSAO, '', 0)])
 }
 
