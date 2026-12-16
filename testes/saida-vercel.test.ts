@@ -66,3 +66,26 @@ describe('apelidos (nomes antigos)', () => {
     expect(routes.findIndex((r) => r.src === '^/saideira/?$')).toBeLessThan(fs)
   })
 })
+
+describe('ponte do Google Drive', () => {
+  const { routes } = configDaSaida([])
+  const fs = routes.findIndex((r) => r.handle === 'filesystem')
+
+  it('/api/drive/token e /api/drive/desconectar vão pras funções, antes do filesystem', () => {
+    for (const rota of ['/api/drive/token', '/api/drive/desconectar']) {
+      const i = routes.findIndex((r) => r.dest === rota)
+      expect(i).toBeGreaterThanOrEqual(0)
+      expect(i).toBeLessThan(fs)
+    }
+  })
+
+  it('as duas funções são publicadas', async () => {
+    const { FUNCOES } = await import('../scripts/lib/saida-vercel.ts')
+    expect(FUNCOES).toEqual(
+      expect.arrayContaining([
+        { arquivo: 'funcoes/drive-token.ts', rota: 'api/drive/token' },
+        { arquivo: 'funcoes/drive-desconectar.ts', rota: 'api/drive/desconectar' },
+      ]),
+    )
+  })
+})

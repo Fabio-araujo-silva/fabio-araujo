@@ -1,7 +1,7 @@
 /**
  * Configuração da saída pra Vercel (Build Output API v3) da própria vitrine:
  * cabeçalhos de segurança, cache, /<slug> servindo o HTML pré-renderizado,
- * /ir/<slug> redirecionando pro projeto e /api/status indo pra função.
+ * /ir/<slug> redirecionando pro projeto e /api/* indo pras funções.
  */
 import type { ProjetoNaVitrine } from '../../nucleo/vitrine.ts'
 
@@ -66,6 +66,9 @@ export function rotas(projetos: ProjetoDaRota[]): Rota[] {
     { src: '^/api/entrar/google/?$', dest: '/api/entrar/google' },
     { src: '^/api/entrar/?$', dest: '/api/entrar' },
     { src: '^/api/sair/?$', dest: '/api/sair' },
+    // ponte do Google Drive (docs/login.md, seção Google Drive)
+    { src: '^/api/drive/token/?$', dest: '/api/drive/token' },
+    { src: '^/api/drive/desconectar/?$', dest: '/api/drive/desconectar' },
     { src: '^/\.well-known/jwks\.json$', dest: '/api/jwks' },
     // a biblioteca do login é carregada pelos apps (outros domínios)
     {
@@ -105,6 +108,8 @@ export const FUNCOES = [
   { arquivo: 'funcoes/entrar-google.ts', rota: 'api/entrar/google' },
   { arquivo: 'funcoes/sair.ts', rota: 'api/sair' },
   { arquivo: 'funcoes/jwks.ts', rota: 'api/jwks' },
+  { arquivo: 'funcoes/drive-token.ts', rota: 'api/drive/token' },
+  { arquivo: 'funcoes/drive-desconectar.ts', rota: 'api/drive/desconectar' },
 ] as const
 
 export const VC_CONFIG_FUNCAO = {
