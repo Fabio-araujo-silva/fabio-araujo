@@ -1,6 +1,6 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
-  "slug": "sarau",
+  "slug": "audiobook",
   "nome": "Audiobook",
   "frase": {
     "pt": "Seu EPUB ou PDF vira audiolivro com elenco: o Claude separa quem fala e a ElevenLabs dá uma voz a cada personagem.",
@@ -29,7 +29,13 @@
     }
   ],
   "tipo": "subdominio",
-  "subdominio": "sarau",
+  "subdominio": "audiobook",
+  "outrasUrls": [
+    "https://sarau-fabio-araujo.vercel.app"
+  ],
+  "apelidos": [
+    "sarau"
+  ],
   "status": "beta",
   "ano": 2026,
   "stack": [
@@ -55,7 +61,7 @@
       "npx vercel --prod --yes --scope fabio-410b"
     ],
     "automatico": false,
-    "notas": "vercel.json do repo: Vite em dist/ + funções em api/ (roteiro 300 s) na região gru1. Enquanto o app da Vercel não tiver acesso ao repo (privado) no GitHub, publica com npx vercel --prod --scope fabio-410b na pasta do projeto; depois de liberar, git connect e push na main publica sozinho. No PC: npm run dev (porta 4646, SARAU_LOCAL=1 entra sem login, Postgres embutido em dados/pg)."
+    "notas": "vercel.json do repo: Vite em dist/ + funções em api/ (roteiro 300 s) na região gru1. Enquanto o app da Vercel não tiver acesso ao repo (privado) no GitHub, publica com npx vercel --prod --scope fabio-410b na pasta do projeto; depois de liberar, git connect e push na main publica sozinho. No PC: npm run dev (porta 4646, SARAU_LOCAL=1 entra sem login, Postgres embutido em dados/pg). Endereço: o app se chamava Sarau e morava em sarau-fabio-araujo.vercel.app; desde 16/12/2026 o principal é audiobook-fabio-araujo.vercel.app (os dois são domínios do mesmo projeto sarau da Vercel). A biblioteca (IndexedDB e localStorage) fica presa à origem, então o endereço antigo continua servindo o app e oferece \"Levar minha biblioteca\" pro novo: NÃO remova o domínio antigo nem tire ele de outrasUrls (o login e o Drive precisam aceitar a origem antiga durante a mudança)."
   },
   "banco": {
     "tipo": "nenhum",
@@ -102,7 +108,7 @@
   "ordem": 19,
   "destaque": false,
   "saude": {
-    "url": "https://sarau-fabio-araujo.vercel.app/api/saude"
+    "url": "https://audiobook-fabio-araujo.vercel.app/api/saude"
   },
   "login": true,
   "drive": true
