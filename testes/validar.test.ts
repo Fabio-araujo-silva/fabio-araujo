@@ -162,3 +162,15 @@ describe('deploy.preparar e deploy.extras', () => {
     expect(campos({ ...bom(), pastaLocal: '../x', deploy: { pastaEstatica: '.', extras: '../fora' } })).toContain('deploy.extras')
   })
 })
+
+describe('drive (ponte do Google Drive)', () => {
+  it('aceita drive com login', () => {
+    expect(validarProjeto({ ...bom(), login: true, drive: true })).toEqual([])
+  })
+
+  it('drive sem login, ou que não é booleano, é recusado', () => {
+    expect(campos({ ...bom(), drive: true })).toEqual(['drive'])
+    expect(campos({ ...bom(), login: false, drive: true })).toEqual(['drive'])
+    expect(campos({ ...bom(), login: true, drive: 'sim' })).toEqual(['drive'])
+  })
+})

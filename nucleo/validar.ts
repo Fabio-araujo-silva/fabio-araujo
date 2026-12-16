@@ -42,6 +42,7 @@ const CAMPOS_CONHECIDOS = new Set([
   'envs',
   'ordem',
   'login',
+  'drive',
   'destaque',
 ])
 
@@ -125,6 +126,8 @@ export function validarProjeto(bruto: unknown, pasta?: string): Problema[] {
   if (typeof o.ordem !== 'number' || !Number.isFinite(o.ordem)) erro('ordem', 'número (menor aparece primeiro)')
   if (o.destaque !== undefined && typeof o.destaque !== 'boolean') erro('destaque', 'true ou false')
   if (o.login !== undefined && typeof o.login !== 'boolean') erro('login', 'true ou false')
+  if (o.drive !== undefined && typeof o.drive !== 'boolean') erro('drive', 'true ou false')
+  else if (o.drive === true && o.login !== true) erro('drive', 'só vale com "login": true (a ponte do Drive usa o login da vitrine)')
 
   // código e operação
   if (o.repo !== undefined) {

@@ -109,6 +109,8 @@ export interface Projeto {
   envs?: VariavelDeAmbiente[]
   /** usa o login com Google da vitrine (libera os endereços dele pra receber token) */
   login?: boolean
+  /** pode conectar o Google Drive pela vitrine (pasta oculta do app); só vale com login */
+  drive?: boolean
   /** ordem na vitrine (menor primeiro) */
   ordem: number
   /** cartão grande na grade */

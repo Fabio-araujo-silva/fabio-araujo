@@ -119,6 +119,7 @@
       }
     },
     "login": { "type": "boolean", "description": "Usa o login com Google da vitrine (docs/login.md): os endereços dele podem receber token." },
+    "drive": { "type": "boolean", "description": "Pode conectar o Google Drive pela vitrine, na pasta oculta do app (docs/login.md, seção Google Drive). Só vale com \"login\": true." },
     "ordem": { "type": "number" },
     "destaque": { "type": "boolean" }
   }

@@ -5,11 +5,13 @@
  *   - src/gerado/vitrine.json  → hub + projetos resolvidos (endereço final, host)
  *   - src/gerado/alvos.json    → o que a função /api/status checa (slug + url de saúde)
  *   - src/gerado/login.json    → endereços que podem receber o token do login (projetos com "login": true)
+ *                                e conectar o Google Drive (origensDrive, com "drive": true também)
  *   - public/capas/<slug>.<ext> → a capa de cada projeto, com nome estável
  * Nada aqui é editado à mão: a fonte é projetos/<slug>/projeto.json.
  */
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
+import { origensDoLogin } from '../nucleo/resolver.ts'
 import { lerRegistro, RAIZ, relatarProblemas } from './lib/registro.ts'
 import { montarVitrine } from './lib/vitrine.ts'
 
@@ -31,11 +33,7 @@ mkdirSync(join(RAIZ, 'src', 'gerado'), { recursive: true })
 writeFileSync(join(RAIZ, 'src', 'gerado', 'vitrine.json'), `${JSON.stringify(vitrine, null, 2)}\n`)
 const alvos = projetos.map((p) => ({ slug: p.slug, url: p.saude?.url ?? p.urlFinal }))
 writeFileSync(join(RAIZ, 'src', 'gerado', 'alvos.json'), `${JSON.stringify(alvos, null, 2)}\n`)
-// quem pode receber token do login (projetos com "login": true, em todos os endereços deles)
-const origens = projetos
-  .filter((p) => p.login)
-  .flatMap((p) => [p.urlFinal, ...(p.outrasUrls ?? [])])
-  .map((u) => new URL(u).origin)
-const login = { hub: hub.url, origens: [...new Set(origens)] }
+// quem pode receber token do login ("login": true) e conectar o Drive ("drive": true), em todos os endereços
+const login = { hub: hub.url, ...origensDoLogin(projetos) }
 writeFileSync(join(RAIZ, 'src', 'gerado', 'login.json'), `${JSON.stringify(login, null, 2)}\n`)
 console.log(`✓ vitrine gerada: ${projetos.length} projeto(s)`)
