@@ -163,8 +163,9 @@ export function entrar(p: Pedido, c: ConfigLogin, d: Deps = {}): Resposta {
     state: estado.nonce,
     code_challenge: desafioPkce(estado.verificador),
     code_challenge_method: 'S256',
-    // com o Drive: refresh token (offline) e a tela de consentimento sempre, senão o Google não o devolve de novo
-    ...(drive ? { access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true' } : { prompt: 'select_account' }),
+    // sempre a escolha da conta (o navegador pode estar logado em outra). Com o Drive: refresh token
+    // (offline) e a tela de consentimento sempre, senão o Google não o devolve de novo
+    ...(drive ? { access_type: 'offline', prompt: 'select_account consent', include_granted_scopes: 'true' } : { prompt: 'select_account' }),
   }).toString()
   return redirecionar(google.href, [cookie(COOKIE_OAUTH, selar(estado, segredoDosSelos(c.chave)), 600, '/api/entrar')])
 }

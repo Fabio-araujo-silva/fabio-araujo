@@ -110,7 +110,7 @@ describe('entrar com drive=1', () => {
     expect(u.origin + u.pathname).toBe('https://accounts.google.com/o/oauth2/v2/auth')
     expect(u.searchParams.get('scope')).toBe(`openid email profile ${ESCOPO_DRIVE}`)
     expect(u.searchParams.get('access_type')).toBe('offline')
-    expect(u.searchParams.get('prompt')).toBe('consent')
+    expect(u.searchParams.get('prompt')).toBe('select_account consent')
     expect(u.searchParams.get('include_granted_scopes')).toBe('true')
     expect(u.searchParams.get('code_challenge_method')).toBe('S256')
   })
