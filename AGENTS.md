@@ -112,6 +112,11 @@ vitrine é o provedor. No manifesto `"login": true`; no navegador
 no servidor, copie `kit/verificar-login.mjs` e use `usuarioDoPedido()`. O
 identificador da pessoa é o `sub`. Tudo em [docs/login.md](docs/login.md).
 
+Pra guardar dados no Google Drive da pessoa (pasta oculta do app), some
+`"drive": true` ao manifesto e use `FaLogin.drive` (seção Google Drive do
+mesmo doc). A pasta oculta é dividida por todos os apps com Drive: prefixe os
+arquivos com o slug.
+
 ## 5. Regras (do dono, não negociáveis)
 
 - **Commits só em nome do Fabio.** Nunca `Co-Authored-By`, "Generated with",
