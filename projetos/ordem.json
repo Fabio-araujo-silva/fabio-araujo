@@ -1,0 +1,23 @@
+{
+  "sobre": "Ordem da vitrine, de cima pra baixo. Quem grava é o painel da vitrine (cada vez que salva, vira um commit na main e publica). Projeto que não estiver aqui entra no fim, pelo campo \"ordem\" do manifesto.",
+  "ordem": [
+    "ofensiva",
+    "danfe",
+    "amigo-secreto-2",
+    "hsk-simulados",
+    "mybandecopal",
+    "passinho",
+    "djset",
+    "quadros",
+    "bateu",
+    "eopix",
+    "maestro",
+    "corta-anuncio",
+    "gpt-ponte",
+    "miband",
+    "shape",
+    "placar",
+    "lupa",
+    "sarau"
+  ]
+}

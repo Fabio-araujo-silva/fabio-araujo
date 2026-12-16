@@ -1,11 +1,13 @@
 /**
- * Lê o registro do disco: hub.config.json + projetos/<slug>/projeto.json.
+ * Lê o registro do disco: hub.config.json + projetos/<slug>/projeto.json,
+ * na ordem de projetos/ordem.json (nucleo/ordem.ts).
  * Só pra Node (scripts e build). A vitrine recebe o resultado já pronto em
  * src/gerado/vitrine.json (npm run gerar).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { aplicarOrdem, ARQUIVO_DA_ORDEM, lerListaDaOrdem } from '../../nucleo/ordem.ts'
 import { resolverProjetos } from '../../nucleo/resolver.ts'
 import type { HubConfig, Projeto, ProjetoResolvido } from '../../nucleo/tipos.ts'
 import { validarConjunto, validarHub, validarProjeto, type Problema } from '../../nucleo/validar.ts'
@@ -64,8 +66,19 @@ export function lerRegistro(raiz = RAIZ): Leitura {
   const doConjunto = validarConjunto(validos)
   if (doConjunto.length) problemas.set('*', doConjunto)
 
+  // a ordem da vitrine (o painel grava): quem não está na lista vai pro fim, pelo campo "ordem"
+  let lista: string[] = []
+  const arquivoDaOrdem = join(raiz, ARQUIVO_DA_ORDEM)
+  if (existsSync(arquivoDaOrdem)) {
+    try {
+      lista = lerListaDaOrdem(readFileSync(arquivoDaOrdem, 'utf8'))
+    } catch (e) {
+      problemas.set('ordem.json', [{ campo: '(json)', mensagem: (e as Error).message }])
+    }
+  }
+
   // hub quebrado: não dá pra calcular endereço nenhum; os problemas dizem o porquê
-  return { hub, projetos: doHub.length ? [] : resolverProjetos(validos, hub), problemas }
+  return { hub, projetos: doHub.length ? [] : aplicarOrdem(resolverProjetos(validos, hub), lista), problemas }
 }
 
 /** Imprime os problemas e diz se tem algum. */
