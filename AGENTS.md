@@ -138,9 +138,10 @@ arquivos com o slug.
 - Na tela da vitrine, **não usar as palavras "portfólio" nem "deploy"**.
 - Projetos em outros repositórios: mexer só se o Fabio pedir naquele repo.
 - **Nomes:** o que se lê (telas, docs, vitrine) usa o nome atual — DANFE, amigo
-  secreto 2. Identificadores antigos ficam: repo/pasta `saideira` e
-  `ninguem-sabe`, pacotes `@saideira/*`, variáveis `SAIDEIRA_*`, bancos
-  `saideira-db`/`ninguem-sabe-db`, projetos da Vercel `saideira`/`ninguem-sabe`.
+  secreto 2, Audiobook. Identificadores antigos ficam: repo/pasta `saideira`,
+  `ninguem-sabe` e `sarau`, pacotes `@saideira/*`, variáveis `SAIDEIRA_*` e
+  `SARAU_*`, bancos `saideira-db`/`ninguem-sabe-db`, projetos da Vercel
+  `saideira`/`ninguem-sabe`/`sarau`.
   Trocar esses quebra produção e links; não troque sem o Fabio pedir.
 - **Todo projeto novo publica a cada push na `main`** (Vercel ligada ao GitHub,
   `deploy.automatico: true`). Não entregar projeto novo com deploy à mão.
