@@ -1,14 +1,14 @@
 {
   "$schema": "../../esquema/projeto.schema.json",
   "slug": "sarau",
-  "nome": "Sarau",
+  "nome": "Audiobook",
   "frase": {
     "pt": "Seu EPUB ou PDF vira audiolivro com elenco: o Claude separa quem fala e a ElevenLabs dá uma voz a cada personagem.",
     "en": "Your EPUB or PDF becomes a full-cast audiobook: Claude works out who is speaking and ElevenLabs gives each character a voice."
   },
   "descricao": {
-    "pt": "O Sarau lê o livro capítulo por capítulo, como um leitor de audiolivro, mas com elenco. O Claude lê o capítulo inteiro, decide quem diz cada fala (inclusive quando o autor não escreve \"disse fulano\"), descobre o gênero e a idade de cada personagem, escolhe a entonação de cada trecho e marca onde cabe um efeito sonoro. Cada personagem ganha uma voz do catálogo que a pessoa montou nos ajustes, em ordem de prioridade ou sorteada, e o narrador fica com a voz escolhida. A ElevenLabs gera o diálogo com o tempo de cada palavra, e o texto acompanha o áudio com a palavra da vez sublinhada. Converte um capítulo por vez, mostra o custo antes e guarda o áudio no aparelho, pra não gastar crédito duas vezes. Cada pessoa entra com o Google e usa a própria chave da ElevenLabs.",
-    "en": "Sarau reads the book chapter by chapter, like an audiobook reader, but with a cast. Claude reads the whole chapter, decides who says each line (even when the author never writes \"she said\"), works out each character's gender and age, picks the delivery for every passage and marks where a sound effect fits. Each character gets a voice from the catalog the person set up, by priority or at random, and the narrator keeps the chosen voice. ElevenLabs generates the dialogue with per-word timing, and the text follows the audio with the current word underlined. It converts one chapter at a time, shows the cost first and keeps the audio on the device so no credit is spent twice. Everyone signs in with Google and uses their own ElevenLabs key."
+    "pt": "O Audiobook lê o livro capítulo por capítulo, como um leitor de audiolivro, mas com elenco. O Claude lê o capítulo inteiro, decide quem diz cada fala (inclusive quando o autor não escreve \"disse fulano\"), descobre o gênero e a idade de cada personagem, escolhe a entonação de cada trecho e marca onde cabe um efeito sonoro. Cada personagem ganha uma voz do catálogo que a pessoa montou nos ajustes, em ordem de prioridade ou sorteada, e o narrador fica com a voz escolhida. A ElevenLabs gera o diálogo com o tempo de cada palavra, e o texto acompanha o áudio com a palavra da vez sublinhada. Converte um capítulo por vez, mostra o custo antes guarda o áudio pra não gastar crédito duas vezes e sincroniza livros, áudios e onde você parou com o Google Drive. Cada pessoa entra com o Google e usa a própria chave da ElevenLabs.",
+    "en": "Audiobook reads the book chapter by chapter, like an audiobook reader, but with a cast. Claude reads the whole chapter, decides who says each line (even when the author never writes \"she said\"), works out each character's gender and age, picks the delivery for every passage and marks where a sound effect fits. Each character gets a voice from the catalog the person set up, by priority or at random, and the narrator keeps the chosen voice. ElevenLabs generates the dialogue with per-word timing, and the text follows the audio with the current word underlined. It converts one chapter at a time, shows the cost first and keeps the audio so no credit is spent twice, and syncs books, audio and reading position through Google Drive. Everyone signs in with Google and uses their own ElevenLabs key."
   },
   "destaques": [
     {
@@ -59,7 +59,7 @@
   },
   "banco": {
     "tipo": "nenhum",
-    "notas": "Sem banco na nuvem por enquanto: as chaves de cada pessoa vão cifradas (AES-GCM com SARAU_SEGREDO) num cofre guardado no navegador, e os ajustes ficam no aparelho. O código já fala Postgres: com DATABASE_URL (Neon sarau-db, a criar com autorização) o perfil passa a acompanhar a pessoa e o cofre é importado sozinho. Livros e áudios ficam sempre no IndexedDB do aparelho."
+    "notas": "Sem banco na nuvem por enquanto: as chaves de cada pessoa vão cifradas (AES-GCM com SARAU_SEGREDO) num cofre guardado no navegador, e os ajustes ficam no aparelho. O código já fala Postgres: com DATABASE_URL (Neon sarau-db, a criar com autorização) o perfil passa a acompanhar a pessoa e o cofre é importado sozinho. Livros, áudios, posição e marcadores ficam no IndexedDB e sincronizam pela pasta oculta do app no Google Drive da pessoa (ponte da vitrine, campo drive)."
   },
   "envs": [
     {
@@ -104,5 +104,6 @@
   "saude": {
     "url": "https://sarau-fabio-araujo.vercel.app/api/saude"
   },
-  "login": true
+  "login": true,
+  "drive": true
 }
